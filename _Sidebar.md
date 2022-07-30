@@ -1,4 +1,4 @@
-#Installation
+# Installation
 ## Mac/Linux
 ## Windows
 
