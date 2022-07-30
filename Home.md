@@ -9,13 +9,13 @@ MAUD Interface Language Kit (MILK) is a set of Rietveld tools for automated proc
 * refinement summary 
 * output formatted for cinema_debye_scherrer 
 
-More details can be found in documentation.
+More details can be found in this wiki.
 
 Contributing
 ============
 
 Since MILK is open source we are happy about any kind of contribution. In
-order suggest bug fixes, new features or improved documentation to MILK
+order to suggest bug fixes, new features or improved documentation to MILK
 proceed as follows:
 
 1. fork the MILK repository to your personal GitHub account
