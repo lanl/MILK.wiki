@@ -1,8 +1,8 @@
-**wiki**
+**wiki
 * [About MILK](https://github.com/lanl/MILK/wiki/Home)
 * [Installation](https://github.com/lanl/MILK/wiki/Installation)
 
-**Tutorials**
+**Tutorials
 * [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
 * [HIPPO Phase](https://github.com/lanl/MILK/wiki/HIPPO-Phase-Tutorial)
 * [HIPPO Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
