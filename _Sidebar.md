@@ -1,6 +1,6 @@
 **wiki**
-* [About MILK](https://github.com/lanl/MILK/wiki/Home)
-* [Installation](https://github.com/lanl/MILK/wiki/Installation-MAC)
+* [About MILK](https://github.com/lanl/MILK/wiki/About)
+* [Installation](https://github.com/lanl/MILK/wiki/Installation)
 
 **Tutorials**
 * [Maudbatch]
