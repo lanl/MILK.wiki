@@ -78,9 +78,31 @@ There are three input sets defined milk.json, hippo.json, and dataset.json.
     
 }
 ```
+# Creating a template
+To create a template for our HIPPO data use the HIPPO wizard in MAUD GUI.
+
+<img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246378-acd52c8a-cf18-47d7-b79d-8ea9edddf352.png">
+
+Navigate to the data folder and populate `36014.gda, 36015.gda, 36016.gda, and hippo_sc_151003_45panelsfunc1_only.prm`. Set the rotations; 
+`36014.gda is Omega=0.0, 36015.gda is Omega=67.5, and 36016.gda is Omega=90.0`. Your wizard should look like: 
+
+<img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246908-45563a0e-dc50-43bf-869f-693ca6b014ac.png">
+
+Click next and make sure the treat rotations as seperate datasets/instruments is selected since we want to treat the backgrounds independently for each rotation. We will be initialize the d-spacing in MILK, but if you were first doing a manual refinement you would set these to the desired range.
+
+<img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182247149-f4fceb30-7377-4d19-be95-4c25262cf395.png">
+
+Click Finish and navigate to the Plot 2D view and scroll through the datasets to identify the set of banks to remove and add these to the hippo.json.
+
+<img width="920" alt="image" src="https://user-images.githubusercontent.com/7084261/182247731-de4e0fd3-4553-4548-9d21-0f97dd6c86a3.png">
+
+Going into the dataset using the edit object button in MAUD we can identify the bank number with through visualization
+<img width="1035" alt="image" src="https://user-images.githubusercontent.com/7084261/182248182-168eac4b-0ac4-4535-9fd9-6ff93eb035b3.png">
+
+Save the MAUD instance as 3_rotation.par to the working directory for the MILK analysis.
 
 # Building the MILK database
-To build the database run build_database.py. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK help class called generate group.
+To build the database run build_database.py. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
 ```python
 import MILK
 import glob
