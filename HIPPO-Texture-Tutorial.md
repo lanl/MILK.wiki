@@ -6,9 +6,9 @@ To follow this tutorial you will need to install MILK according to LINK HERE.
 * In a terminal activate the MILK conda environment and navigate to the working directory.
 
 # Input setup
-There are two input sets defined in milk.json and dataset.json.
+There are three input sets defined milk.json, hippo.json, and dataset.json.
 
-* milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during analysis. The description of these variables is given in-line
+* milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during python scripting. It's advantageous to define one milk.json for setting up the data and one for the Rietveld analysis. The description of these variables is given in-line
 
 ```json
     "folders": {                                            
@@ -50,11 +50,31 @@ There are two input sets defined in milk.json and dataset.json.
     }
 ```
 
+* dataset.json: is a set of input options that are defined by the user for wrangling data and getting diffraction data into a database format MILK can work with. The following set of options is sufficient for this HIPPO dataset and utilizes MILK's data preparation scheme. We'll leverage that our hippo data all has three rotations and data was taken sequentially. More complicated dataset handling needs further scripting and other parameters can be added to this json without issue.
+```json   
+    "data_group_size": 3,                   #The number of rotations to group 
+    "data_dir": "data/",                    #The relative path to the data
+    "data_ext": ".gda",                     #The extension of the data
+    "template_name": "3_rotation.par"       #The template file to copy data into
+```
 
-* dataset.json: is a set of input options that are defined by the user for wrangling data and whatever else the user finds useful. 
-  * If the MILK data preperation scheme provided in MILK is to be used, the following should be defined in dataset.json:
-`    "data_group_size": 3,`
-    `"data_dir": "data/",`
-    `"data_ext": ".gda",`
-    `"template_name": "3_rotation.par"`
+* hippo.json: Hippo has several detectors and with sample rotations there is a lot of data. The following variablts are defined for the three rotations in your dataset
 
+```json
+{
+    "omega_meas": [0.0,67.5,90.0],                            # Omega measurement rotations (i.e robot rotations)
+    "chi_meas": [0.0,0.0,0.0],                                # Chi measurement rotations
+    "phi_meas": [0.0,0.0,0.0],                                # Phi measurement rotations
+    "rot_names": ["Omega 0.0","Omega 67.5","Omega 90.0"],     # rotation names (from detector names in MAUD)
+    
+    "omega_samp": 0.0,                                        # Omega sample rotations
+    "chi_samp": -90.0,                                        # Chi sample rotations
+    "phi_samp": 0.0,                                          # Phi sample rotations
+    
+    "detectors": [144,90,39,120,60],                          # HIPPO detector ring angles
+    "banks": [[0,8],[8,18],[18,30],[30,38],[38,45]],          # List of banks associated with each ring
+    "banks_remove": [14,21,36,45],                            # Banks that should be excluded during analysis (no or bad data, etc..)
+    "dspacing": [[0.5,3],[0.5,3],[0.5,3],[0.5,3],[0.5,3]]     # D-spacing range to use for each detector ring
+    
+}
+```
