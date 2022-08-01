@@ -20,7 +20,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json.
     },
     "compute": {
         "maud_path": "",                                  #The MAUD application folder if different from the $MAUD_PATH variable
-        "n_maud": 1,                                      #The number of parallel MAUD instances to allow
+        "n_maud": 3,                                      #The number of parallel MAUD instances to allow
         "clean_old_step_data": false,                     #Removes step data higher than the current step
         "cur_step": 1,                                    #The current step number
         "log_consol": false                               #Dumps the output on the console to a log file
@@ -84,7 +84,7 @@ To create a template for our HIPPO data use the HIPPO wizard in MAUD GUI.
 <img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246378-acd52c8a-cf18-47d7-b79d-8ea9edddf352.png">
 
 Navigate to the data folder and populate `36014.gda, 36015.gda, 36016.gda, and hippo_sc_151003_45panelsfunc1_only.prm`. Set the rotations; 
-`36014.gda is Omega=0.0, 36015.gda is Omega=67.5, and 36016.gda is Omega=90.0`. Your wizard should look like: 
+`36014.gda is Omega=0.0, 36015.gda is Omega=67.5, and 36016.gda is Omega=90.0`. You can generally determine these rotations by looking into the first line of the gda files, however in this case, that information is missing. Your wizard should look like: 
 
 <img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246908-45563a0e-dc50-43bf-869f-693ca6b014ac.png">
 
@@ -150,3 +150,12 @@ data/ run001 3_rotation.par Initial.par 36017.gda 36018.gda 36019.gda
 data/ run002 3_rotation.par Initial.par 36026.gda 36027.gda 36028.gda 
 ```
 The line `group.prepareData()` copies the data to the run folder and by default attempts to replace the name reference to data in the MAUD parameter file. 
+
+Your MILK analysis folder should now have data in "runXXX" folders and the data names should be changed out in Initial.par. 
+<img width="331" alt="image" src="https://user-images.githubusercontent.com/7084261/182249159-2528aaf5-88ef-4f22-b05a-895433c9dd14.png">
+
+# Import phases and set HIPPO detector options
+Run the setup.py script. This will edit the Initial.par in each run file based on the hippo.json options and run an initial refinement in MAUD in parallel (based on the n_maud parameter set in milk.json).
+
+ 
+
