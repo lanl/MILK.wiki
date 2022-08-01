@@ -5,7 +5,7 @@ To follow this tutorial you will need to install MILK according to LINK HERE.
 * Download the files to a sub folder (.e.g /working directory/data) 
 * In a terminal activate the MILK conda environment and navigate to the working directory.
 
-# Input setup
+# Input json setup
 There are three input sets defined milk.json, hippo.json, and dataset.json.
 
 * milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during python scripting. It's advantageous to define one milk.json for setting up the data and one for the Rietveld analysis. The description of these variables is given in-line
@@ -78,3 +78,53 @@ There are three input sets defined milk.json, hippo.json, and dataset.json.
     
 }
 ```
+
+# Building the MILK database
+To build the database run build_database.py. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK help class called generate group.
+```python
+import MILK
+import glob
+import numpy as np
+
+
+def get_data(data_path, ext):
+    """Walk the data directory looking for files with the data ext."""
+    files = list(set(glob.glob(data_path+'*'+ext)))
+    return [file.replace(data_path, "") for file in files]
+
+
+def group_data(data_files, groupsz):
+    """Group data by group size assuming increasing run number."""
+    data_files.sort()
+    return np.reshape(data_files, (-1, groupsz))
+
+
+if __name__ == '__main__':
+
+    # import config files
+    dataset = MILK.load_json('dataset.json')
+    config = MILK.load_json('milk.json')
+
+    # Format input into a analysis X rotation numpy array
+    data_files = get_data(dataset["data_dir"], dataset["data_ext"])
+    data_files = group_data(data_files, dataset["data_group_size"])
+
+    # Use generateGroup class to build the dataset and setup the parameter file
+    group = MILK.generateGroup.group()
+    group.parseConfig(
+        config,
+        dataset,
+        data_fnames=data_files,
+        ifile=dataset["template_name"],
+        ofile=config["ins"]["riet_analysis_file"])
+    group.writeDataset()
+    group.prepareData()
+```
+The line `group.writeDataset()` outputs an editable groupDataset.txt file which has data directory, proposed run directory, the template and input MAUD parameter file and the datasets that should be grouped together. 
+```
+DataDir RunDir template.par output.par dataset1 dataset2 datasets3...
+data/ run000 3_rotation.par Initial.par 36014.gda 36015.gda 36016.gda 
+data/ run001 3_rotation.par Initial.par 36017.gda 36018.gda 36019.gda 
+data/ run002 3_rotation.par Initial.par 36026.gda 36027.gda 36028.gda 
+```
+The line `group.prepareData()` copies the data to the run folder and by default attempts to replace the name reference to data in the MAUD parameter file. 
