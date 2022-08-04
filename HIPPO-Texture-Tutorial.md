@@ -155,7 +155,100 @@ Your MILK analysis folder should now have data in "runXXX" folders and the data 
 <img width="331" alt="image" src="https://user-images.githubusercontent.com/7084261/182249159-2528aaf5-88ef-4f22-b05a-895433c9dd14.png">
 
 # Import phases and set HIPPO detector options
-Run the setup.py script. This will edit the Initial.par in each run file based on the hippo.json options and run an initial refinement in MAUD in parallel (based on the n_maud parameter set in milk.json).
+Run the setup.py script. This will edit the Initial.par in each run folder based on the hippo.json and milk.json options and run an initial refinement in MAUD with the phases imported. You will notice that there are two helper functions defined which loop through the 45 HIPPO detector instances and frees or fixes parameters. These type of functions aren't provided by MILK directly, and must be written for a particular instrument layout.
+```python
+def free_bank_parameters(keyname, editor, hippo):
+    for detid, bankRange in enumerate(hippo["banks"]):
+        detector = hippo["detectors"][detid]
+        for i in range(bankRange[0], bankRange[1]):
+            if i+1 not in hippo["banks_remove"]:
+                editor.free(key=keyname, sobj='Bank'+str(detector), loopid=str(i))
+    return editor
 
- 
 
+def fix_bank_parameters(keyname, editor, hippo):
+    for detid, bankRange in enumerate(hippo["banks"]):
+        detector = hippo["detectors"][detid]
+        for i in range(bankRange[0], bankRange[1]):
+            editor.fix(key=keyname, sobj='Bank'+str(detector), loopid=str(i))
+    return editor
+```
+All MILK scripts need to initialize the editor and maudText object. This is done using the milk.json as follows
+```python
+    # Initialize environment
+    #===================================================#
+    config = MILK.load_json('milk.json')
+    hippo = MILK.load_json('hippo.json')
+
+    editor = MILK.parameterEditor.editor()
+    editor.parseConfig(config)
+    maudText = MILK.maud.maudText()
+    maudText.parseConfig(config)
+    #===================================================#
+```
+If you want to change something from what is in the milk.json, you can pass argument to the parseConfig method e.g. 
+<img width="356" alt="image" src="https://user-images.githubusercontent.com/7084261/182904743-7412a7ae-d76d-4e8b-a38a-1335a9f9e1e7.png">
+
+The meat of setup.py is applying the options from the hippo.json (i.e. configuring MAUD parameter file for HIPPO analysis.
+```python
+    # For HIPPO data don't store the spectra in the parameter file
+    #===================================================#
+    editor.set_val(key='_maud_store_spectra_with_analysis', value='false')
+
+    # Set the dataset sample rotation angles
+    #===================================================#
+    for i, rot_name in enumerate(hippo["rot_names"]):
+        editor.set_val(key='_pd_meas_angle_omega', value=str(hippo["omega_meas"][i]), sobj=rot_name)
+        editor.set_val(key='_pd_meas_angle_chi', value=str(hippo["chi_meas"][i]), sobj=rot_name)
+        editor.set_val(key='_pd_meas_angle_phi', value=str(hippo["phi_meas"][i]), sobj=rot_name)
+
+    # Apply the sample rotations (e.g. to align sample axis in PFs)
+    #===================================================#
+    editor.set_val(key='_pd_spec_orientation_omega', value=str(hippo["omega_samp"]), sobj='First')
+    editor.set_val(key='_pd_spec_orientation_chi', value=str(hippo["chi_samp"]), sobj='First')
+    editor.set_val(key='_pd_spec_orientation_phi', value=str(hippo["phi_samp"]), sobj='First')
+
+    # Remove banks
+    #===================================================#
+    for i, bankid in enumerate(hippo["banks_remove"]):
+        editor.set_val(key='_riet_meas_datafile_compute', value='false',
+                       sobj='gda('+str(bankid)+')')  # move bank list to input
+
+    # Set the d-spacing
+    #===================================================#
+    for i, dspacing in enumerate(hippo["dspacing"]):
+        editor.set_val(key='_pd_proc_2theta_range_min',
+                       value=str(dspacing[0]),
+                       sobj=str(hippo["detectors"][i]))
+        editor.set_val(key='_pd_proc_2theta_range_max',
+                       value=str(dspacing[1]),
+                       sobj=str(hippo["detectors"][i]))
+
+    # Fix one difc to break lattice parameter correlation
+    #===================================================#
+    editor.get_val(key1='_instrument_bank_difc',
+                   loopid='0',
+                   sobj=f'Bank {hippo["detectors"][0]} {hippo["rot_names"][0]}',
+                   nsobj1='90.0')
+
+    editor.ref(key1='_instrument_bank_difc',
+               key2='_pd_spec_size_radius_y',
+               value=f'{editor.value} 0 100000',
+               loopid='0',
+               sobj1=f'Bank {hippo["detectors"][0]} {hippo["rot_names"][0]}',
+               nsobj1='90.0')
+```
+In the final text block we fix all parameters in the MAUD parameter file, free the intensity scale factors (which are per bank in HIPPO) and call a maudText refinement with 3 iterations, phase importing, and plotting. We pass the input filename (ifile) from the editor and we set the output filename (ofile) to After_setup.par. MILK will automatically make changes in place in the editor and maudText with the `riet_analysis_fileToSave` name in milk.json unless ofile is specified to be differently. Its a good practice to use a unique name when you don't need to repeat the analysis. In this case, we only need to perform the setup once and any subsequent iterations on the analysis proceedure can be started from the After_setup.py.
+```python
+    # Use MAUD to load the phase and refine the intensity scaling
+    #============================================================#
+    editor.fix_all()
+    editor = free_bank_parameters('_inst_inc_spectrum_scale_factor', editor, config)
+    maudText.refinement(itr='3', export_plots=True, import_phases=True,
+                        ifile=editor.ifile, ofile='After_setup.par')
+```
+The plot output from calling the maudText.refinement method will allow us to double check that the setup looks reasonable. For the 144 bank you should see something like below, which is a good starting point for Rietveld. For instance it looks like there are good estimates for the lattice parameters and the two phases that were imported explained the observed peaks. The background also doesn't look very complicated. 
+<img width="728" alt="image" src="https://user-images.githubusercontent.com/7084261/182912079-0b96dee5-cd8f-4ee1-b587-0e1ebf565831.png">
+
+# The Rietveld analysis
+Run the analysis.py script. In this script a sequence of refinements are specified that sequentially improve the fit quality
