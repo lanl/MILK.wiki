@@ -40,9 +40,9 @@ You can run the fecu.ins batchscript from the GUI from the Special menu. The com
 
 MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface. For mac OS you can call MAUD from the commandline with the following command wherein all paths are relative to the MAUD application.
 ```bash 
-Contents/PlugIns/Home/bin/Java -Xmx8G --enable-preview -cp "Contents.Java/*" com.radiographema.MaudText -file MAUDText.ins
+Contents/PlugIns/Home/bin/Java -Xmx8G --enable-preview -cp "Contents.Java/*" com.radiographema.MaudText -file fecu.ins
 ```
-Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText MAUDText.ins` in the terminal. Doing this should give the same output as running through the GUI.
+Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText fecu.ins`. Doing this should give the same output as running through the GUI.
 
 
 
