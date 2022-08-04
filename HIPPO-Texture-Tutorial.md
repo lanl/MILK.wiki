@@ -1,4 +1,4 @@
-To follow this tutorial you will need to install MILK according to LINK HERE.
+To follow this tutorial you will need to install MILK according to [Installing MILK](https://github.com/lanl/MILK/wiki/Installation).
 
 # Setup the folder
 * Create a working directory to run the analysis in. 
