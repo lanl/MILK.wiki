@@ -1,0 +1,49 @@
+# MAUD batchmode with the GUI
+MAUD allows for batch refinement using a cif style input file for specifying what datasets, operations, and outputs should be considered. In this tutorial we are going to follow the tutorial on the [MAUD site](http://maud.radiographema.eu/) to understand the text interface to MAUD, so download the data to a folder to run the tutorial in. The ins contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to. The rows of entries will be processed sequentially. MAUD has +20 header arguments for handling a variety of data input and export tasks, so this is a simple example. The path is relative to the first input parameter file, but can be set another way in newer versions of MAUD (see the MAUD batch API).
+```
+loop_
+_riet_analysis_file
+_riet_analysis_iteration_number
+_riet_analysis_wizard_index
+_riet_analysis_fileToSave
+_riet_meas_datafile_name
+_riet_append_simple_result_to
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1010.par' 'FECU1010.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1011.par' 'FECU1011.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1012.par' 'FECU1012.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1013.par' 'FECU1013.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1014.par' 'FECU1014.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1015.par' 'FECU1015.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1016.par' 'FECU1016.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1017.par' 'FECU1017.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1018.par' 'FECU1018.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1019.par' 'FECU1019.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1020.par' 'FECU1020.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1021.par' 'FECU1021.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1022.par' 'FECU1022.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1023.par' 'FECU1023.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1024.par' 'FECU1024.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1025.par' 'FECU1025.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1027.par' 'FECU1027.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1028.par' 'FECU1028.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1030.par' 'FECU1030.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1032.par' 'FECU1032.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1033.par' 'FECU1033.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1034.par' 'FECU1034.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1035.par' 'FECU1035.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1036.par' 'FECU1036.UDF' 'FECUresults.txt'
+ 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1038.par' 'FECU1038.UDF' 'FECUresults.txt'
+```
+You can run the fecu.ins batchscript from the GUI from the Special menu. The commandline scripts hosted with the data are currently out of date with more recent MAUD versions, but give an idea of how to write a script to run MAUD from the commandline. Additional information about the batch mode can be obtained by looking at the MAUD source code for [batch processing](https://github.com/luttero/Maud/search?q=Batchprocess).
+
+![image](https://user-images.githubusercontent.com/7084261/182954644-392d70d6-4031-4dc5-a320-2d4371e12097.png)
+
+MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface. For mac OS you can call MAUD from the commandline with the following command wherein all paths are relative to the MAUD application.
+```bash 
+Contents/PlugIns/Home/bin/Java -Xmx8G --enable-preview -cp "Contents.Java/*" com.radiographema.MaudText -file MAUDText.ins
+```
+Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText MAUDText.ins` in the terminal. Doing this should give the same output as running through the GUI.
+
+
+
+
