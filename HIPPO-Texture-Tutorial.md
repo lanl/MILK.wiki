@@ -1,9 +1,13 @@
 To follow this tutorial you will need to install MILK according to [Installing MILK](https://github.com/lanl/MILK/wiki/Installation).
 
 # Setup the folder
-* Create a working directory to run the analysis in. 
-* Download the files to a sub folder (.e.g /working directory/data) 
-* In a terminal activate the MILK conda environment and navigate to the working directory.
+* Navigate to a directory to run the analysis in. 
+* In a terminal activate the MILK conda environment and navigate to the directory.
+* To create the folder directory/HIPPO/texture from MILK with all the needed files run in python 
+```python
+import MILK
+MILK.examples.hippo_texture()
+```
 
 # Input json setup
 There are three input sets defined milk.json, hippo.json, and dataset.json.
