@@ -14,7 +14,7 @@ The initial refinement added the detector, instrument calibration, phases, textu
 # Input json setup
 There are two input sets defined milk.json and dataset.json.
 
-* milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during python scripting. It's advantageous to define one milk.json for setting up the data and one for the Rietveld analysis. The description of these variables is given in-line
+* milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during python scripting. The description of these variables is given in-line
 
 ```json
     "folders": {                                            
@@ -122,3 +122,8 @@ The line `group.prepareData()` copies the data to the run folder and by default 
 
 Your MILK analysis folder should now have data in "runXXX" folders and the data names should be changed out in After_setup.par. 
 <img width="475" alt="image" src="https://user-images.githubusercontent.com/7084261/183084386-8862efff-8337-407c-986c-7d4408565a9a.png">
+
+
+# The Rietveld analysis
+Run the 2_analysis.py script. This should take 5-10 minutes. In this script a sequence of refinements are specified that improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD i.e before refinements we initialize parameters to good estimates. To do this in an automated way we use the principle that the change in peak position is not too substantial.
+
