@@ -171,8 +171,10 @@ The typical fit quality is quite good e.g. Run000:
 
 <img width="597" alt="image" src="https://user-images.githubusercontent.com/7084261/183128798-3096eaaa-3bb9-43b5-8011-cbd5fec78ad7.png">
 
-There could be some improvement of the background for the high temperature Beta regions, but for this tutorial we will stop here.
+There could be some improvement of the background for the high temperature Beta regions. This would improve the broadening extraction which is clearly off for Beta.
 
 <img width="597" alt="image" src="https://user-images.githubusercontent.com/7084261/183128885-d458d763-5251-42a1-8f51-ec126325bc9c.png">
+
+In addition there a some systematic effects that are interesting. 1) it looks like the Size broadening parameter is not well constrained, 2) There is a change in the volume of Steel, even though there is actually no change. This could be from Biso being temperature dependent or texturing effects in the Beta. 3) but for this tutorial we will stop here.
 
 MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer) tutorial.
