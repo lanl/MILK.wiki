@@ -7,6 +7,9 @@ MILK.examples.maudbatch()
 This will download the maudbatch data to your current working directory. The ins contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to. The rows of entries will be processed sequentially. MAUD has +20 header arguments for handling a variety of data input and export tasks, so this is a simple example. The path is relative to the first input parameter file, but can be set another way in newer versions of MAUD (see the [Maudbatch API](https://github.com/lanl/MILK/wiki/Maudbatch-API)). Additional information about the batch mode can be obtained by looking at the MAUD source code for [batch processing](https://github.com/luttero/Maud/search?q=Batchprocess).
 
 ```
+_maud_working_directory
+ ''
+
 loop_
 _riet_analysis_file
 _riet_analysis_iteration_number
@@ -14,31 +17,31 @@ _riet_analysis_wizard_index
 _riet_analysis_fileToSave
 _riet_meas_datafile_name
 _riet_append_simple_result_to
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1010.par' 'FECU1010.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1011.par' 'FECU1011.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1012.par' 'FECU1012.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1013.par' 'FECU1013.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1014.par' 'FECU1014.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1015.par' 'FECU1015.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1016.par' 'FECU1016.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1017.par' 'FECU1017.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1018.par' 'FECU1018.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1019.par' 'FECU1019.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1020.par' 'FECU1020.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1021.par' 'FECU1021.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1022.par' 'FECU1022.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1023.par' 'FECU1023.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1024.par' 'FECU1024.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1025.par' 'FECU1025.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1027.par' 'FECU1027.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1028.par' 'FECU1028.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1030.par' 'FECU1030.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1032.par' 'FECU1032.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1033.par' 'FECU1033.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1034.par' 'FECU1034.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1035.par' 'FECU1035.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1036.par' 'FECU1036.UDF' 'FECUresults.txt'
- 'FeCu/FeCustart.par' 3 13 'FeCu/FECU1038.par' 'FECU1038.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1010.par' 'FECU1010.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1011.par' 'FECU1011.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1012.par' 'FECU1012.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1013.par' 'FECU1013.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1014.par' 'FECU1014.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1015.par' 'FECU1015.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1016.par' 'FECU1016.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1017.par' 'FECU1017.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1018.par' 'FECU1018.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1019.par' 'FECU1019.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1020.par' 'FECU1020.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1021.par' 'FECU1021.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1022.par' 'FECU1022.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1023.par' 'FECU1023.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1024.par' 'FECU1024.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1025.par' 'FECU1025.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1027.par' 'FECU1027.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1028.par' 'FECU1028.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1030.par' 'FECU1030.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1032.par' 'FECU1032.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1033.par' 'FECU1033.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1034.par' 'FECU1034.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1035.par' 'FECU1035.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1036.par' 'FECU1036.UDF' 'FECUresults.txt'
+ 'FeCustart.par' 7 13 'FECU1038.par' 'FECU1038.UDF' 'FECUresults.txt'
 ```
 # MAUD batchmode GUI
 You can run the fecu.ins batch script from the GUI from the Special menu in the MAUD GUI.
@@ -50,7 +53,7 @@ The commandline scripts hosted with the data are currently out of date with more
 ```bash 
 $MAUD_PATH/Contents/PlugIns/Home/bin/Java -Xmx8G --enable-preview -cp "$MAUD_PATH/Contents.Java/*" com.radiographema.MaudText -file fecu.ins
 ```
-Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText fecu.ins`. Doing this should give the same output as running through the GUI.
+Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText.py -f fecu.ins`. Doing this should give the same output as running through the GUI.
 
 # A final comment
 MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface.
