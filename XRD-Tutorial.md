@@ -128,7 +128,7 @@ Your MILK analysis folder should now have data in "runXXX" folders and the data 
 # The Rietveld analysis
 Run the 2_analysis.py script. This should take ~15 minutes. In this script a sequence of refinements are specified that improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD i.e before refinements we initialize parameters to good estimates. To do this in an automated way we use the principle that the change in peak position is not too substantial between sequentially collected diffraction patterns.
 
-During the analysis you will see on your terminal a summary of the progress including the Rwp, tracked variables, and MAUD's batch simple output. We see after step 1 that all of the data is apparently modeled with the scheme based on the Rwp. THe terminal information is also saved for each step in the working directory. 
+During the analysis you will see on your terminal a summary of the progress including the Rwp, tracked variables, and MAUD's batch simple output. We see after step 1 that all of the data is apparently modeled with the scheme based on the Rwp. The terminal information is also saved for each step in the working directory. 
 
 The simple_results02.txt contains run number, fit quality, phase fractions, lattice parameters, and broadening.
 ```
@@ -175,6 +175,6 @@ There could be some improvement of the background for the high temperature Beta 
 
 <img width="597" alt="image" src="https://user-images.githubusercontent.com/7084261/183128885-d458d763-5251-42a1-8f51-ec126325bc9c.png">
 
-In addition there a some systematic effects that are interesting. 1) it looks like the Size broadening parameter is not well constrained, 2) There is a change in the volume of Steel, even though there is actually no change. This could be from Biso being temperature dependent or texturing effects in the Beta. 3) but for this tutorial we will stop here.
+In addition there are some systematic issues that are interesting. 1) it looks like the Size broadening parameter is not well constrained and could be fixed during step 2 (you can see this based on the ratio of Size the mustrain), 2) There is a change in the volume of Steel, even though there is actually no change. This could be from Biso being temperature dependent or texturing effects in the Beta. Steel in this experiment was just used for a temperature standard and it's volume fraction was not of significance. 3) Though we initially assumed a pure Beta region at high temperature, there are small alpha peaks. To capture these we would need to model the background better. For this tutorial we will stop here, since we have effectively performed a sequential analysis and the lattice parameters are retrieved from the sequential fitting. 
 
-MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer) tutorial.
+MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer).
