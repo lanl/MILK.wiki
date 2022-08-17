@@ -1,1 +1,1 @@
-To do
+To get going with Spotlight and MILK follow the tutorial [here](https://spotlight.readthedocs.io/en/latest/).
