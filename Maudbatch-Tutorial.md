@@ -51,7 +51,7 @@ You can run the fecu.ins batch script from the GUI from the Special menu in the 
 # MAUD batchmode commandline
 The commandline scripts hosted with the data are currently out of date with more recent MAUD versions, but give an idea of how to write a script to run MAUD from the commandline. For mac OS you can call MAUD from the commandline.
 ```bash 
-$MAUD_PATH/Contents/PlugIns/Home/bin/Java -Xmx8G --enable-preview -cp "$MAUD_PATH/Contents.Java/*" com.radiographema.MaudText -file fecu.ins
+$MAUD_PATH/Contents/PlugIns/Home/bin/Java -mx8G --enable-preview -cp "$MAUD_PATH/Contents.Java/*" com.radiographema.MaudText -file fecu.ins
 ```
 Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `maudText.py -f fecu.ins`. Doing this should give the same output as running through the GUI.
 
