@@ -15,7 +15,9 @@ then run in python
 ```python
 import MILK
 MILK.examples.hippo_texture()
+exit()
 ```
+After this, you have current analysis script templates etc. in your current folder.
 
 # Input json setup
 There are three input sets defined milk.json, hippo.json, and dataset.json.
