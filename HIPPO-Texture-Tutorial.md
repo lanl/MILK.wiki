@@ -7,7 +7,11 @@ To follow this tutorial you will need to install MILK according to [Installing M
 conda env list
 conda activate MILK
 ```
-* To create the folder directory/HIPPO/texture from MILK with all the needed files run in python 
+* To create the folder directory/HIPPO/texture from MILK with all the needed files start python
+```bash
+python
+```
+then run in python 
 ```python
 import MILK
 MILK.examples.hippo_texture()
