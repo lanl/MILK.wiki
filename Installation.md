@@ -7,7 +7,9 @@ To install:
 ```bash
 conda env create -f environment.yml
 ```
-5. To install your MAUD path to your conda environment run
+By editing environment.yml, the name of the conda environment can be changed from the default "milk" to e.g. "milk_test" or so.
+
+4. To install your MAUD path to your conda environment run
 ```bash
 config_maud.py -p /path/to/maud/application/Maud.app
 ```
