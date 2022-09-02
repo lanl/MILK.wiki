@@ -17,10 +17,13 @@ import MILK
 MILK.examples.hippo_texture()
 exit()
 ```
-After this, you have current analysis script templates etc. in your current folder.
+After this, you have current analysis script templates etc. in a subfolder HIPPO/texture/ in your current folder. Move them to the current folder using e.g.
+```
+mv HIPPO/texture/* . 
+```
 
 # Input json setup
-There are three input sets defined milk.json, hippo.json, and dataset.json.
+There are three input sets defined milk.json, hippo.json, and dataset.json. They all need to be modified.
 
 * milk.json: is a set of input options that are used to initialize the MILK editor and maudText objects. These options can be overwritten as needed during python scripting. It's advantageous to define one milk.json for setting up the data and one for the Rietveld analysis. The description of these variables is given in-line
 
