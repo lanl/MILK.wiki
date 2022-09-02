@@ -21,6 +21,12 @@ After this, you have current analysis script templates etc. in a subfolder HIPPO
 ```
 mv HIPPO/texture/* . 
 ```
+Create a folder for all GDA files that need to be analyzed and copy all GDA files into that folder (e.g. a series of triplets of runs from texture measurements):
+```
+mkdir data
+cp /source/of/gda/files/{filenames}.gda data/
+```
+or unzip a ZIP with GDA files into data/.
 
 # Input json setup
 There are three input sets defined milk.json, hippo.json, and dataset.json. They all need to be modified.
