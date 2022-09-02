@@ -36,10 +36,10 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
 ```json
     "folders": {                                            
         "work_dir": "",                                   #Work directory (empty string unless different from this file)
-        "run_dirs": "run(wild)",                          #Run directory defined with a wild key 
+        "run_dirs": "run(wild)",                          #Run directory defined with a wild key (must include the keyword wild)
         "sub_dir": "",                                    #Sub directory to the Run directory (empty string unless needed)
-        "wild": [],                                       #Wild is a list of run numbers to be used during the analysis
-        "wild_range": [[0,2]]                             #Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2] 
+        "wild": [],                                       #Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
+        "wild_range": [[0,2]]                             #Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
     },
     "compute": {
         "maud_path": "",                                  #The MAUD application folder if different from the $MAUD_PATH variable
