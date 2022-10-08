@@ -21,11 +21,11 @@ This stores the results of a parameter tree query similar to the one for setting
             editor.free(key='MicroStrain', sobj=phases[i])
             editor.free(key='CrystSize', sobj=phases[i])
             print("Phase fraction of phase <",phases[i],"> is greater than 0.2, varying MicroStrain and CrystSize.")
-        else
+        else:
             print("Phase fraction of phase <",phases[i],"> is less than 0.2, NOT varying MicroStrain and CrystSize.")
         if float(phase_frac[i]) > 0.05:
             editor.free(key='_cell_length_', sobj=phases[i])
             print("Phase fraction of phase <",phases[i],"> is greater than 0.05, varying lattice parameters.")
-        else
+        else:
             print("Phase fraction of phase <",phases[i],"> is less than 0.05, NOT varying lattice parameters.")
 
