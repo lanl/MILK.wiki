@@ -13,12 +13,19 @@ one can also read parameter values in a MILK analysis script using code like thi
 
 This stores the results of a parameter tree query similar to the one for setting parameter values in the variable 'editor.value', which can be subsequently stored in a different variable. To execute conditional refinements, code such as the following can be used:
 `
+    phases = ['Zr-alpha', 'Zr-beta']  # THIS LINE IS NORMALLY EARLIER IN THE STEP 3 PYTHON CODE
+    editor.get_val(key='_pd_phase_atom_')
+    phase_frac = editor.value
     for i, phase in enumerate(phases):
         if float(phase_frac[i]) > 0.2:
             editor.free(key='MicroStrain', sobj=phases[i])
             editor.free(key='CrystSize', sobj=phases[i])
-            print("Phase fraction of phase <",i,"> is greater than 0.2, varying MicroStrain and CrystSize.")
+            print("Phase fraction of phase <",phases[i],"> is greater than 0.2, varying MicroStrain and CrystSize.")
+        else
+            print("Phase fraction of phase <",phases[i],"> is less than 0.2, NOT varying MicroStrain and CrystSize.")
         if float(phase_frac[i]) > 0.05:
             editor.free(key='_cell_length_', sobj=phases[i])
-            print("Phase fraction of phase <",i,"> is greater than 0.05, varying lattice parameters.")`
+            print("Phase fraction of phase <",phases[i],"> is greater than 0.05, varying lattice parameters.")
+        else
+            print("Phase fraction of phase <",phases[i],"> is less than 0.05, NOT varying lattice parameters.")
 
