@@ -8,6 +8,7 @@
 * [XRD Sequential](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
 * [Cinema Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
 * [Spotlight](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
+* [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
 
 **APIs** 
 * [MaudText](https://github.com/lanl/MILK/wiki/Maudbatch-API)
