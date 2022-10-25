@@ -14,4 +14,4 @@ Error message:
 json.decoder.JSONDecodeError: Extra data: line 6 column 6 (char 142)
 ``
 
-Happened in this case when deleting the meta data section in a dataset.json and forgetting to delete the closing "}" bracket. Syntax highlighting and comparing with the dataset.json in the example helped to find this.
+First line indicates there is aproblem with dataset.json. Last line indicates problem is in line 6, column 6. Happened in this case when deleting the meta data section in a dataset.json and forgetting to delete the closing "}" bracket. Syntax highlighting and comparing with the dataset.json in the example helped to find this.
