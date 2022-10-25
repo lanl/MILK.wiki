@@ -13,4 +13,11 @@ You may open the offended python code, /home/sven/MILK/MILK/cinema/cinema.py in 
 config_maud.py -pm /home/sven/Maud_2p996/ -pc /home/sven/cinema_debye_scherrer/main.html
 `
 
-with the paths to the Maud.sh (-pm only want the folder) and main.html (-pc wants to be pointed to the actual file). Run it
+with the paths to the Maud.sh (-pm only want the folder) and main.html (-pc wants to be pointed to the actual file). Run it, the you may have to deactivate the conda environment and reactivate, e.g. 
+
+`
+conda deactivate
+
+conda activate milk_sven
+`
+
