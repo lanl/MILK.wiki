@@ -13,3 +13,5 @@ Traceback (most recent call last):
     assert len(datasetsold) == len(datasets), 'The length of datasets were not the same!'
 AssertionError: The length of datasets were not the same!
 `
+
+You can open the offending piece of MILK code, in this case "/home/sven/MILK/MILK/data/prepareData.py" and navigate to line 52. Inspecting the subfunction swap_datasets indicates the data is swapped out from template to actual data. Therefore, this indicates a problem between the template file used and the data to be analyzed. Best is to use MAUD and the HIPPO wizard to make a new template file to which dataset.json points to.
