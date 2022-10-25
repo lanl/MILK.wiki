@@ -20,3 +20,8 @@ conda deactivate
 conda activate milk_sven
 </pre>
 
+Still doesn't seem to do it. After this exercise, the variable is now
+
+/home/sven/cinema_debye_scherrer/main.html/main.html
+
+so twice with the main.html. So unclear how to set this properly...
