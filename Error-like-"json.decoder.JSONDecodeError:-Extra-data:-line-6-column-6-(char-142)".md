@@ -1,6 +1,7 @@
 Error message:
 
-''  File "1_build_database.py", line 46, in <module>
+``
+  File "1_build_database.py", line 46, in <module>
     config_dataset = MILK.load_json('dataset.json')
   File "/home/sven/MILK/MILK/environment/initilize.py", line 14, in load_json
     data = json.load(f)
@@ -11,6 +12,6 @@ Error message:
   File "/home/sven/.conda/envs/milk_sven/lib/python3.8/json/decoder.py", line 340, in decode
     raise JSONDecodeError("Extra data", s, end)
 json.decoder.JSONDecodeError: Extra data: line 6 column 6 (char 142)
-''
+``
 
 Happened in this case when deleting the meta data section in a dataset.json and forgetting to delete the closing "}" bracket. Syntax highlighting and comparing with the dataset.json in the example helped to find this.
