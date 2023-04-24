@@ -11,7 +11,7 @@
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
 * [Globus Realtime Workflow]()
 * [pyFAI Integration]()
-* [XRD Texture Using MAUD 2d dectors]()
+* [XRD Texture Using MAUD 2D Detectors]()
 
 **APIs** 
 * [MaudText](https://github.com/lanl/MILK/wiki/Maudbatch-API)
