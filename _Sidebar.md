@@ -9,9 +9,9 @@
 * [Cinema Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
 * [Spotlight](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
-* [Globus Data Initialization]()
+* [Globus Realtime Workflow]()
 * [pyFAI Integration]()
-* [XRD Texture]()
+* [XRD Texture Using MAUD 2d dectors]()
 
 **APIs** 
 * [MaudText](https://github.com/lanl/MILK/wiki/Maudbatch-API)
