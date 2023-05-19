@@ -16,7 +16,7 @@
 * [Cinema]()
      * [Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
      * [Bandit](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
-* [Realtime Integration and CINEMA visualization]()
+* [Calibration and integration]()
      * [CHESS: GE Detector]()
      * [APS-1ID: Multigeometry Hydra Detector]()
      * [euXFEL-HED: Multigeometry Detector]()
