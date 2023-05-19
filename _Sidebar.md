@@ -4,15 +4,25 @@
 
 **Tutorials**
 * [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
-* [HIPPO Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
-* [XRD Sequential](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
-* [Cinema Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
-* [Cinema Bandit](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
-* [Spotlight](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
-* [Globus Realtime Workflow]()
-* [PyFAI Integration]()
-* [XRD Texture from Detector Arrays]()
-* [Difftools]()
+* Neutron Diffraction
+     * [HIPPO Texture and Phase](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
+* X-ray Diffraction
+     * [Sequential](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
+     * [XRD Texture from Detector Arrays]()
+* Spotlight
+     * [Non-sequential Differential Evolution]()
+     * [Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
+* Cinema
+     * [Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
+     * [Bandit](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
+* [Realtime Rietveld with Globus Workflow]()
+* [Realtime Integration and CINEMA visualization]()
+     * [CHESS: GE Detector]()
+     * [APS-1ID: Pilatus Detector]()
+     * [APS-1ID: Multigeometry Hydra Detector]()
+     * [euXFEL-HED: Multigeometry Detector]()
+     * [SLAC-MEC: Multigeometry Detector]()
+* [MILK Command-line Tools]()
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
 
 **APIs** 
