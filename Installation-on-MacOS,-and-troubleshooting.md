@@ -16,16 +16,12 @@ Steps:
    * By editing environment.yml, the name of the conda environment can be changed from the default "rietveld" to any other name.
    * Activate the environment: `conda activate rietveld`
 
-4. Download Cinema from repository
+4. Download Cinema-Debye_Scherrer from repository
+   * Clone the repository: https://github.com/cinemascience/cinema_debye_scherrer
 
 5. Link MAUD and Cinema to MILK
-   * Use command `./bin/config_maud.py MAUD /path/to/maud/application/Maud.app -c /path/to/cinema`
-
-Helpful software and tools:
-1. Visual Studio code
-2. BBEdit
-3. MATLAB
-4. 
+   * Use command `milk-config.py /application/Maud.app -c /path/to/cinema`
+   * Cinema arguments are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD arguments are required.
 
 Troubleshooting:
 1. If when attempting to launch Maud, it returns error "Unable to load Java Runtime Environment", download Maud 10.15 version instead.
