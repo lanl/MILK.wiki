@@ -5,7 +5,7 @@ Steps:
 
 2. Download MAUD for MacOS:
    * Go to http://maud.radiographema.eu/ and navigate to the dropbox link
-   * Download MAUD for your system (intel or AMD), if downloaded using Safari, it will automatically decompress the .gz file into Maud.dmg
+   * Download MAUD for your system (intel or AMD) and decompress the .gz file into Maud.dmg
    * Copy Maud.dmg into /Applications (requires admin access)
    * Verify by running Maud, it might take a short time to launch.
 
