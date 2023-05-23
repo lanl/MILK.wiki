@@ -35,7 +35,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
         "run_dirs": "run(wild)",                          # Run directory defined with a wild key (must include the keyword wild)
         "wild": [],                                       # Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
         "wild_range": [[0,4]],                            # Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
-        "zfill": 3                                        #
+        "zfill": 3                                        # Number of zeros to pad the file names to match format.
     },
     "compute": {
         "maud_path": "",                                  # The MAUD application folder if different from the $MAUD_PATH variable
@@ -44,7 +44,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
         "clean_old_step_data": false,                     # Removes step data higher than the current step
         "cur_step": 1,                                    # The current step number
         "log_consol": false,                              # Dumps the output on the console to a log file
-        "timeout": null                                   #
+        "timeout": null                                   # Specify the timeout in seconds for a single MAUD batch call, null to disable timeout
     },
     "ins": {
         "riet_analysis_file": "Initial.par",                            # Input file to Rietveld analysis
