@@ -1,11 +1,9 @@
-To follow this tutorial you will need to install MILK according to [Installing MILK](https://github.com/lanl/MILK/wiki/Installation).
-
 # Setup the folder
 * Navigate to a directory to run the analysis in. 
 * In a terminal activate the MILK conda environment and navigate to the directory (list available environments first if needed):
 ```bash
 conda env list
-conda activate MILK
+conda activate Rietveld
 ```
 * To create the folder directory/HIPPO/texture from MILK with all the needed files start python
 ```bash
