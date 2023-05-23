@@ -6,13 +6,11 @@
      * [Linux]()
 
 **Tutorials**
-* [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
 * [Example datasets]()
-* [Neutron Diffraction]
-     * [HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
-* [X-ray Diffraction]
-     * [Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
-     * [Texture]()
+     * [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
+     * [Neutron Diffraction - HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
+     * [X-ray Diffraction - Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
+          * [Texture]()
 * [Spotlight]
      * [Non-sequential Differential Evolution]()
      * [Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
