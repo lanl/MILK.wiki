@@ -21,7 +21,7 @@ Steps:
 
 5. Link MAUD and Cinema to MILK
    * Use command `milk-config.py /application/Maud.app -c /path/to/cinema`
-   * Cinema arguments are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD arguments are required.
+   * Cinema arguments are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD path is required.
 
 Troubleshooting:
 1. If when attempting to launch Maud, it returns error "Unable to load Java Runtime Environment", download Maud 10.15 version instead.
