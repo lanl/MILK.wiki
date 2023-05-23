@@ -11,11 +11,15 @@ Steps:
 
 3. Download MILK from repository
    * Clone the repository: `git clone https://github.com/lanl/MILK.git`
+   * Navigate to the local repository folder using terminal and run `conda env create -f environment.yml`
+   * The current environment includes all dependencies required by related packages such as Spotlight
+   * By editing environment.yml, the name of the conda environment can be changed from the default "rietveld" to any other name.
+   * Activate the environment: `conda activate rietveld`
 
 4. Download Cinema from repository
 
 5. Link MAUD and Cinema to MILK
-
+   * Use command `./bin/config_maud.py MAUD /path/to/maud/application/Maud.app -c /path/to/cinema`
 
 Helpful software and tools:
 1. Visual Studio code
