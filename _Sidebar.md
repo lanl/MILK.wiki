@@ -1,7 +1,7 @@
 **General**
 * [About MILK](https://github.com/lanl/MILK/wiki/Home)
 * [Installation](https://github.com/lanl/MILK/wiki/Installation)
-     * [MAC](https://github.com/lanl/MILK/wiki/Installation---MAC,-and-troubleshooting)
+     * [MAC](https://github.com/lanl/MILK/wiki/Installation-on-MacOS,-and-troubleshooting)
      * [Windows]()
      * [Linux]()
 
