@@ -6,7 +6,7 @@ Steps:
 2. Download MAUD for MacOS:
    * Go to http://maud.radiographema.eu/ and choose the dropbox link
    * Download MAUD for your system (intel or AMD), if downloaded using Safari, it will automatically decompress the .gz file into Maud.dmg
-   * Copy Maud.dmg into /Applications
+   * Copy Maud.dmg into /Applications (requires admin access)
    * Verify by running Maud, it might take a short time to launch.
 
 3. Download MILK from repository
