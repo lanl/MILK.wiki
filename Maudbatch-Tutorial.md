@@ -1,5 +1,5 @@
 # MAUD batchmode overview
-MAUD allows for batch refinement using a cif style input file for specifying what datasets, operations, and outputs should be considered. In this tutorial we are going to follow the tutorial on the [MAUD site](http://nanoair.dii.unitn.it:8080/maud/tutorials/) to understand the text interface to MAUD, so download the data to a folder to run the tutorial in. Alternatively, you can open a python terminal and type
+MAUD allows for batch refinement using a cif style input file for specifying what datasets, operations, and outputs should be considered. In this tutorial we are going to follow the tutorial on the [MAUD site](http://nanoair.dii.unitn.it:8080/maud/tutorials/) (the site is currently under maintenance, see message on [MAUD site homepage](http://nanoair.dii.unitn.it:8080/maud/)) to understand the text interface to MAUD, so download the data to a folder to run the tutorial in. Alternatively, you can open a python terminal and type
 ```python
 import MILK
 MILK.examples.maudbatch()
