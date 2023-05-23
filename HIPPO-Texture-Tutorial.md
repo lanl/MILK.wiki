@@ -31,59 +31,69 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
 
 ```json
     "folders": {                                            
-        "work_dir": "",                                   #Work directory (empty string unless different from this file)
-        "run_dirs": "run(wild)",                          #Run directory defined with a wild key (must include the keyword wild)
-        "wild": [],                                       #Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
-        "wild_range": [[0,4]],                            #Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
+        "work_dir": "",                                   # Work directory (empty string unless different from this file)
+        "run_dirs": "run(wild)",                          # Run directory defined with a wild key (must include the keyword wild)
+        "wild": [],                                       # Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
+        "wild_range": [[0,4]],                            # Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
         "zfill": 3                                        #
     },
     "compute": {
-        "maud_path": "",                                  #The MAUD application folder if different from the $MAUD_PATH variable
-        "n_maud": 2,                                      #The number of parallel MAUD instances to allow
-        "java_opt": "mx16384M",                           #Java option for Maud
-        "clean_old_step_data": false,                     #Removes step data higher than the current step
-        "cur_step": 1,                                    #The current step number
-        "log_consol": false,                              #Dumps the output on the console to a log file
+        "maud_path": "",                                  # The MAUD application folder if different from the $MAUD_PATH variable
+        "n_maud": 2,                                      # The number of parallel MAUD instances to allow
+        "java_opt": "mx16384M",                           # Java option for Maud
+        "clean_old_step_data": false,                     # Removes step data higher than the current step
+        "cur_step": 1,                                    # The current step number
+        "log_consol": false,                              # Dumps the output on the console to a log file
         "timeout": null                                   #
     },
     "ins": {
-        "riet_analysis_file": "Initial.par",                            #Input file to Rietveld analysis
-        "riet_analysis_fileToSave": "Analysis.par",                     #Output file to Rietveld analysis
-        "section_title": "Steel_test_data",                             #Title given to Rietveld analysis
-        "analysis_iteration_number": 4,                                 #Number of Rietveld iterations
-        "LCLS2_detector_config_file": "",                               #LCLS2 detector file
-        "LCLS2_Cspad0_original_image": "",                              #LCLS2 CSPAD bright field image
-        "LCLS2_Cspad0_dark_image": "",                                  #LCLS2 CSPAD dark field image
-        "output_plot2D_filename": "plot_",                              #Prefix for 2D diffraction plot
-        "output_summed_data_filename": "",                              #Prefix for raw data export
-        "maud_output_plot_filename": "plot1d_",                         #Prefix for summed 1D diffraction plot
-        "output_PF_filename": "PF_",                                    #Prefix for pole figure output
-        "output_PF": "p0 0 0 1 0 1 1 1 1 1 p1 0 0 1 0 1 1 1 1 1",       #Polefigures to output
-        "append_simple_result_to": "simple_results.txt",                #MAUD batch simple results filename
-        "append_result_to": "results.txt",                              #MAUD batch custom results filename
-        "import_phase": ["cif/steel_alpha.cif","cif/steel_gamma.cif"],  #Phases to import (Note: need to generate with MAUD!)
-        "ins_file_name": "MAUDText.ins",                                #Name of MAUD text file for batchprocessing
-        "maud_remove_all_datafiles": false,                             #Removes all data using MAUD text
-        "verbose": 0                                                    #Outputs less (0) or more (>0) information about the ins
+        "riet_analysis_file": "Initial.par",                            # Input file to Rietveld analysis
+        "riet_analysis_fileToSave": "Analysis.par",                     # Output file to Rietveld analysis
+        "section_title": "Steel_test_data",                             # Title given to Rietveld analysis
+        "analysis_iteration_number": 4,                                 # Number of Rietveld iterations
+        "LCLS2_detector_config_file": "",                               # LCLS2 detector file
+        "LCLS2_Cspad0_original_image": "",                              # LCLS2 CSPAD bright field image
+        "LCLS2_Cspad0_dark_image": "",                                  # LCLS2 CSPAD dark field image
+        "output_plot2D_filename": "plot_",                              # Prefix for 2D diffraction plot
+        "output_summed_data_filename": "",                              # Prefix for raw data export
+        "maud_output_plot_filename": "plot1d_",                         # Prefix for summed 1D diffraction plot
+        "output_PF_filename": "PF_",                                    # Prefix for pole figure output
+        "output_PF": "p0 0 0 1 0 1 1 1 1 1 p1 0 0 1 0 1 1 1 1 1",       # Polefigures to output
+        "append_simple_result_to": "simple_results.txt",                # MAUD batch simple results filename
+        "append_result_to": "results.txt",                              # MAUD batch custom results filename
+        "import_phase": ["cif/steel_alpha.cif","cif/steel_gamma.cif"],  # Phases to import (Note: need to generate with MAUD!)
+        "ins_file_name": "MAUDText.ins",                                # Name of MAUD text file for batchprocessing
+        "maud_remove_all_datafiles": false,                             # Removes all data using MAUD text
+        "verbose": 0                                                    # Outputs less (0) or more (>0) information about the ins
     },
     "interface": {
-        "verbose": 0                                      #Exports information about changes made by the editor
+        "verbose": 0                                      # Exports information about changes made by the editor
     }
 ```
 
 * dataset.json: is a set of input options that are defined by the user for wrangling data and getting diffraction data into a database format MILK can work with. The following set of options is sufficient for this HIPPO dataset and utilizes MILK's data preparation scheme. We'll leverage that our hippo data all has three rotations and data was taken sequentially. More complicated dataset handling needs further scripting and other parameters can be added to this json without issue.
 ```json   
-    "data_group_size": 3,                   #The number of rotations to group 
-    "data_dir": "data/",                    #The relative path to the data
-    "data_ext": ".gda",                     #The extension of the data
-    "template_name": "3_rotation.par"       #The template file to copy data into
+    "data_group_size": 3,                                # The number of rotations to group 
+    "data_dir": "data",                                  # The relative path to the data
+    "data_ext": ".gda",                                  # The extension of the data
+    "template_name": "templates/template_3rotation.par", # The template file to copy data into
+    "meta_data": {
+        "reduction_level": [0.0,92.5,95,97.5,80.5].      # 
+    },
+    "phase_initialization": {
+        "_cell_length_a": [2.8665,3.61],                 # Lattice parameters of each phase
+        "_riet_par_cryst_size": [1000.0,1000.0],         # 
+        "_riet_par_rs_microstrain": [0.002,0.002],       # 
+        "_atom_site_B_iso_or_equiv": [0.6,0.6],          # 
+        "_pd_phase_atom_": [0.5,0.5]                     # 
+    }
 ```
 
-* hippo.json: Hippo has several detectors and with sample rotations there is a lot of data. The following variablts are defined for the three rotations in your dataset
+* hippo.json: Hippo has several detectors and with sample rotations there is a lot of data. The following variables are defined for the three rotations in the example dataset:
 
 ```json
 {
-    "omega_meas": [0.0,67.5,90.0],                            # Omega measurement rotations (i.e robot rotations)
+    "omega_meas": [-45.0,22.5,45],                            # Omega measurement rotations (i.e robot rotations)
     "chi_meas": [0.0,0.0,0.0],                                # Chi measurement rotations
     "phi_meas": [0.0,0.0,0.0],                                # Phi measurement rotations
     "rot_names": ["Omega 0.0","Omega 67.5","Omega 90.0"],     # rotation names (from detector names in MAUD)
@@ -93,6 +103,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
     "phi_samp": 0.0,                                          # Phi sample rotations
     
     "detectors": [144,90,39,120,60],                          # HIPPO detector ring angles
+    "bank_prefix": "Bank",                                    # Prefix that indicates a bank (if any)
     "banks": [[0,8],[8,18],[18,30],[30,38],[38,45]],          # List of banks associated with each ring
     "banks_remove": [14,21,36,45],                            # Banks that should be excluded during analysis (no or bad data, etc..)
     "dspacing": [[0.5,3],[0.5,3],[0.5,3],[0.5,3],[0.5,3]]     # D-spacing range to use for each detector ring
