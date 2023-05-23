@@ -10,6 +10,7 @@ Steps:
    * Verify by running Maud, it might take a short time to launch.
 
 3. Download MILK from repository
+   * Clone the repository: `git clone https://github.com/lanl/MILK.git`
 
 4. Download Cinema from repository
 
