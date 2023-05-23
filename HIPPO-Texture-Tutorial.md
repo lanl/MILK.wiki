@@ -78,7 +78,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
     "data_ext": ".gda",                                  # The extension of the data
     "template_name": "templates/template_3rotation.par", # The template file to copy data into
     "meta_data": {
-        "reduction_level": [0.0,92.5,95,97.5,80.5].      # 
+        "reduction_level": [0.0,92.5,95,97.5,80.5]       # 
     },
     "phase_initialization": {
         "_cell_length_a": [2.8665,3.61],                 # Lattice parameters of each phase
