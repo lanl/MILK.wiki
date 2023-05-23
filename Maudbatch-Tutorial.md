@@ -8,7 +8,7 @@ This will download the maudbatch data to your current working directory. The .in
 
 ```
 _maud_working_directory
- ''
+ '/Users/testuser/Documents/GitHub/MILK/maudbatch/'
 
 loop_
 _riet_analysis_file
@@ -43,6 +43,9 @@ _riet_append_simple_result_to
  'FeCustart.par' 7 13 'FECU1036.par' 'FECU1036.UDF' 'FECUresults.txt'
  'FeCustart.par' 7 13 'FECU1038.par' 'FECU1038.UDF' 'FECUresults.txt'
 ```
+
+Change "/Users/testuser/Documents/GitHub/MILK/maudbatch/" to the path of the maud batch example in your directory.
+
 # MAUD batchmode GUI
 You can run the fecu.ins batch script from the GUI from the Special menu in the MAUD GUI.
 
