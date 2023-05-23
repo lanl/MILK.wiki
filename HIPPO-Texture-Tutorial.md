@@ -33,16 +33,18 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
     "folders": {                                            
         "work_dir": "",                                   #Work directory (empty string unless different from this file)
         "run_dirs": "run(wild)",                          #Run directory defined with a wild key (must include the keyword wild)
-        "sub_dir": "",                                    #Sub directory to the Run directory (empty string unless needed)
         "wild": [],                                       #Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
-        "wild_range": [[0,2]]                             #Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
+        "wild_range": [[0,4]],                            #Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
+        "zfill": 3                                        #
     },
     "compute": {
         "maud_path": "",                                  #The MAUD application folder if different from the $MAUD_PATH variable
-        "n_maud": 3,                                      #The number of parallel MAUD instances to allow
+        "n_maud": 2,                                      #The number of parallel MAUD instances to allow
+        "java_opt": "mx16384M",                           #Java option for Maud
         "clean_old_step_data": false,                     #Removes step data higher than the current step
         "cur_step": 1,                                    #The current step number
-        "log_consol": false                               #Dumps the output on the console to a log file
+        "log_consol": false,                              #Dumps the output on the console to a log file
+        "timeout": null                                   #
     },
     "ins": {
         "riet_analysis_file": "Initial.par",                            #Input file to Rietveld analysis
@@ -53,10 +55,10 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
         "LCLS2_Cspad0_original_image": "",                              #LCLS2 CSPAD bright field image
         "LCLS2_Cspad0_dark_image": "",                                  #LCLS2 CSPAD dark field image
         "output_plot2D_filename": "plot_",                              #Prefix for 2D diffraction plot
-        "output_summed_data_filename": "all_spectra",                   #Prefix for raw data export
+        "output_summed_data_filename": "",                              #Prefix for raw data export
         "maud_output_plot_filename": "plot1d_",                         #Prefix for summed 1D diffraction plot
         "output_PF_filename": "PF_",                                    #Prefix for pole figure output
-        "output_PF": "p0 0 0 1 0 1 1 1 1 1",                            #Polefigures to output
+        "output_PF": "p0 0 0 1 0 1 1 1 1 1 p1 0 0 1 0 1 1 1 1 1",       #Polefigures to output
         "append_simple_result_to": "simple_results.txt",                #MAUD batch simple results filename
         "append_result_to": "results.txt",                              #MAUD batch custom results filename
         "import_phase": ["cif/steel_alpha.cif","cif/steel_gamma.cif"],  #Phases to import (Note: need to generate with MAUD!)
