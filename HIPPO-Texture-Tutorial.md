@@ -15,14 +15,12 @@ import MILK
 MILK.examples.hippo_texture()
 exit()
 ```
-After this, you have current analysis script templates etc. in a subfolder HIPPO/texture/ in your current folder. Move them to the current folder using e.g.
+This will copy the files in the HIPPO data analysis example to the current directory in a subfolder HIPPO/texture/.
+
+Create a folder for all GDA files that need to be analyzed and copy all GDA files (e.g. a series of triplets of runs from texture measurements) into HIPPO/texture/data:
 ```
-mv HIPPO/texture/* . 
-```
-Create a folder for all GDA files that need to be analyzed and copy all GDA files into that folder (e.g. a series of triplets of runs from texture measurements):
-```
-mkdir data
-cp /source/of/gda/files/{filenames}.gda data/
+mkdir HIPPO/texture/data
+cp /source/of/gda/files/{filenames}.gda HIPPO/texture/data/
 ```
 or unzip a ZIP with GDA files into data/.
 
