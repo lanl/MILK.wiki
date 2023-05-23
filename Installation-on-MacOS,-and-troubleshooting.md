@@ -21,7 +21,7 @@ Steps:
 
 5. Link MAUD and Cinema to MILK
    * Use command `milk-config.py /application/Maud.app /path/to/MILK -c /path/to/cinema`
-   * /path/to/MILK can be replaced with "pwd" if config is called in the MILK folder.
+   * `/path/to/MILK` can be replaced with `pwd` if config is called in the MILK folder.
    * Cinema arguments are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD and MILK paths are required.
 
 Troubleshooting:
