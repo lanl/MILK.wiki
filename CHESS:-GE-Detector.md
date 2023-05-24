@@ -55,13 +55,18 @@ The scripts created for this example will utilize the .poni file and other Maud 
 
 # Preparing the calibration files
 
-Inside the folder "calibration_files" contains a tiff image of the measured rings, "CeO2_126.tif", a mask file, "mask.edf", 
+Inside the folder "calibration_files" contains:
+1. A tiff image of the measured rings, "CeO2_126.tif"
+2. A mask file, "mask.edf", that provides a mask for pyFAI to identify the valid pixels on the image. The valid pixels corresponds to 0, and is a uniquely generated file corresponding to the specific experiment and instrument. For more details, users are referred to the documentation: [pyFAI mask convention](https://pyfai.readthedocs.io/en/master/conventions.html?highlight=mask#mask), [pyFAI mask generation](https://pyfai.readthedocs.io/en/master/usage/cookbook/calib-gui/index.html?highlight=mask#defining-the-mask)
+3. A points file, "points.npt", that contains the set of control point used by pyFAI to calibrate the geometry of a scattering experiment.
+4. A provided poni file that we will now provide a walk-through to generate using pyFAI.
 
-<img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
+
+<img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
 
 
 
-<img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/3747abf3-99f2-48a3-97e7-a3c23f539ac6">
+<img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/3747abf3-99f2-48a3-97e7-a3c23f539ac6">
 
 
 # 1D integration
