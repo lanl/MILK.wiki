@@ -66,7 +66,7 @@ There are two input sets defined milk.json and dataset.json.
 
 
 # Building the MILK database
-To build the database run 1_build_database.py. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .chi files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
+To build the database run `python 1_build_database.py`. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .chi files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
 ```python
 import MILK
 import glob
