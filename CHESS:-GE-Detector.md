@@ -45,9 +45,20 @@ After you have completed the setup of the rietveld environment, setup the files 
 
 This will copy the files for the detector calibration and integration example into the current working directory.
 
+The goal of this example is to provide 3 ways of representing Debye-Sherrer ring data via 1D integration, 2D integration, and calibration of detector parameters.
+
+This exercise utilizes the Python Fast Azimuthal Integration (pyFAI) package that is already installed in the rietveld conda environment. From the pyFAI [documentation](https://pyfai.readthedocs.io/en/master/index.html):
+"PyFAI uses a 6-parameter geometry definition similar, while not rigorously identical to SPD: One distance, 2 coordinates to define the point of normal incidence and 3 rotations around the main axis; these parameters are saved in text files usually with the .poni extension. In addition, the poni-file may contain the wavelength and the detector definition."
+
+# Preparing the calibration files
+
+Inside the folder "calibration_files" contains a tiff image of the measured rings, "CeO2_126.tif", a mask file, "mask.edf", 
 
 <img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
 
 
 
 <img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/3747abf3-99f2-48a3-97e7-a3c23f539ac6">
+
+
+# 1D integration
