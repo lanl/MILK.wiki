@@ -227,12 +227,17 @@ All MILK scripts need to initialize the editor and maudText object. This is done
     # Initialize environment
     #===================================================#
     config = MILK.load_json('milk.json')
-    hippo = MILK.load_json('hippo.json')
+    config_hippo = MILK.load_json('hippo.json')
+    config_dataset = MILK.load_json('dataset.json')
 
     editor = MILK.parameterEditor.editor()
     editor.parseConfig(config)
     maudText = MILK.maud.maudText()
     maudText.parseConfig(config)
+
+    df = pd.read_csv("dataset.csv")
+    dataset = df.to_dict(orient='list')
+    set_dataset_wild(dataset["run"],editor,maudText)
     #===================================================#
 ```
 If you want to change something from what is in the milk.json, you can pass argument to the parseConfig method e.g. 
@@ -268,38 +273,53 @@ The meat of setup.py is applying the options from the hippo.json (i.e. configuri
     for i, dspacing in enumerate(hippo["dspacing"]):
         editor.set_val(key='_pd_proc_2theta_range_min',
                        value=str(dspacing[0]),
-                       sobj=str(hippo["detectors"][i]))
+                       sobj=f'{hippo["bank_prefix"]}{hippo["detectors"][i]}')
         editor.set_val(key='_pd_proc_2theta_range_max',
                        value=str(dspacing[1]),
-                       sobj=str(hippo["detectors"][i]))
+                       sobj=f'{hippo["bank_prefix"]}{hippo["detectors"][i]}')
 
     # Fix one difc to break lattice parameter correlation
     #===================================================#
-    editor.get_val(key1='_instrument_bank_difc',
+    editor.get_val(key='_instrument_bank_difc',
                    loopid='0',
-                   sobj=f'Bank {hippo["detectors"][0]} {hippo["rot_names"][0]}',
-                   nsobj1='90.0')
+                   sobj=f'{hippo["bank_prefix"]}{hippo["detectors"][0]} {hippo["rot_names"][0]}',
+                   nsobj='90.0')
 
     editor.ref(key1='_instrument_bank_difc',
                key2='_pd_spec_size_radius_y',
-               value=f'{editor.value} 0 100000',
+               value=f'{editor.value[0]} 0 100000',
                loopid='0',
-               sobj1=f'Bank {hippo["detectors"][0]} {hippo["rot_names"][0]}',
+               sobj1=f'{hippo["bank_prefix"]}{hippo["detectors"][0]} {hippo["rot_names"][0]}',
                nsobj1='90.0')
 ```
-In the final text block we fix all parameters in the MAUD parameter file, free the intensity scale factors (which are per bank in HIPPO) and call a maudText refinement with 3 iterations, phase importing, and plotting. We pass the input filename (ifile) from the editor and we set the output filename (ofile) to After_setup.par. MILK will automatically make changes in place in the editor and maudText with the `riet_analysis_fileToSave` name in milk.json unless ofile is specified to be differently. Its a good practice to use a unique name when you don't need to repeat the analysis. In this case, we only need to perform the setup once and any subsequent iterations on the analysis proceedure can be started from the After_setup.py.
+In the next text block we fix all parameters in the MAUD parameter file, free the intensity scale factors (which are per bank in HIPPO) and call a maudText refinement with 3 iterations, phase importing, and plotting. We pass the input filename (ifile) from the editor and we set the output filename (ofile) to After_setup.par. MILK will automatically make changes in place in the editor and maudText with the `riet_analysis_fileToSave` name in milk.json unless ofile is specified to be differently. Its a good practice to use a unique name when you don't need to repeat the analysis. In this case, we only need to perform the setup once and any subsequent iterations on the analysis proceedure can be started from the After_setup.py.
 ```python
-    # Use MAUD to load the phase and refine the intensity scaling
+    # Use MAUD to load the phases
     #============================================================#
-    editor.fix_all()
-    editor = free_bank_parameters('_inst_inc_spectrum_scale_factor', editor, config)
-    maudText.refinement(itr='3', export_plots=True, import_phases=True,
-                        ifile=editor.ifile, ofile='After_setup.par')
+    maudText.refinement(itr='1', import_phases=True, ifile=editor.ifile,inc_step=False,simple_call=False)
+
+    # Set user parameters from dataset.csv
+    #============================================================#
+    editor.ifile = set_dataset_starting_values(editor,dataset,config_dataset)
+
+    # Ensure backgrounds are reset, refine intensities, and export plots
+    #============================================================#
+    editor.set_val(key='Background',value='0')
+    editor = free_bank_parameters('_inst_inc_spectrum_scale_factor', editor, config_hippo)
+    maudText.refinement(itr='3', export_plots=True,ifile=editor.ifile, 
+                        ofile='After_setup.par',inc_step=True,simple_call=False)
 ```
 The plot output from calling the maudText.refinement method will allow us to double check that the setup looks reasonable. For the 144 bank you should see something like below, which is a good starting point for Rietveld. For instance it looks like there are good estimates for the lattice parameters and the two phases that were imported explained the observed peaks. The background also doesn't look very complicated. 
 <img width="728" alt="image" src="https://user-images.githubusercontent.com/7084261/182912079-0b96dee5-cd8f-4ee1-b587-0e1ebf565831.png">
 
-If you have Cinema configured, the output figures will be displayed via Cinema and open in your web browser.
+If you have Cinema configured, the output figures will be displayed via Cinema and open in your web browser. The final text block communicates with Cinema and visualizes the results.
+
+```python
+    # Build the cinema database and visualize
+    #============================================================#
+    build_cinema_database.main()
+    MILK.cinema.main()
+```
 
 # The Rietveld analysis
 Run the `python 3_analysis.py` script. This should take about 40 minutes running in parallel. In this script a sequence of refinements are specified that sequentially improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD. Before refinements we initialize parameters to good initial estimates. In the first refinement background is refined with the incident intensity. Then the lattice parameters are refined using the Lebail arbitrary texture model (Ok to do for getting high quality estimates of the best fit, of peak shape, and lattice parameter when there is minimal peak overlap between phases). Next lattice parameters are fixed and difc refined. This is followed by also freeing cell and broadening parameters. We can refine both difc and lattice parameter because we fixed one of the difc instances in the setup.py. Next the Lebail intensities are replaced with a EWIMV texture modeled and the phase fractions are refined. This is followed by Biso and lastly, all of the parameters are refined together so that we have error estimates. This refinement procedure is sufficient for many run-of-the-mill texture measurements on HIPPO. The final result of the texture fit can be observed in the output polefigures and in the 2D plots. The 120 bank with 90.0 degree omega sample rotation looks like: 
