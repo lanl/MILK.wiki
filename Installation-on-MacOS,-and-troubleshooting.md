@@ -20,8 +20,7 @@ Steps:
    * Clone the repository: https://github.com/cinemascience/cinema_debye_scherrer
 
 5. Link MAUD and Cinema to MILK
-   * Use command `milk-config.py /application/Maud.app /path/to/MILK -c /path/to/cinema`
-   * `/path/to/MILK` CANNOT be replaced with `pwd` even if config is called in the MILK folder. This causes some issues internally due to the accessibility of the command `pwd`.
+   * Use command `milk-config.py /application/Maud.app -c /path/to/cinema`
    * Cinema arguments are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD and MILK paths are required.
 
 Troubleshooting:
