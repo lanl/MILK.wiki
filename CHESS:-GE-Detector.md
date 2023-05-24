@@ -38,4 +38,16 @@ of Debye-Sherrer rings. In this case the "max-filter" is usually recommended.'''
 
 Wavelength: 0.1839
 
+# Setup the folder
+After you have completed the setup of the rietveld environment, setup the files used for this example using:
+
+`milk-examples.py -e 4`
+
+This will copy the files for the detector calibration and integration example into the current working directory.
+
+
 <img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
+
+
+
+<img width="700" alt="image" src="https://github.com/lanl/MILK/assets/26676287/3747abf3-99f2-48a3-97e7-a3c23f539ac6">
