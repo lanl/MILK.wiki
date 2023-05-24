@@ -62,11 +62,16 @@ Inside the folder "calibration_files" contains:
 4. A provided poni file that we will now provide a walk-through to generate using pyFAI.
 
 
-Launch pyFAI using:
+With the rietveld conda environment active, navigate to "calibration_files" subfolder and launch pyFAI using:
 
 ```
 pyFAI-calib2 CeO2_126.tif -w 0.1839 -m mask.edf -n points.npt -c CeO2 --fix-rot3
 ```
+
+Use the colormap tool <img width="100" alt="colormap" src="https://github.com/lanl/MILK/assets/26676287/2141983d-db1a-4761-8cd2-cba3d5aa8a46"> to adjust the color range to better visualize the rings:
+
+<img width="500" alt="adjust color filter" src="https://github.com/lanl/MILK/assets/26676287/023c34c0-30bf-490b-99be-b413a44e5a12">
+
 
 <img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
 
