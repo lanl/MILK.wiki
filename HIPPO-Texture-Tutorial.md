@@ -122,7 +122,7 @@ Going into the dataset using the edit object button in MAUD we can identify the 
 Save the MAUD instance as 3_rotation.par to the working directory for the MILK analysis.
 
 # Building the MILK database
-To build the database run build_database.py. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
+To build the database run `python 1_build_database.py`. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
 ```python
 import MILK
 import glob
@@ -175,7 +175,7 @@ Your MILK analysis folder should now have data in "runXXX" folders and the data 
 <img width="331" alt="image" src="https://user-images.githubusercontent.com/7084261/182249159-2528aaf5-88ef-4f22-b05a-895433c9dd14.png">
 
 # Import phases and set HIPPO detector options
-Run the setup.py script. This will edit the Initial.par in each run folder based on the hippo.json and milk.json options and run an initial refinement in MAUD with the phases imported. You will notice that there are two helper functions defined which loop through the 45 HIPPO detector instances and frees or fixes parameters. These type of functions aren't provided by MILK directly, and must be written for a particular instrument layout.
+Run the `2_setup.py` script. This will edit the Initial.par in each run folder based on the hippo.json and milk.json options and run an initial refinement in MAUD with the phases imported. You will notice that there are two helper functions defined which loop through the 45 HIPPO detector instances and frees or fixes parameters. These type of functions aren't provided by MILK directly, and must be written for a particular instrument layout.
 ```python
 def free_bank_parameters(keyname, editor, hippo):
     for detid, bankRange in enumerate(hippo["banks"]):
