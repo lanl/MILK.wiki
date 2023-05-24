@@ -11,12 +11,12 @@
      * [Neutron Diffraction - HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
      * [X-ray Diffraction - Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
           * [Texture]()
-* [Spotlight]
-     * [Non-sequential Differential Evolution]()
-     * [Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
-* [Cinema]
+* Visualization with Cinema
      * [Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
      * [Bandit](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
+* Spotlight
+     * [Non-sequential Differential Evolution]()
+     * [Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
      * [CHESS: GE Detector](https://github.com/lanl/MILK/wiki/CHESS:-GE-Detector)
      * [APS-1ID: Multigeometry Hydra Detector]()
