@@ -322,9 +322,21 @@ If you have Cinema configured, the output figures will be displayed via Cinema a
 ```
 
 # The Rietveld analysis
-Run the `python 3_analysis.py` script. This should take about 40 minutes running in parallel. In this script a sequence of refinements are specified that sequentially improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD. Before refinements we initialize parameters to good initial estimates. In the first refinement background is refined with the incident intensity. Then the lattice parameters are refined using the Lebail arbitrary texture model (Ok to do for getting high quality estimates of the best fit, of peak shape, and lattice parameter when there is minimal peak overlap between phases). Next lattice parameters are fixed and difc refined. This is followed by also freeing cell and broadening parameters. We can refine both difc and lattice parameter because we fixed one of the difc instances in the setup.py. Next the Lebail intensities are replaced with a EWIMV texture modeled and the phase fractions are refined. This is followed by Biso and lastly, all of the parameters are refined together so that we have error estimates. This refinement procedure is sufficient for many run-of-the-mill texture measurements on HIPPO. The final result of the texture fit can be observed in the output polefigures and in the 2D plots. The 120 bank with 90.0 degree omega sample rotation looks like: 
+Run the `python 3_analysis.py` script. This should take about 40 minutes running in parallel.
+
+In this script a sequence of refinements are specified that sequentially improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD. Before refinements, we initialize parameters to good initial estimates.
+* In the first refinement background is refined with the incident intensity.
+* Then, the lattice parameters are refined using the Lebail arbitrary texture model (Ok to do for getting high quality estimates of the best fit, of peak shape, and lattice parameter when there is minimal peak overlap between phases).
+* Next lattice parameters are fixed and difc refined.
+* This is followed by also freeing cell and broadening parameters. We can refine both difc and lattice parameter because we fixed one of the difc instances in the setup.py.
+* Next the Lebail intensities are replaced with a EWIMV texture modeled and the phase fractions are refined. This is followed by Biso and 
+* Lastly, all of the parameters are refined together so that we have error estimates.
+
+This refinement procedure is sufficient for many run-of-the-mill texture measurements on HIPPO. The final result of the texture fit can be observed in the output polefigures and in the 2D plots. The 120 bank with 90.0 degree omega sample rotation looks like: 
+
 <img width="500" alt="image" src="https://user-images.githubusercontent.com/7084261/182940811-8cdd32cf-7958-4412-978b-8156deff8a75.png">
-and the texture for alpha 
+
+and the texture for alpha:
 
 <img width="846" alt="image" src="https://user-images.githubusercontent.com/7084261/182941276-86c4ba70-cc4f-4f04-b11e-cf9d1ba65493.png">
 
