@@ -38,4 +38,4 @@ of Debye-Sherrer rings. In this case the "max-filter" is usually recommended.'''
 
 Wavelength: 0.1839
 
-![](https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4)
+(img width="994" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4")
