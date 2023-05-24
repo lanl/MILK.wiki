@@ -62,6 +62,12 @@ Inside the folder "calibration_files" contains:
 4. A provided poni file that we will now provide a walk-through to generate using pyFAI.
 
 
+Launch pyFAI using:
+
+```
+pyFAI-calib2 CeO2_126.tif -w 0.1839 -m mask.edf -n points.npt -c CeO2 --fix-rot3
+```
+
 <img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
 
 
