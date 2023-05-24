@@ -1,7 +1,9 @@
 This repository includes 3 complete examples with data for anyone who downloads the package to run as a verification that the installation is done correctly. Additionally, it also serves as tutorials to introduce the various functionalities of the MILK package.
 
-[Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
+Setup the examples using `milk-examples.py`. The folder you run this script in will be the folder where the example files are copied.
 
-[Neutron Diffraction - HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
+Type `milk-examples.py -e 1` to setup the files for [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
 
-[X-ray Diffraction - Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
+Type `milk-examples.py -e 2` to setup the files for [Neutron Diffraction - HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
+
+Type `milk-examples.py -e 3` to setup the files for [X-ray Diffraction - Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
