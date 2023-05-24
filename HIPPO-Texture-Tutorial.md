@@ -112,7 +112,7 @@ Click next and make sure the treat rotations as seperate datasets/instruments is
 
 <img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182247149-f4fceb30-7377-4d19-be95-4c25262cf395.png">
 
-Click Finish and navigate to the Plot 2D view and scroll through the datasets to identify the set of banks to remove and add these to the hippo.json.
+Click Finish and navigate to the Plot 2D view and scroll through the datasets to identify the set of banks to remove and add these to the hippo.json (the banks to remove are already added in the example).
 
 <img width="920" alt="image" src="https://user-images.githubusercontent.com/7084261/182247731-de4e0fd3-4553-4548-9d21-0f97dd6c86a3.png">
 
