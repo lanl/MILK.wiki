@@ -1,20 +1,8 @@
 # Setup the folder
-* Navigate to a directory to run the analysis in. 
-* In a terminal activate the MILK conda environment and navigate to the directory (list available environments first if needed):
-```bash
-conda env list
-conda activate Rietveld
-```
-* To create the folder directory/HIPPO/texture from MILK with all the needed files start python
-```bash
-python
-```
-then run in python 
-```python
-import MILK
-MILK.examples.hippo_texture()
-exit()
-```
+After you have completed the setup of the rietveld environment, setup the files used for this example using:
+
+`milk-examples.py -e 2`
+
 This will copy the files in the HIPPO data analysis example to the current directory in a subfolder HIPPO/texture/.
 
 Create a folder for all GDA files that need to be analyzed and copy all GDA files (e.g. a series of triplets of runs from texture measurements) into HIPPO/texture/data:
