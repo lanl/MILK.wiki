@@ -343,5 +343,3 @@ and the texture for alpha:
 <img width="1245" alt="image" src="https://user-images.githubusercontent.com/7084261/182940923-4ca79ccd-90a2-4d35-ae6b-4c21f9ac8fd5.png">
 
 There is still some room for improvement in the peak broadening modeling, but texture should be appropriate.
-
-TODO: should be -45 22.5 and 45 rotations. Get Sven's input.
