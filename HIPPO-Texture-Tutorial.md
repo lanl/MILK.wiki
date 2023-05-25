@@ -5,12 +5,7 @@ After you have completed the setup of the rietveld environment, setup the files 
 
 This will copy the files in the HIPPO data analysis example to the current directory in a subfolder HIPPO/texture/.
 
-Create a folder for all GDA files that need to be analyzed and copy all GDA files (e.g. a series of triplets of runs from texture measurements) into HIPPO/texture/data:
-```
-mkdir HIPPO/texture/data
-cp /source/of/gda/files/{filenames}.gda HIPPO/texture/data/
-```
-or unzip a ZIP with GDA files into data/.
+data.zip contains the .gda data files and a .prm file. Unzip these files into HIPPO/texture/data folder.
 
 # Input json setup
 There are three input sets defined milk.json, hippo.json, and dataset.json. They all need to be modified.
