@@ -70,7 +70,7 @@ pyFAI-calib2 CeO2_126.tif -w 0.1839 -m mask.edf -n points.npt -c CeO2 --fix-rot3
 
 Use the colormap tool <img width="20" alt="colormap" src="https://github.com/lanl/MILK/assets/26676287/2141983d-db1a-4761-8cd2-cba3d5aa8a46"> to adjust the color range to better visualize the rings:
 
-<img width="500" alt="adjust color filter" src="https://github.com/lanl/MILK/assets/26676287/023c34c0-30bf-490b-99be-b413a44e5a12">
+<img width="800" alt="adjust color filter" src="https://github.com/lanl/MILK/assets/26676287/023c34c0-30bf-490b-99be-b413a44e5a12">
 
 Next, enter detector description manually by clicking on the three dots in the detector box -> Manual definition -> enter the pixel and detector sizes -> click "OK":
 
@@ -80,13 +80,13 @@ Click "Next >" onto "Mask". Since a mask is provided in this tutorial, nothing n
 
 Click "Next >" onto "Peak picking". With the provided points.npt file, we can see that 5 rings are already identified. We do not want to identify partial rings, counting the rings on the image, enter  "12" in "Amount of ring to extract" and "2" in "Number of peaks per degree" then click "Extract more rings", we see the rest of the rings are identified and peaks populated. If you over-count the rings and some partial rings are selected, you can simply delete them by clicking the red X boxes.
 
-<img width="500" alt="extracting peaks" src="https://github.com/lanl/MILK/assets/26676287/f47594cf-c3e8-4f40-8081-a84df85a6ea2">
+<img width="800" alt="extracting peaks" src="https://github.com/lanl/MILK/assets/26676287/f47594cf-c3e8-4f40-8081-a84df85a6ea2">
 
 Save the points data and overwrite points.npt.
 
 When clicking "Next >", pyFAI automatically begins fitting the model to the peaks previously identified. The parameters can be adjusted and re-fit if needed. Then, pyFAI will perform integration in the next section. The top plot shows a 2D visualization of each peak on the rings, and the bottom plot shows the summed results. You can click and drag on the bottom intensity plot to zoom in on the pattern. The vertical lines 
 
-<img width="500" alt="image" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
+<img width="800" alt="image" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
 
 Finally, save the results as .poni file, replace the det0.poni in the folder.
 
