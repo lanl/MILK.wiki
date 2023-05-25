@@ -59,7 +59,7 @@ Inside the folder "calibration_files" contains:
 1. A tiff image of the measured rings, "CeO2_126.tif"
 2. A mask file, "mask.edf", that provides a mask for pyFAI to identify the valid pixels on the image. The valid pixels corresponds to 0, and is a uniquely generated file corresponding to the specific experiment and instrument. For more details, users are referred to the documentation: [pyFAI mask convention](https://pyfai.readthedocs.io/en/master/conventions.html?highlight=mask#mask), [pyFAI mask generation](https://pyfai.readthedocs.io/en/master/usage/cookbook/calib-gui/index.html?highlight=mask#defining-the-mask)
 3. A points file, "points.npt", that contains the set of control point used by pyFAI to calibrate the geometry of a scattering experiment.
-4. A provided poni file that we will now provide a walk-through to generate using pyFAI.
+4. A provided poni file that we will now provide a walk-through to generate using pyFAI, assuming that we do not have detector information.
 
 
 With the rietveld conda environment active, navigate to "calibration_files" subfolder and launch pyFAI using:
@@ -72,15 +72,22 @@ Use the colormap tool <img width="20" alt="colormap" src="https://github.com/lan
 
 <img width="500" alt="adjust color filter" src="https://github.com/lanl/MILK/assets/26676287/023c34c0-30bf-490b-99be-b413a44e5a12">
 
+Next, enter detector description manually by clicking on the three dots in the detector box -> Manual definition -> enter the pixel and detector sizes -> click "OK":
 
+<img width="800" alt="manual detector description" src="https://github.com/lanl/MILK/assets/26676287/7764a62e-3c75-4772-81f8-b9fb74b202c9">
 
-<img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/cff3f664-0182-4bd7-913c-daaa2f0054c4">
+Click "Next >" onto "Mask". Since a mask is provided in this tutorial, nothing needs to be done here. But you can manually draw the mask using the tools in this section and then save the mask for other datasets from the same detector.
 
+Click "Next >" onto "Peak picking". With the provided points.npt file, we can see that 5 rings are already identified. We do not want to identify partial rings, counting the rings on the image, enter  "12" in "Amount of ring to extract" and "2" in "Number of peaks per degree" then click "Extract more rings", we see the rest of the rings are identified and peaks populated. If you over-count the rings and some partial rings are selected, you can simply delete them by clicking the red X boxes.
 
+<img width="500" alt="extracting peaks" src="https://github.com/lanl/MILK/assets/26676287/f47594cf-c3e8-4f40-8081-a84df85a6ea2">
 
+Save the points data and overwrite points.npt.
 
-<img width="400" alt="image" src="https://github.com/lanl/MILK/assets/26676287/3747abf3-99f2-48a3-97e7-a3c23f539ac6">
+When clicking "Next >", pyFAI automatically begins fitting the model to the peaks previously identified. The parameters can be adjusted and re-fit if needed. Then, pyFAI will perform integration in the next section. The top plot shows a 2D visualization of each peak on the rings, and the bottom plot shows the summed results. You can click and drag on the bottom intensity plot to zoom in on the pattern. The vertical lines 
 
+<img width="500" alt="image" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
 
+Finally, save the results as .poni file, replace the det0.poni in the folder.
 
 # 1D integration
