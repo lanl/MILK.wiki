@@ -1,4 +1,5 @@
-MILK requires the current MAUD experimental build due to feature development and java support. Only OSX is currently compiled by Luca. Python requirements are packaged in the conda environement.yml.
+MILK requires MAUD versions greater than 2.995.
+Python requirements are packaged in the conda environement.yml.
 
 To install:
 1. install anaconda or miniconda
