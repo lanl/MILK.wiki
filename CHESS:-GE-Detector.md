@@ -48,7 +48,7 @@ Save the points data and overwrite points.npt.
 
 When clicking "Next >", pyFAI automatically begins fitting the model to the peaks previously identified. The parameters can be adjusted and re-fit if needed. Then, pyFAI will perform integration in the next section. The top plot shows a 2D visualization of each peak on the rings, and the bottom plot shows the summed results. You can click and drag on the bottom intensity plot to zoom in on the pattern. The data is not dark-field corrected, therefore we see the vertical lines behind the pattern.
 
-<img width="800" alt="image" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
+<img width="800" alt="integrated results" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
 
 Finally, save the results as .poni file, replace the det0.poni in the folder.
 
@@ -61,7 +61,7 @@ of Debye-Sherrer rings. In this case the "max-filter" is usually recommended: `p
 
 # Running Rietveld analysis
 
-After setting up the calibration files, with the other provided files in the example, we can simply call `bash tutorial.sh` and run everything. The following section will go into more detail of the setup of the bash script and other parameter files so that you can modify them for your data.
+After setting up the calibration files, with the other provided files in the example, we can simply call `./tutorial.sh` and run everything. The following section will go into more detail of the setup of the bash script and other parameter files so that you can modify them for your data.
 
 # Calibration details
 
@@ -176,3 +176,7 @@ def write_json():
 ```
 
 The output "esg" format will print one esg file per loop. In the case of 1D integration, there is only one loop. But in the case of 2D integration, it will generate a series of files with one loop in each. To condense the files, use "esg1" format and it will simply append the integration data of each loop after each other into one single file. Additionally, the option "esg_detector" will also output the data formatted for inclined detector geometry. To do so, the script checks a pickled "binned_detector_coord0" file that contains coordinate data that allows interpolation between the binned detector pixels for integration.
+
+Finally, in the simple_results.txt file, we can see the refinement process for the 3 runs. They are in order of being processed, i.e. first 6 are the 1D integration refinement, middle 6 are the 2D integration refinement, and the last 7 are the 2D detector refinement.
+
+<img width="800" alt="simple results" src="https://github.com/lanl/MILK/assets/26676287/37344b68-7f6c-40f1-ad09-33a4f3e1f3cf">
