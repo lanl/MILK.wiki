@@ -19,7 +19,7 @@
      * [Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
      * [CHESS: GE Detector](https://github.com/lanl/MILK/wiki/CHESS:-GE-Detector)
-     * [APS-1ID: Multigeometry Hydra Detector]()
+     * [APS-1ID: Multigeometry Hydra Detector](https://github.com/lanl/MILK/wiki/APS-1ID:-Multigeometry-Hydra-Detector)
      * [euXFEL-HED: Multigeometry Detector]()
      * [SLAC-MEC: Multigeometry Detector]()
 * [Realtime Rietveld with Globus Workflow]()
