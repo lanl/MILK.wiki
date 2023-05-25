@@ -54,9 +54,9 @@ Finally, save the results as .poni file, replace the det0.poni in the folder.
 
 Additional thoughts:
 
+The pyFAI package has a `pyFAI-average -h` tool that can be used to average out a set of dark current images using mean or median filter (along the image stack). One can also reject outliers be specifying a cutoff (remove cosmic rays / zingers from dark).
+
 pyFAI can also be used to merge many images from the same sample when using a small beam and reduce the spotty-ness
 of Debye-Sherrer rings. In this case the "max-filter" is usually recommended: `pyFAI-average CeO2.ge2 -d dark.ge2 -F tif`
-
-The pyFAI package has a `pyFAI-average -h` tool that can be used to average out a set of dark current images using mean or median filter (along the image stack). One can also reject outliers be specifying a cutoff (remove cosmic rays / zingers from dark).
 
 # 1D integration
