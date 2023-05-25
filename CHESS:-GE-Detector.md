@@ -180,3 +180,5 @@ The output "esg" format will print one esg file per loop. In the case of 1D inte
 Finally, in the simple_results.txt file, we can see the refinement process for the 3 runs. They are in order of being processed, i.e. first 6 are the 1D integration refinement, middle 6 are the 2D integration refinement, and the last 7 are the 2D detector refinement.
 
 <img width="800" alt="simple results" src="https://github.com/lanl/MILK/assets/26676287/37344b68-7f6c-40f1-ad09-33a4f3e1f3cf">
+
+The ".par" files are also updated during the refinement process. We can see the improvement in the "rwp%" column which is essentially a best-of-fit indicator. From this point on, using the .poni file and the refined .par files, we would be ready to proceed to process other measurements now that we have calibrated for the detector's position and geometry.
