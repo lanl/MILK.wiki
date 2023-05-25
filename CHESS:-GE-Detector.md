@@ -185,7 +185,7 @@ Finally, in the simple_results.txt file, we can see the refinement process for t
 
 The ".par" files are also updated during the refinement process. We can see the improvement in the "rwp%" column which is essentially a best-of-fit indicator. From this point on, using the .poni file and the refined .par files, we would be ready to proceed to process other measurements now that we have calibrated for the detector's position and geometry.
 
-* Final Comment
+# Final Comment
 
 From this point, we can run `milk-poni-export.py` to take the refined detector parameters and generate an adjusted .poni file:
 
