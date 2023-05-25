@@ -20,7 +20,7 @@
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
      * [CHESS: GE Detector](https://github.com/lanl/MILK/wiki/CHESS:-GE-Detector)
      * [APS-1ID: Multigeometry Hydra Detector](https://github.com/lanl/MILK/wiki/APS-1ID:-Multigeometry-Hydra-Detector)
-     * [SLAC-MEC: Multigeometry Detector]()
+     * [SLAC-MEC: Multigeometry Detector](https://github.com/lanl/MILK/wiki/SLAC-MEC:-Multigeometry-Detector)
      * [euXFEL-HED: Multigeometry Detector]()
 * [Realtime Rietveld with Globus Workflow]()
 * [MILK Command-line Tools]()
