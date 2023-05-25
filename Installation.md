@@ -9,6 +9,11 @@ To install:
 git clone https://github.com/lanl/MILK.git
 ```
 
+If you don't use git, you might need to configure proxy settings. The command line git must work before going on to step 3.
+```
+git config --global http.proxy http://yourproxy:port#### 
+```
+
 3. To install MILK locally in terminal navigate to the repository and run
 ```bash
 conda env create -f environment.yml
