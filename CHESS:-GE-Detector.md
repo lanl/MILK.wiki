@@ -28,7 +28,9 @@ With the rietveld conda environment active, navigate to "calibration_files" subf
 pyFAI-calib2 CeO2_126.tif -w 0.1839 -m mask.edf -n points.npt -c CeO2 --fix-rot3
 ```
 
-In this command, we are specifying the diffraction image, "CeO2_126.tif", as a required argument, and we are also providing additional information such as the wavelength, 0.1839, the mask file, "mask.edf", an initial set of points identifying the rings, "points.npt", the calibrant, "CeO2", and rot3 parameter is fixed. These information can be left blank and entered later in the pyFAI GUI interface.
+In this command, we are specifying the diffraction image, "CeO2_126.tif", as a required argument, and we are also providing additional information such as the wavelength<sup>1</sup>, 0.1839 angstrom, the mask file, "mask.edf", an initial set of points identifying the rings, "points.npt", the calibrant, "CeO2", and rot3 parameter is fixed. These information can be left blank and entered later in the pyFAI GUI interface.
+
+<sup>1</sup>Wavelength of the beam is often measured as part of the experiment process, but in case that it is not known, it is possible to refine multiple detector positions with the intensities to obtain the wavelength after removing the correlation.
 
 Use the colormap tool <img width="20" alt="colormap" src="https://github.com/lanl/MILK/assets/26676287/2141983d-db1a-4761-8cd2-cba3d5aa8a46"> to adjust the color range to better visualize the rings:
 
@@ -182,3 +184,7 @@ Finally, in the simple_results.txt file, we can see the refinement process for t
 <img width="800" alt="simple results" src="https://github.com/lanl/MILK/assets/26676287/37344b68-7f6c-40f1-ad09-33a4f3e1f3cf">
 
 The ".par" files are also updated during the refinement process. We can see the improvement in the "rwp%" column which is essentially a best-of-fit indicator. From this point on, using the .poni file and the refined .par files, we would be ready to proceed to process other measurements now that we have calibrated for the detector's position and geometry.
+
+From this point, we can run `milk-poni-export.py` to take the refined detector parameters and generate an adjusted .poni file:
+
+`milk-poni-export.py Detector_ang_cal_2d.par -d det0 -o results`
