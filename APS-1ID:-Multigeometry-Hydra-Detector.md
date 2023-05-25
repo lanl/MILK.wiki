@@ -5,6 +5,8 @@ After you have completed the setup of the rietveld environment, setup the files 
 
 This will copy the files for the APS Multi-geometry Hydra detector example as a subfolder in the Detector_Calibrations folder.
 
+# Rotation of points
+
 This example is very similar to the previous one, but instead of one detector image, we have 4 detectors:
 
 <img width="400" alt="Combined image" src="https://github.com/lanl/MILK/assets/26676287/9d0da4c4-18a1-4d2c-bc6c-577f44035bfc">
