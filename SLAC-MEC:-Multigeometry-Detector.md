@@ -29,15 +29,17 @@ Next, there are many tools available to do this, but I used the polygon selectio
 
 <img width="600" alt="mask step 2" src="https://github.com/lanl/MILK/assets/26676287/e57eecfe-2f6e-496f-b75b-f8a9b54b2a88">
 
-Save the mask as "mask1.edf" for potential future uses. Now going to the next part, we see that pyFAI is now showing the image with the masked regions removed. This image is more difficult due to the rings are discontinuous. We have previously used "Extract contiguous peaks" before and now we will also use "Change the ring number" tool to group together the discontinuous parts:
+Save the mask as "mask1.edf" for potential future uses. Now going to the next part, we see that pyFAI is now showing the image with the masked regions removed. This image is more difficult due to the rings are discontinuous. We have previously used "Extract contiguous peaks" before and now we will also use "multi-select" tool to group together the discontinuous parts:
 
-<img width="400" alt="point grouping" src="https://github.com/lanl/MILK/assets/26676287/2c824a0a-da09-48e5-a7e0-937a82e023c8">
+<img width="400" alt="multi select" src="https://github.com/lanl/MILK/assets/26676287/289744c8-b21d-4d71-8f47-7579278523f1">
 
-The changing ring number tool's selection zone is a rectangle, so it is more convenient to pick the outer-most ring first.Since this image is quite noisy, we will need to select 3 rings for pyFAI to be able to identify the last two. Start with the third one:
+The multi-select tool is active when it does not have a check-mark next to the plus-signs. In this mode, any peaks you select will be automatically grouped into the same ring number. To advance the ring number, click the plus-signs so the check-mark shows up, select any peak, undo the peak selection, click the plus-signs again to remove the check-mark, and now you can continue multi-select peaks with the same ring number.
 
-<img width="600" alt="third ring selected" src="https://github.com/lanl/MILK/assets/26676287/dbae5c45-1f0b-4bff-90a1-5f72b81fdabb">
+Since this image is quite noisy, we will need to select 3 rings for pyFAI to be able to identify the last two. Using ring 3 as example of the multi-select:
 
-Now use the change ring number tool and select all of the points. We will see on the right that the previous partial rings now have 0 peaks, and all the peaks are grouped together in a new "f" part with ring number 6. We will delete the 0 peak rings and change the ring number to 3. Next, repeat the process for ring 2. Ring 1 is continuous as shown so we don't need to do any grouping. You can also click on a ring section repeatedly to add more peaks and increase the density if you would like. Now enter "2" in "Amount of rings to extract", then click "extract more rings", pyFAI would be able to successfully identify the two final rings, and your points should look like this:
+<img width="600" alt="third ring selected" src="https://github.com/lanl/MILK/assets/26676287/4b588a08-9ab9-4d63-8e7c-b6932e1b7155">
+
+We can just change the ring number from 1 to 3. Next, repeat the process for ring 2. Ring 1 is continuous as shown so we don't need to do anything special. You can click on a ring section repeatedly to add more peaks and increase the density if necessary. Now enter "2" in "Amount of rings to extract", then click "extract more rings", pyFAI would be able to successfully identify the two final rings, and your points should look something like this:
 
 <img width="600" alt="5 rings selected" src="https://github.com/lanl/MILK/assets/26676287/ec459404-085c-4a83-a89a-f66d93cd1e93">
 
@@ -45,9 +47,9 @@ Save the points as "points1.npt" for potential future uses. It is always good to
 
 <img width="600" alt="Fitted points" src="https://github.com/lanl/MILK/assets/26676287/3a7a1b7e-ef63-4911-b8fb-c0023f01ab1e">
 
-Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each image may be of different number of pixels. For example, detector 2 image has 777 x 805 pixels. The mask for this one is simpler, just mask between 0 and 0 would be sufficient. Grouping the points is harder here since part of ring 2 would be inevitably selected when attempting to group ring 1. We can simply leave ring 1 as multiple parts, but indicate that they are all part of ring 1, and we see that pyFAI is able to identify the third ring:
+Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each image may be of different number of pixels. For example, detector 2 image has 777 x 805 pixels. The mask for this one is simpler, just mask between 0 and 0 would be sufficient. Selecting rings 1 and 2 as we did before, and we see that pyFAI is able to identify the third ring:
 
-<img width="600" alt="det2 points" src="https://github.com/lanl/MILK/assets/26676287/e47966e9-633d-466e-bc0b-e8e6dd20b3d3">
+<img width="600" alt="det2 points" src="https://github.com/lanl/MILK/assets/26676287/97c7d8fa-c035-4a8d-8c34-1534d7b222cd">
 
 Save the result as "det2.poni". Now we move onto the third detector, "quad2_sample_ccw_fh.tif". This image is more noisy than the previous 2. The detector dimension and mask steps are similar, but we need to take great care in identifying the first few rings on the peak picking step, otherwise pyFAI would have difficulty extracting the remaining rings.
 
