@@ -59,8 +59,9 @@ Then zoom-in and use the removal tool to delete peaks that are not on the ring:
 
 <img width="600" alt="first ring remove peaks" src="https://github.com/lanl/MILK/assets/26676287/6c8956bb-76a0-4c88-a058-0ee9e2de1b00">
 
-Take your time and repeat this for the next 3 rings, remember you don't have to group them if not possible, just make sure the parts of the same ring get the number.
-
-With 4 dense rings identified, pyFAI should be able to extract the remaining rings, including the second to last ring that is so faint that it is hard to see with our own eyes.
+Take your time and repeat this for the next 3 rings, remember you don't have to group them if not possible, just make sure the parts of the same ring get the same number. With 4 dense rings identified, pyFAI should be able to extract the remaining rings, including the second to last ring that is so faint that it is hard to see with our own eyes. The fitted result is shown below:
 
 <img width="600" alt="det3 done" src="https://github.com/lanl/MILK/assets/26676287/eff1e125-2b9f-4a6c-b9aa-253b13cb0c1b">
+
+Save the mask, points, and poni files as mask3.edf, points3.npt, and det3.poni.
+
