@@ -65,6 +65,6 @@ Take your time on this. With 4 dense rings identified, change the ring numbers t
 
 <img width="600" alt="det3 done" src="https://github.com/lanl/MILK/assets/26676287/eff1e125-2b9f-4a6c-b9aa-253b13cb0c1b">
 
-Save the mask, points, and poni files as mask3.edf, points3.npt, and det3.poni. Finally, for the fourth detector, perform the same steps by identifying 4 rings. Start the ring counter at 3, then extract 9 more rings.
+Save the mask, points, and poni files as mask3.edf, points3.npt, and det3.poni. Finally, for the fourth detector, perform the same steps by identifying 4 rings. Start the ring counter at 3, i.e. 3, 4, 5, 6, then extract 9 more rings.
 
 <img width="600" alt="det4 final" src="https://github.com/lanl/MILK/assets/26676287/5c459c1e-214e-41ef-a91f-550ac3f9b517">
