@@ -33,7 +33,7 @@ Save the mask as "mask1.edf" for potential future uses. Now going to the next pa
 
 <img width="400" alt="multi select" src="https://github.com/lanl/MILK/assets/26676287/289744c8-b21d-4d71-8f47-7579278523f1">
 
-The multi-select tool is active when it does not have a check-mark next to the plus-signs. In this mode, any peaks you select will be automatically grouped into the same ring number. To advance the ring number, click the plus-signs so the check-mark shows up, select any peak, undo the peak selection, click the plus-signs again to remove the check-mark, and now you can continue multi-select peaks with the same ring number.
+The multi-select tool is active when it does not have a check-mark next to the plus-signs. In this mode, any peaks you select will be automatically grouped into the same ring number. To advance the ring number, click the plus-signs so the check-mark shows up, select any peak, undo the peak selection, click the plus-signs again to remove the check-mark, and now you can continue multi-select peaks with the same ring number. If your pyFAI actually displays an adjustable value between the plus-signs (as the pyFAI documentation seems to indicate), then that's even more intuitive to use!
 
 Since this image is quite noisy, we will need to select 3 rings for pyFAI to be able to identify the last two. Using ring 3 as example of the multi-select:
 
@@ -53,17 +53,18 @@ Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each im
 
 Save the result as "det2.poni". Now we move onto the third detector, "quad2_sample_ccw_fh.tif". This image is more noisy than the previous 2. The detector dimension and mask steps are similar, but we need to take great care in identifying the first few rings on the peak picking step, otherwise pyFAI would have difficulty extracting the remaining rings.
 
-For first ring, click 2 - 3 times on each of the sections to put lots of peaks on the ring, group them into 1 ring:
+For the first few rings, click 2 - 3 times on each of the sections to put lots of peaks on the ring:
 
-<img width="600" alt="first ring" src="https://github.com/lanl/MILK/assets/26676287/6278243b-0abc-4efd-95e3-9db36aa26006">
+<img width="600" alt="first ring" src="https://github.com/lanl/MILK/assets/26676287/0e090748-0299-4c16-8e70-7a768d33d756">
 
 Then zoom-in and use the removal tool to delete peaks that are not on the ring:
 
 <img width="600" alt="first ring remove peaks" src="https://github.com/lanl/MILK/assets/26676287/6c8956bb-76a0-4c88-a058-0ee9e2de1b00">
 
-Take your time and repeat this for the next 3 rings, remember you don't have to group them if not possible, just make sure the parts of the same ring get the same number. With 4 dense rings identified, pyFAI should be able to extract the remaining rings, including the second to last ring that is so faint that it is hard to see with our own eyes. The fitted result is shown below:
+Take your time on this. With 4 dense rings identified, change the ring numbers to 9, 10, 11, 12 instead of 1, 2, 3, 4. Now pyFAI should be able to extract the remaining rings, including the second to last ring that is so faint that it is hard to see with our own eyes. The fitted result is shown below:
 
 <img width="600" alt="det3 done" src="https://github.com/lanl/MILK/assets/26676287/eff1e125-2b9f-4a6c-b9aa-253b13cb0c1b">
 
-Save the mask, points, and poni files as mask3.edf, points3.npt, and det3.poni.
+Save the mask, points, and poni files as mask3.edf, points3.npt, and det3.poni. Finally, for the fourth detector, perform the same steps by identifying 4 rings. Start the ring counter at 3, then extract 9 more rings.
 
+<img width="600" alt="det4 final" src="https://github.com/lanl/MILK/assets/26676287/5c459c1e-214e-41ef-a91f-550ac3f9b517">
