@@ -8,8 +8,8 @@
 **Tutorials**
 * [Examples](https://github.com/lanl/MILK/wiki/Example-datasets)
      * [1 - Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
-     * [2 - NeD HIPPO Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
-     * [3 - NeD HIPPO Furnace Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Furnace-Tutorial)
+     * [2 - NeD HIPPO Robot Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial)
+     * [3 - NeD HIPPO Furnace Non-sequential Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Furnace-Tutorial)
      * [4 - XRD Texture]()
      * [5 - XRD Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
      * [6 - XRD Non-sequential Differential Evolution]()
