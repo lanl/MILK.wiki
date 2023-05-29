@@ -75,10 +75,10 @@ One way to determine the starting ring number is to launch Maud with the CeO2 ph
 
 # Integrate and refinement
 
-In the "tutorial.sh" of this example, we will see the arguments are given by the shortened notations "-" instead of "--". Notice that the image files given are not the rotated ones:
+Next, we will compose the "tutorial.sh" for this example. Simply copy the tutorial.sh from a previous example and then replace the relevant input arguments. We will provide the unrotated image files. The integrate script call should look like:
 
 ```bash
-milk-integrate-mg.py \
+milk-integrate.py \
     "calibration/quad0_sample.tiff" "calibration/quad1_sample.tiff" "calibration/quad2_sample.tiff" "calibration/quad3_sample.tiff" \
     -j "detector.azimint.json" \
     -o "result" \
@@ -88,11 +88,41 @@ milk-integrate-mg.py \
     -hp
 ```
 
-This is matched in the .json file where we specify the rotations to be done on the image within Maud:
+The unrotated image files are matched in the .json file where we specify the rotations to be done on the image within Maud:
 
 ```json
 "data_ops": ["rotccw flipud","rotccw fliplr","rotccw fliplr","rotccw flipud"],
 ```
 
-In milk-integrate, the mask is checked before the rotation. For a new dataset without the unrotated mask files, we can simply create them by loading the unrotated image into pyFAI and save the masks that way.
+In milk-integrate, the mask is checked before the rotation. For a new dataset without the unrotated mask files, we can simply create them by loading the unrotated image into pyFAI and save the masks that way. The unrotated masks are included in this example, but feel free to create them on your own as exercise.
 
+Next, add the eg-loader call. The maud-detector names should match the names that appear when the .par file is loaded into Maud. Everything else is just matching the file names.
+
+```bash
+milk-esg-loader.py \
+    --interface command \
+    --maud-input-par "templates/initial_geometry.par" \
+    --maud-detectors "det1" "det2" "det3" "det4" \
+    --esg-files "quad0_sample_det0_2d.esg" "quad0_sample_det1_2d.esg" "quad0_sample_det2_2d.esg" "quad0_sample_det3_2d.esg" \
+    --poni-files "calibration/quad0.poni" "calibration/quad1.poni" "calibration/quad2.poni" "calibration/quad3.poni" \
+    --maud-output-par "test_geometry.par" \
+    --maud-run-import
+```
+
+Finally, call the refinement procedure, and copy the cleanup section:
+
+```bash
+echo "starting  MAUD calibration refinements" 
+echo "for test_geometry.par"
+python refine_detector_ang_cal.py "test_geometry.par"
+
+## Cleanup a little
+echo "Cleaning up"
+rm *.lst 
+rm *.log
+rm *.err
+rm *.ins
+rm results.txt
+```
+
+# Closing remarks
