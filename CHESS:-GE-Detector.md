@@ -190,3 +190,7 @@ The ".par" files are also updated during the refinement process. We can see the 
 From this point, we can run `milk-poni-export.py` to take the refined detector parameters and generate an adjusted .poni file:
 
 `milk-poni-export.py Detector_ang_cal_2d.par -d det0 -o results`
+
+The final fit looks like:
+
+<img width="800" alt="CHESS-GE final result 2D" src="https://github.com/lanl/MILK/assets/26676287/211f782e-efc3-4281-b5fa-c95cb27621a0">
