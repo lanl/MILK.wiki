@@ -49,6 +49,10 @@ Save the points as "points0.npt" for potential future uses. It is always good to
 
 Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each image may be of different number of pixels. For example, detector 2 image has 777 x 805 pixels. The mask for this one is simpler, just mask between 0 and 0 would be sufficient. Selecting rings 1 and 2 as we did before, and we see that pyFAI is able to identify the third ring:
 
+<img width="600" alt="det2 points correct" src="https://github.com/lanl/MILK/assets/26676287/c7c360ac-5efd-4941-849c-9d9ad01973f7">
+
+It is worth noting that ring 1 is slightly visible at the bottom of the top left quadrant, but be careful to not select it as part of the ring, this will lead to erroneous results:
+
 <img width="600" alt="det2 points" src="https://github.com/lanl/MILK/assets/26676287/97c7d8fa-c035-4a8d-8c34-1534d7b222cd">
 
 Save the result as "quad1.poni". The pyFAI results are shown below:
