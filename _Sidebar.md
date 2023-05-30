@@ -11,7 +11,7 @@
      * [2 - NeD HIPPO Robot Multiphase with Texture](https://github.com/lanl/MILK/wiki/NeD-HIPPO-Robot-Multiphase-with-Texture)
      * [3 - NeD HIPPO Furnace Non-sequential Multiphase with Texture](https://github.com/lanl/MILK/wiki/HIPPO-Furnace-Tutorial)
      * [4 - XRD Texture]()
-     * [5 - XRD Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Tutorial)
+     * [5 - XRD Sequential Multiphase](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial)
      * [6 - XRD Non-sequential Differential Evolution]()
      * [7 - XRD Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
 * Visualization with Cinema
