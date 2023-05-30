@@ -35,13 +35,9 @@ Now going to the next part, we see that pyFAI is now showing the image with the 
 
 The multi-select tool is active when it does not have a check-mark next to the plus-signs. In this mode, any peaks you select will be automatically grouped into the same ring number. To advance the ring number, click the plus-signs so the check-mark shows up, select any peak, undo the peak selection, click the plus-signs again to remove the check-mark, and now you can continue multi-select peaks with the same ring number. If your pyFAI actually displays an adjustable value between the plus-signs (as the pyFAI documentation seems to indicate), then that's even more intuitive to use!
 
-Since this image is quite noisy, we will need to select 3 rings for pyFAI to be able to identify the last two. Using ring 3 as example of the multi-select:
+Since this image is quite noisy, we will need to select 3 rings for pyFAI to be able to identify the last two. Set the ring number from 1 to 3. You can click on a ring section repeatedly to add more peaks and increase the density if necessary, but over-clicking may result in excess points scattered around the ring. Now enter "2" in "Amount of rings to extract", then click "extract more rings", pyFAI would be able to successfully identify the two final rings, and your points should look something like this:
 
-<img width="600" alt="third ring selected" src="https://github.com/lanl/MILK/assets/26676287/4b588a08-9ab9-4d63-8e7c-b6932e1b7155">
-
-We can just change the ring number from 1 to 3. Next, repeat the process for ring 2. Ring 1 is continuous as shown so we don't need to do anything special. You can click on a ring section repeatedly to add more peaks and increase the density if necessary. Now enter "2" in "Amount of rings to extract", then click "extract more rings", pyFAI would be able to successfully identify the two final rings, and your points should look something like this:
-
-<img width="600" alt="5 rings selected" src="https://github.com/lanl/MILK/assets/26676287/ec459404-085c-4a83-a89a-f66d93cd1e93">
+<img width="600" alt="det1 points" src="https://github.com/lanl/MILK/assets/26676287/108448d7-e3ea-4fb7-8f53-d78d947ca988">
 
 Save the points as "points0.npt" for potential future uses. It is always good to check that the azimuthal angles are in the expected range. For this it would be from 90 to 180 degrees and it seems to be correct. Save the results as "quad0.poni".
 
