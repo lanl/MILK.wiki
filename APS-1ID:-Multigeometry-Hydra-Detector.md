@@ -55,6 +55,14 @@ With the 4 detectors adjusted, we can run `./tutorial.sh` like previously. Note 
 
 # Final results
 
+With 2D integration:
+
+<img width="600" alt="APS final result 2D fit" src="https://github.com/lanl/MILK/assets/26676287/62736d48-fbe2-4ead-84af-da0b2b772a3d">
+
+<img width="600" alt="APS final result 2D map" src="https://github.com/lanl/MILK/assets/26676287/11e82b2c-2466-46dc-898c-8b27ccc9583e">
+
+With detector:
+
 <img width="600" alt="APS final result detector fit" src="https://github.com/lanl/MILK/assets/26676287/02f918c5-f7dc-4e96-b66f-78bc746aaffc">
 
 <img width="600" alt="APS final result detector map" src="https://github.com/lanl/MILK/assets/26676287/3eae90fe-87f2-4828-843b-cebe0ef1b550">
