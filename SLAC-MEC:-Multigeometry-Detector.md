@@ -51,7 +51,9 @@ Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each im
 
 <img width="600" alt="det2 points" src="https://github.com/lanl/MILK/assets/26676287/97c7d8fa-c035-4a8d-8c34-1534d7b222cd">
 
-Save the result as "quad1.poni".
+Save the result as "quad1.poni". The pyFAI results are shown below:
+
+<img width="600" alt="det2 integrate" src="https://github.com/lanl/MILK/assets/26676287/5d2e185b-89bb-434c-ae77-02e721c674dc">
 
 Now we move onto the third detector, "quad2_sample_ccw_fh.tif". This image is more noisy than the previous 2. The detector dimension and mask steps are similar, but we need to take great care in identifying the first few rings on the peak picking step, otherwise pyFAI would have difficulty extracting the remaining rings. For the first few rings, click 2 - 3 times on each of the sections to put lots of peaks on the ring:
 
