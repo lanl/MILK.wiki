@@ -15,7 +15,9 @@ For detectors arranged in irregular patterns, such as in this example, the first
 
 <img width="400" alt="Combined_rot" src="https://github.com/lanl/MILK/assets/26676287/d3bc54c0-4104-4bc6-b1dd-38b853e96203">
 
-In this example, the rotation of the images has been done already. Compare "quad0_sample.tiff" with the rotated "quad0_sample_ccw_fv.tif" then compare the same for the other 3 detectors. Then we can load the image into pyFAI without specifying mask:
+In this example, the rotation of the images has been done already, see "quad0_sample.tiff" vs the rotated "quad0_sample_ccw_fv.tif" and the same for the other 3 detector images.
+
+We can load the image into pyFAI without specifying mask:
 
 `pyFAI-calib2 quad0_sample_ccw_fv.tif -w 0.82306 -c CeO2 --fix-rot3`
 
