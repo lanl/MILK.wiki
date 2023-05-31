@@ -35,11 +35,11 @@ Now going to the next part, we see that pyFAI is now showing the image with the 
 
 The multi-select tool is active when it does not have a check-mark next to the plus-signs. Click the plus-signs to turn on and off the check-mark. In this mode, any peaks you select will be automatically grouped into the same ring number of the ring you selected in the list on the right. To start, with the check-mark on, click any part of the first 3 rings to get the 3 rings partially identified. Then, turn off the check-mark and select ring 1 in the list on the right. Now, any additional peaks you select will be grouped into ring 1.
 
-You can click on a ring section repeatedly to add more peaks and increase the density to ensure that the points cover the ring nicely, but over-clicking may result in excess points scattered around the ring that you can remove with the removal tool. Now enter "2" in "Amount of rings to extract", then click "extract more rings", pyFAI would be able to successfully identify the two final rings, and your points should look something like this:
+You can click on a ring section repeatedly to add more peaks and increase the density to ensure that the points cover the ring nicely, but over-clicking may result in excess points scattered around the ring that you can remove with the removal tool. After you fully identified the first 3 rings, extract the remaining 2 rings and your points should look something like this:
 
 <img width="600" alt="det1 points" src="https://github.com/lanl/MILK/assets/26676287/108448d7-e3ea-4fb7-8f53-d78d947ca988">
 
-Save the points as "points0.npt" for potential future uses. It is always good to check that the azimuthal angles are in the expected range. For this it would be from 90 to 180 degrees and it seems to be correct. Save the results as "quad0.poni".
+Save the points as "points0.npt" for potential future uses. It is always good to check that the azimuthal angles are in the expected range. For this it would be from 90 to 180 degrees and it seems to be correct. Save the results as "quad0t.poni".
 
 <img width="600" alt="Fitted points" src="https://github.com/lanl/MILK/assets/26676287/3a7a1b7e-ef63-4911-b8fb-c0023f01ab1e">
 
