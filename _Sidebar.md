@@ -21,7 +21,7 @@
      * [CHESS: GE Detector](https://github.com/lanl/MILK/wiki/CHESS:-GE-Detector)
      * [APS-1ID: Multigeometry Hydra Detector](https://github.com/lanl/MILK/wiki/APS-1ID:-Multigeometry-Hydra-Detector)
      * [SLAC-MEC: Multigeometry Detector](https://github.com/lanl/MILK/wiki/SLAC-MEC:-Multigeometry-Detector)
-     * [euXFEL-HED: Multigeometry Detector]()
+     * [euXFEL-HED: Multigeometry Detector](https://github.com/lanl/MILK/wiki/euXFEL-HED:-Multigeometry-Detector)
 * [Realtime Rietveld with Globus Workflow]()
 * [MILK Command-line Tools]()
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
