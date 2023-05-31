@@ -197,4 +197,22 @@ rm *.ins
 rm results.txt
 ```
 
+# Results
+
+Running the script generates the following:
+
+Detector 1:
+<img width="600" alt="SLAC-MEC det1 fit" src="https://github.com/lanl/MILK/assets/26676287/c02a0ab2-f7ce-4e49-96e2-f500a63a72a5">
+
+Detector 2:
+<img width="600" alt="SLAC-MEC det2 fit" src="https://github.com/lanl/MILK/assets/26676287/86b7b0ce-4a09-4de4-ada3-d88c455375de">
+
+Detector 3:
+<img width="600" alt="SLAC-MEC det3 fit" src="https://github.com/lanl/MILK/assets/26676287/601612d9-8c7b-45cf-b14a-72197428da10">
+
+Detector 4:
+<img width="600" alt="SLAC-MEC det4 fit" src="https://github.com/lanl/MILK/assets/26676287/72c2029d-eef5-41f5-b862-ab4d93d9ba44">
+
 # Closing remarks
+
+Detector 1 required a different fitting strategy than the previous examples, such as the APS example. You can compare the refine_detector_ang_cal.py file to learn more. This is partly due to the use of an arbitrary texture, and the lack of peaks causing the refinement to run-away sometimes. Similarly, detector 2 has insufficient peaks and probably can't be refined automatically much better. Detectors 3 and 4 are both fit rather well with detector 3 falling short a bit on some of the peak heights.
