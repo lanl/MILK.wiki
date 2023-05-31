@@ -141,7 +141,7 @@ milk-integrate.py \
 Now modify the above for a 2d integration script call. The unrotated image files are matched in the .json file where we specify the rotations to be done on the image within Maud. Additionally, we also need to update the locations of the image files, mask files, and the radial azimuth range for this set of data. For this set of data, we also need to set "do_solid_angle" to "true" and "opencl_device" to "". Remember to do the same for both the 1d and 2d json files. The "..." indicates lines that are between and not shown here:
 
 ```json
-    "poni_file": ["calibration/quad0_2.poni","calibration/quad1_2.poni","calibration/quad2_2.poni","calibration/quad3_2.poni"],
+    "poni_file": ["calibration/quad0.poni","calibration/quad1.poni","calibration/quad2.poni","calibration/quad3.poni"],
 ...
     "mask_file": ["calibration/mask0.edf","calibration/mask1.edf","calibration/mask2.edf","calibration/mask3.edf"],
 ...
