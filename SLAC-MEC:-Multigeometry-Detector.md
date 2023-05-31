@@ -202,16 +202,25 @@ rm results.txt
 Running the script generates the following:
 
 Detector 1:
-<img width="600" alt="SLAC-MEC det1 fit" src="https://github.com/lanl/MILK/assets/26676287/c02a0ab2-f7ce-4e49-96e2-f500a63a72a5">
+<img width="400" alt="SLAC-MEC det1 fit" src="https://github.com/lanl/MILK/assets/26676287/c02a0ab2-f7ce-4e49-96e2-f500a63a72a5">
+
+<img width="400" alt="SLAC-MEC det1 map" src="https://github.com/lanl/MILK/assets/26676287/365e8067-fc59-4e72-8f78-33373c9d30c9">
 
 Detector 2:
-<img width="600" alt="SLAC-MEC det2 fit" src="https://github.com/lanl/MILK/assets/26676287/86b7b0ce-4a09-4de4-ada3-d88c455375de">
+<img width="400" alt="SLAC-MEC det2 fit" src="https://github.com/lanl/MILK/assets/26676287/18378f77-c5be-4f31-a3ed-34c19f8f8a28">
+
+<img width="400" alt="SLAC-MEC det2 map" src="https://github.com/lanl/MILK/assets/26676287/b7ec3be5-07e2-48d6-bfb1-f409d3bef158">
 
 Detector 3:
-<img width="600" alt="SLAC-MEC det3 fit" src="https://github.com/lanl/MILK/assets/26676287/601612d9-8c7b-45cf-b14a-72197428da10">
+<img width="400" alt="SLAC-MEC det3 fit" src="https://github.com/lanl/MILK/assets/26676287/601612d9-8c7b-45cf-b14a-72197428da10">
+
+<img width="400" alt="SLAC-MEC det3 map" src="https://github.com/lanl/MILK/assets/26676287/702db420-208b-4007-99c7-3d03e2eec3fa">
 
 Detector 4:
-<img width="600" alt="SLAC-MEC det4 fit" src="https://github.com/lanl/MILK/assets/26676287/72c2029d-eef5-41f5-b862-ab4d93d9ba44">
+<img width="400" alt="SLAC-MEC det4 fit" src="https://github.com/lanl/MILK/assets/26676287/72c2029d-eef5-41f5-b862-ab4d93d9ba44">
+
+<img width="400" alt="SLAC-MEC det4 map" src="https://github.com/lanl/MILK/assets/26676287/1003b869-cf68-4bb4-8c6c-55952ab9bc3c">
+
 
 # Closing remarks
 
