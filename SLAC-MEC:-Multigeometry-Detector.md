@@ -25,11 +25,11 @@ For these detectors, we will set the dimensions at 100 um x 100 um size pixels. 
 
 <img width="200" alt="mask step 1" src="https://github.com/lanl/MILK/assets/26676287/573f62de-4b07-4e8b-b7a8-4f4aaa970721">
 
-Next, there are many tools available to do this, but I used the polygon selection tool to draw a mask over the triangular area on the left where the detector was blocked or did not detect anything. To use the polygon tool, zoom in on a corner and begin the drawing, then outline the region before completing the shape by clicking on the first corner. It is ok to have some small slits of spots not covered:
+Next, there are many tools available to do this, but I used the polygon selection tool to draw a mask over the triangular area on the left where the detector was blocked or did not detect anything. To use the polygon tool, zoom in on a corner and begin the drawing, then outline the region before completing the shape by clicking on the first corner. It is ok to have some small slits of spots not covered. If the triangle area is not clear, try changing the colormap ranges, here I am showing the full color range using autoscale:
 
-<img width="600" alt="mask step 2" src="https://github.com/lanl/MILK/assets/26676287/e57eecfe-2f6e-496f-b75b-f8a9b54b2a88">
+<img width="600" alt="different color range det0 mask" src="https://github.com/lanl/MILK/assets/26676287/6d41cab5-4dcc-40dc-8625-3e0dc6e70aa4">
 
-Save the mask as "mask0_rot.edf" for potential future uses. If we check the "mask0.edf" already in the folder, we will see that it is a mask for the unrotated image. That will be needed later.
+Save the mask as "mask0_rot.edf" for potential future uses. If we check the "mask0.edf" already in the folder, we will see that it is a mask for the unrotated image and will be needed later.
 
 Now going to the next part, we see that pyFAI is now showing the image with the masked regions removed. This image is more difficult due to the rings are discontinuous. We have previously used "Extract contiguous peaks" before and now we will also use "multi-select" tool to group together the discontinuous parts:
 
@@ -45,6 +45,19 @@ Save the points as "points0.npt" for potential future uses. It is always good to
 
 <img width="600" alt="Fitted points" src="https://github.com/lanl/MILK/assets/26676287/3a7a1b7e-ef63-4911-b8fb-c0023f01ab1e">
 
+The values in your .poni file should be close to the following. If the values are way off, re-inspect the points selected or increase the density of the points:
+
+```
+Detector_config: {"pixel1": 9.999999999999999e-05, "pixel2": 9.999999999999999e-05, "max_shape": [807, 780]}
+Distance: 0.28185877964514505
+Poni1: 0.09562047420077184
+Poni2: 0.09754020099503352
+Rot1: -0.009152889917150032
+Rot2: -0.5725795305306692
+Rot3: 0.0
+Wavelength: 8.2306e-11
+```
+
 Now onto the second detector image, "quad1_sample_ccw_fh.tif". Note that each image may be of different number of pixels. For example, detector 2 image has 777 x 805 pixels. The mask for this one is simpler, just mask between 0 and 0 would be sufficient. Selecting rings 1 and 2 as we did before, and we see that pyFAI is able to identify the third ring:
 
 <img width="600" alt="det2 points correct" src="https://github.com/lanl/MILK/assets/26676287/c7c360ac-5efd-4941-849c-9d9ad01973f7">
@@ -53,9 +66,20 @@ It is worth noting that ring 1 is slightly visible at the bottom of the top left
 
 <img width="600" alt="det2 points" src="https://github.com/lanl/MILK/assets/26676287/97c7d8fa-c035-4a8d-8c34-1534d7b222cd">
 
-Save the result as "quad1.poni". The pyFAI results are shown below:
+Save the result as "quad1.poni". The pyFAI and .poni results are shown below:
 
 <img width="600" alt="det2 integrated" src="https://github.com/lanl/MILK/assets/26676287/461812a0-0730-43c9-b740-8405821e931a">
+
+```
+Detector_config: {"pixel1": 9.999999999999999e-05, "pixel2": 9.999999999999999e-05, "max_shape": [777, 805]}
+Distance: 0.27505911091126534
+Poni1: 0.13308559016925028
+Poni2: 0.0038468501983005333
+Rot1: -0.015607828112816493
+Rot2: -0.5846686409399563
+Rot3: 0.0
+Wavelength: 8.2306e-11
+```
 
 Now we move onto the third detector, "quad2_sample_ccw_fh.tif". This image is more noisy than the previous 2. The detector dimension and mask steps are similar, but we need to take great care in identifying the first few rings on the peak picking step, otherwise pyFAI would have difficulty extracting the remaining rings. For the first few rings, click 2 - 3 times on each of the sections to put lots of peaks on the ring:
 
@@ -69,47 +93,87 @@ Take your time on this. With 4 dense rings identified, change the ring numbers t
 
 <img width="600" alt="det3 done" src="https://github.com/lanl/MILK/assets/26676287/eff1e125-2b9f-4a6c-b9aa-253b13cb0c1b">
 
+```
+Detector_config: {"pixel1": 9.999999999999999e-05, "pixel2": 9.999999999999999e-05, "max_shape": [804, 777]}
+Distance: 0.13109347716129607
+Poni1: 0.022954995760135096
+Poni2: -0.02113538520716056
+Rot1: 0.5678980673021831
+Rot2: -0.006391094597170942
+Rot3: 0.0
+Wavelength: 8.2306e-11
+```
+
 Save the mask, points, and poni files as mask2_rot.edf, points2.npt, and quad2.poni.
 
 Finally, for the fourth detector, perform the same steps by identifying 4 rings. Start the ring counter at 3, i.e. 3, 4, 5, 6, then extract 9 more rings.
 
 <img width="600" alt="det4 final" src="https://github.com/lanl/MILK/assets/26676287/5c459c1e-214e-41ef-a91f-550ac3f9b517">
 
-One way to determine the starting ring number is to launch Maud with the CeO2 phase, open the "eye" or "shield" looking symbol named "Edit the selected object..." and open "Reflections" list to see the HKL values and estimate the ring number from the d-spacing.
+```
+Detector_config: {"pixel1": 9.999999999999998e-05, "pixel2": 9.999999999999998e-05, "max_shape": [775, 804]}
+Distance: 0.10394201738699846
+Poni1: 0.027075069505101274
+Poni2: 0.07569525219155203
+Rot1: -0.44149522620730813
+Rot2: 0.006501065524411744
+Rot3: 0.0
+Wavelength: 8.2306e-11
+```
+
+One way to determine the starting ring number is to launch Maud, go to "Phases" tab, select the CeO2 phase, open the "eye" or "shield" looking symbol named "Edit the selected object..." and open "Reflections" list to see the HKL values and estimate the ring number from the d-spacing.
 
 # Integrate and refinement
 
-Next, we will compose the "tutorial.sh" for this example. Simply copy the tutorial.sh from a previous example and then replace the relevant input arguments. We will provide the unrotated image files. The integrate script call should look like:
+Next, we will compose the "tutorial.sh" for this example. Simply copy the tutorial.sh, 1d_azimint.json, and 2d_azimint.json files from a previous example and then replace the relevant input arguments. We will provide the unrotated image files. The 1d integrate script call should look like the following:
 
 ```bash
 milk-integrate.py \
     "calibration/quad0_sample.tiff" "calibration/quad1_sample.tiff" "calibration/quad2_sample.tiff" "calibration/quad3_sample.tiff" \
-    -j "detector.azimint.json" \
+    -j "1d.azimint.json" \
     -o "result" \
-    --overwrite \
+    -w \
     -p 2 \
-    -f "esg1" "esg_detector" \
+    -f "esg" \
     -hp
 ```
 
-The unrotated image files are matched in the .json file where we specify the rotations to be done on the image within Maud:
+Now modify the above for a 2d integration script call. The unrotated image files are matched in the .json file where we specify the rotations to be done on the image within Maud. Additionally, we also need to update the locations of the image files, mask files, and the radial azimuth range for this set of data. For this set of data, we also need to set "do_solid_angle" to "true" and "opencl_device" to "". Remember to do the same for both the 1d and 2d json files. The "..." indicates lines that are between and not shown here:
 
 ```json
-"data_ops": ["rotccw flipud","rotccw fliplr","rotccw fliplr","rotccw flipud"],
+    "poni_file": ["calibration/quad0_2.poni","calibration/quad1_2.poni","calibration/quad2_2.poni","calibration/quad3_2.poni"],
+...
+    "mask_file": ["calibration/mask0.edf","calibration/mask1.edf","calibration/mask2.edf","calibration/mask3.edf"],
+...
+    "data_ops": ["rotccw flipud","rotccw fliplr","rotccw fliplr","rotccw flipud"],
+...
+    "radial_range": [8,70],
+...
+    "do_solid_angle": true,
+...
+    "opencl_device": ""
 ```
 
 In milk-integrate, the mask is checked before the rotation. For a new dataset without the unrotated mask files, we can simply create them by loading the unrotated image into pyFAI and save the masks that way. The unrotated masks are included in this example, but feel free to create them on your own as exercise.
 
-Next, add the eg-loader call. The maud-detector names should match the names that appear when the .par file is loaded into Maud. Everything else is just matching the file names.
+Next, add the esg-loader call for detector calibration, 2D, and 1D integrations. The maud-detector names should match the names that appear when the .par file is loaded into Maud. Everything else is just matching the file names. The detector calibration and 2D esg-loader calls are shown below, add the 1D call as exercise:
 
 ```bash
 milk-esg-loader.py \
     --interface command \
-    --maud-input-par "templates/initial_geometry.par" \
+    --maud-input-par "templates/detector_ang_cal.par" \
     --maud-detectors "det1" "det2" "det3" "det4" \
-    --esg-files "quad0_sample_det0_2d.esg" "quad0_sample_det1_2d.esg" "quad0_sample_det2_2d.esg" "quad0_sample_det3_2d.esg" \
+    --esg-files "result/quad0_sample_det0_2d.esg" "result/quad0_sample_det1_2d.esg" "result/quad0_sample_det2_2d.esg" "result/quad0_sample_det3_2d.esg" \
     --poni-files "calibration/quad0.poni" "calibration/quad1.poni" "calibration/quad2.poni" "calibration/quad3.poni" \
-    --maud-output-par "test_geometry.par" \
+    --maud-output-par "Detector_ang_cal_2d.par" \
+    --maud-run-import
+
+milk-esg-loader.py \
+    --interface command \
+    --maud-input-par "templates/no_ang_cal.par" \
+    --maud-detectors "det1" \
+    --esg-files "result/quad0_sample_2d.esg" \
+    --maud-output-par "No_ang_cal_2d.par" \
     --maud-run-import
 ```
 
@@ -117,8 +181,12 @@ Finally, call the refinement procedure, and copy the cleanup section:
 
 ```bash
 echo "starting  MAUD calibration refinements" 
-echo "for test_geometry.par"
-python refine_detector_ang_cal.py "test_geometry.par"
+echo "for No_ang_cal_1d.par"
+python refine_no_ang_cal.py "No_ang_cal_1d.par"
+echo "for No_ang_cal_2d.par"
+python refine_no_ang_cal.py "No_ang_cal_2d.par"
+echo "for Detector_ang_cal_2d.par"
+python refine_detector_ang_cal.py "Detector_ang_cal_2d.par"
 
 ## Cleanup a little
 echo "Cleaning up"
