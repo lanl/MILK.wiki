@@ -228,3 +228,5 @@ Detector 4 colormap:
 # Closing remarks
 
 Detector 1 required a different fitting strategy than the previous examples, such as the APS example. You can compare the refine_detector_ang_cal.py file to learn more. This is partly due to the use of an arbitrary texture, and the lack of peaks causing the refinement to run-away sometimes. In general, we can see from the colormaps that the patterns are fit rather well.
+
+Individual detectors can be calibrated separately if other detectors fit well except for that one.
