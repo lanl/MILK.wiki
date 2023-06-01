@@ -43,7 +43,8 @@ In the git cloned MILK folder, run the command: `conda env create -f environment
 
 This will install all related dependencies. It might take quite some time to complete depending on your computer type and build. This will install the environment called "rietveld" and then you can activate it with `condo activate rietveld`. You can deactivate the environment with `condo deactivate`.
 
-If the WSL has difficulty continuing from "solving environment" step, consider downloading Anaconda3 for Windows and avoid using WSL. This might be specific to Windows 11 WSL 2 Debian, because we have seen success with Windows 10 WSL 1 Ubuntu
+* If the WSL has difficulty continuing from "solving environment" step, consider downloading Anaconda3 for Windows and avoid using WSL. This might be specific to Windows 11 WSL 2 Debian, because we have seen success with Windows 10 WSL 1 Ubuntu.
+* If the activation of the environment encounters a lot of conflicts and fails, try downloading an earlier Anaconda version of 2022.10.
 
 Using Windows interface, download Maud for Windows at: https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1 and unzip into a folder.
 
