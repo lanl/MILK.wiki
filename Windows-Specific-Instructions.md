@@ -33,3 +33,13 @@ To install Anaconda, navigate back to the /home/username/ folder with `cd ..` an
 
 For rest of the steps and more detailed instructions on installing Anaconda and image help, see the link: https://www.how2shout.com/how-to/install-anaconda-wsl-windows-10-ubuntu-linux-app.html
 
+Note: install anaconda with `bash anaconda3...sh` this will allow you to install Anaconda3 for the users. Do not install it in root.
+
+After installing anaconda, close the Debian window then re-open via Microsoft store or other ways, now you will see (base) in front of your username in the Debian terminal. This indicates that anaconda is correctly initialized and you are ready to proceed to MILK installations.
+
+# Installing MILK
+
+In the git cloned MILK folder, run the command: `conda env create -f environment.yml`
+
+This will install all related dependencies. This will install the environment called "Rietveld" and then you can activate it with `condo activate Rietveld`. You can deactivate the environment with `condo deactivate`.
+
