@@ -37,9 +37,12 @@ Note: install anaconda with `bash anaconda3...sh` this will allow you to install
 
 After installing anaconda, close the Debian window then re-open via Microsoft store or other ways, now you will see (base) in front of your username in the Debian terminal. This indicates that anaconda is correctly initialized and you are ready to proceed to MILK installations.
 
-# Installing MILK
+# Installing MILK, Maud, and Cinema
 
 In the git cloned MILK folder, run the command: `conda env create -f environment.yml`
 
-This will install all related dependencies. This will install the environment called "Rietveld" and then you can activate it with `condo activate Rietveld`. You can deactivate the environment with `condo deactivate`.
+This will install all related dependencies. It might take quite some time to complete depending on your computer type and build. This will install the environment called "rietveld" and then you can activate it with `condo activate rietveld`. You can deactivate the environment with `condo deactivate`.
 
+Using Windows interface, download Maud for Windows at: https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1 and unzip into a folder.
+
+https://github.com/cinemascience/cinema_debye_scherrer
