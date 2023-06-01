@@ -43,6 +43,14 @@ In the git cloned MILK folder, run the command: `conda env create -f environment
 
 This will install all related dependencies. It might take quite some time to complete depending on your computer type and build. This will install the environment called "rietveld" and then you can activate it with `condo activate rietveld`. You can deactivate the environment with `condo deactivate`.
 
+If the WSL has difficulty continuing from "solving environment" step, consider downloading Anaconda3 for Windows and avoid using WSL. This might be specific to Windows 11 WSL 2 Debian, because we have seen success with Windows 10 WSL 1 Ubuntu
+
 Using Windows interface, download Maud for Windows at: https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1 and unzip into a folder.
 
-https://github.com/cinemascience/cinema_debye_scherrer
+Clone the Cinema GitHub with this link: https://github.com/cinemascience/cinema_debye_scherrer
+
+Config MILK with Maud and Cinema:
+* Activate rietveld environment with `conda activate rietveld`
+* Configure the environment with Maud and Cinema paths with `milk-config.py /path/to/Maud -c /path/to/cinema`
+    * Both paths just need to point to the general installed location of Maud and Cinema, instead of needing to specify bin or other subfolders.
+* After running milk-config.py, run `conda deactivate` and then `conda activate rietveld` to allow config to take effect. Now typing $MAUD_PATH or $CINEMA_PATH should print out the correct path.
