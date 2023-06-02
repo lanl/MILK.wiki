@@ -2,7 +2,15 @@
 
 1. Install Anaconda3 for Windows.
 
-2. 
+2. Install Visual Studio Code and add Python extensions.
+* 
+3. Make a "Workshop" folder in C:\temp
+
+4. Clone MILK and Cinema githubs into C:\temp\Workshop.
+
+5. Download Maud from https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1 and extract the Maud folder into C:\temp\Workshop.
+
+6. Create an examples folder in C:\temp\Workshop for the tutorials later.
 
 ## Via WSL in Windows 10
 
