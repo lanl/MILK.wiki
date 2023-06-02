@@ -11,7 +11,7 @@ Steps:
 
 3. Download MILK from repository
    * Clone the repository: `git clone https://github.com/lanl/MILK.git`
-   * Navigate to the local repository folder using terminal and run `conda env create -f environment-MACM1.yml`
+   * Navigate to the local repository folder using terminal and run `conda env create -f environment_full_mac.yml`
    * The current environment includes all dependencies required by related packages such as Spotlight
    * By editing environment.yml, the name of the conda environment can be changed from the default "rietveld" to any other name.
    * Activate the environment: `conda activate rietveld`
