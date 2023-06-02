@@ -1,3 +1,11 @@
+## Via Regular Windows
+
+First install Anaconda3 for Windows: 
+
+## Via WSL in Windows 10
+
+## Via WSL and Windows 11
+
 The instructions in this page is more detailed than usually necessary for a more general Windows user who might not have had Linux experience before. You are free to change many of the specific instructions to suit your own preferences.
 
 # Set up WSL and Visual Studio Code
