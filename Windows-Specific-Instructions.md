@@ -1,6 +1,8 @@
 ## Via Regular Windows
 
-First install Anaconda3 for Windows: 
+1. Install Anaconda3 for Windows.
+
+2. 
 
 ## Via WSL in Windows 10
 
@@ -47,7 +49,7 @@ After installing anaconda, close the Debian window then re-open via Microsoft st
 
 # Installing MILK, Maud, and Cinema
 
-In the git cloned MILK folder, run the command: `conda env create -f environment.yml`
+In the git cloned MILK folder, run the command: `conda env create -f environment_full.yml`
 
 This will install all related dependencies. It might take quite some time to complete depending on your computer type and build. This will install the environment called "rietveld" and then you can activate it with `condo activate rietveld`. You can deactivate the environment with `condo deactivate`.
 
