@@ -42,4 +42,12 @@ There are two ways of installing the whole package on Windows. One way is to use
     * Do the same for Cinema path.
     * Running `milk-config \path\to\MAUD -c \path\to\Cinema` and replace \path\to\MAUD with the Maud path you copied, and \path\to\Cinema with the Cinema path you copied.
     * Refresh the conda environment by first deactivate `conda deactivate` then activate `conda activate rietveld`. Now you can type `$MAUD_PATH` and `$CINEMA_PATH` and it should print the paths we entered before.
-11. Now you are ready to try the examples!
+11. Finally, download and install Visual Studio code and add the Python and WSL extensions.
+12. In Visual Studio with WSL extension added and WSL terminal configured, you can click bottom left corner to connect to WSL:
+
+![image](https://github.com/lanl/MILK/assets/26676287/84ceb55d-9112-4aa9-b090-484ac5adfcbf)
+
+13. Now you can create a terminal in Visual Studio code and activate the rietveld environment there. This will be helpful for your own development needs as you can now open the scripts and execute them in the same place.
+
+![image](https://github.com/lanl/MILK/assets/26676287/6c217cfa-15e8-4ed7-88e3-70bda3645b6f)
+
