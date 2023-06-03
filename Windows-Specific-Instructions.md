@@ -23,7 +23,7 @@ There are two ways of installing the whole package on Windows. One way is to use
     * You are still in "Download" folder, navigate to directory above with `cd ..` then create a Workshop folder `mkdir Workshop`. Then go in the folder with `cd Workshop`.
     * Use command `git clone https://github.com/lanl/MILK.git` to download MILK into Workshop.
     * Use command `git clone https://github.com/cinemascience/cinema_debye_scherrer.git` to download Cinema into Workshop.
-    * To download Maud, navigate to [Maud Dropbox Windows](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&preview=Maud.zip&subfolder_nav_tracking=1) and download the zip to anywhere on your computer. Unzip the file and it will make a Maud folder and a _MACOSX folder. You can ignore the MACOSX folder and delete it.
+    * To download Maud, navigate to [Maud Dropbox Linux](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AADhQsM63paYxFDZ_hCMmCz8a/linux64?dl=0&subfolder_nav_tracking=1) and download the zip to anywhere on your computer. Unzip the file and it will make a Maud folder and a _MACOSX folder. You can ignore the MACOSX folder and delete it.
     * You won't be able to download the zip file or unzip directly into the Linux directory, but you can find the Ubuntu local files in your file explorer at the bottom of the left side under "Network", then copy the unzipped Maud folder into it:
 
 ![image](https://github.com/lanl/MILK/assets/26676287/dd572269-c026-4751-ae05-045445d50513)
@@ -51,3 +51,18 @@ There are two ways of installing the whole package on Windows. One way is to use
 
 ![image](https://github.com/lanl/MILK/assets/26676287/6c217cfa-15e8-4ed7-88e3-70bda3645b6f)
 
+14. To use Cinema, we need to enable WSL to open a browser to display the data. To do so, run the commands below or read for more detail here: https://github.com/wslutilities/wslu
+
+```bash
+sudo apt update
+sudo apt install ubuntu-wsl
+sudo add-apt-repository ppa:wslutilities/wslu
+sudo apt update
+sudo apt install wslu
+```
+
+15. Complete WSLU installation by adding the line `export BROWSER=wslview` to your `$HOME/.bashrc`:
+    * Type `nano $HOME/.bashrc'
+    * Use down arrow key to go to the bottom of the file.
+    * Copy the line `export BROWSER=wslview`
+    * Control + O to save, enter to confirm. Control + X to close.
