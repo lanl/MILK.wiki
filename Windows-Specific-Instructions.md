@@ -8,17 +8,19 @@ There are two ways of installing the whole package on Windows. One way is to use
 
 1. We need to first enable WSL. Type "Turn Windows Features on or off" in the start menu. Scroll down and check the box for "Windows Subsystem for Linux.
 2. Search for WSL on Windows Store and install Ubuntu-22.04.2.
-  * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
-  * Update the Ubuntu system by running `sudo apt update` then `sudo apt upgrade`.
+    * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
+    * Update the Ubuntu system by running `sudo apt update` then `sudo apt upgrade`.
 3. Install Anaconda for Linux:
-  * Navigate to https://www.anaconda.com/download#downloads and find the Anaconda for Linux version for your computer, most likely the 6"4-Bit (x86) Installer". Copy the link address of the file to download.
-  * You are most likely in "/home/username/" folder, create a Downloads folder with `mkdir Downloads`
-  * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
-  * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
-  * When prompted to restart the shell to let the installed Anaconda take effect, simply use command `source ~/.bashrc` to refresh the shell. Now you will see (base) appearing in front of the username and path handle.
+    * Navigate to https://www.anaconda.com/download#downloads and find the Anaconda for Linux version for your computer, most likely the 6"4-Bit (x86) Installer". Copy the link address of the file to download.
+    * You are most likely in "/home/username/" folder, create a Downloads folder with `mkdir Downloads`
+    * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
+    * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
+    * When prompted to restart the shell to let the installed Anaconda take effect, simply use command `source ~/.bashrc` to refresh the shell. Now you will see (base) appearing in front of the username and path handle.
 4. Install Mambaforge for LInux:
-  * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
-5. The purpose of 
+    * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
+5. Download MILK, Maud, and Cinema to Workshop folder.
+    * The purpose of Mambaforge is to fully install MILK. Before that, let's download these packages.
+    * 
 
 ## Via Regular Windows
 
