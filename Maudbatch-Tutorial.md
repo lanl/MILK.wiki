@@ -57,7 +57,7 @@ The commandline scripts hosted with the data are currently out of date with more
 ```bash 
 $MAUD_PATH/Contents/PlugIns/Home/bin/Java -mx8G --enable-preview -cp "$MAUD_PATH/Contents.Java/*" com.radiographema.MaudText -file fecu.ins
 ```
-Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `milk-maudText.py -f fecu.ins`. Doing this should give the same output as running through the GUI.
+Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `milk-maudText -f fecu.ins`. Doing this should give the same output as running through the GUI.
 
 # A final comment
 MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface.
