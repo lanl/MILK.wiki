@@ -16,7 +16,7 @@ There are two ways of installing the whole package on Windows. One way is to use
     * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
     * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
     * When prompted to restart the shell to let the installed Anaconda take effect, simply use command `source ~/.bashrc` to refresh the shell. Now you will see (base) appearing in front of the username and path handle.
-4. Install Mambaforge for LInux:
+4. Install Mambaforge for Linux:
     * Navigate to [MambaForge site](https://github.com/conda-forge/miniforge#mambaforge) and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
 5. Download MILK, Maud, and Cinema to Workshop folder.
     * The purpose of Mambaforge is to fully install MILK. Before that, let's download these packages. Git is by default installed with Ubuntu.
@@ -37,4 +37,9 @@ There are two ways of installing the whole package on Windows. One way is to use
 
 ![image](https://github.com/lanl/MILK/assets/26676287/07690b24-2bd4-422e-ae85-d67487f990bf)
 
-10. 
+10. Finalize initializing MILK
+    * Find the path to Maud in the WSL Linux environment by navigating to the Maud folder: `cd ../Maud`. Then use `pwd` to print the directory path, copy the path and put in a temporary notepad instance,
+    * Do the same for Cinema path.
+    * Running `milk-config \path\to\MAUD -c \path\to\Cinema` and replace \path\to\MAUD with the Maud path you copied, and \path\to\Cinema with the Cinema path you copied.
+    * Refresh the conda environment by first deactivate `conda deactivate` then activate `conda activate rietveld`. Now you can type `$MAUD_PATH` and `$CINEMA_PATH` and it should print the paths we entered before.
+11. Now you are ready to try the examples!
