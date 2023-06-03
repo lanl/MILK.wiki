@@ -15,9 +15,10 @@ There are two ways of installing the whole package on Windows. One way is to use
   * You are most likely in "/home/username/" folder, create a Downloads folder with `mkdir Downloads`
   * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
   * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
+  * When prompted to restart the shell to let the installed Anaconda take effect, simply use command `source ~/.bashrc` to refresh the shell. Now you will see (base) appearing in front of the username and path handle.
 4. Install Mambaforge for LInux:
-  * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash` like we did with Anaconda.
-  
+  * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
+5. The purpose of 
 
 ## Via Regular Windows
 
