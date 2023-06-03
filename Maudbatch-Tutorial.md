@@ -48,7 +48,7 @@ _riet_append_simple_result_to
 ```
 
 # MAUD batchmode GUI
-You can run the fecu.ins batch script from the GUI from the Special menu in the MAUD GUI.
+You can run the fecu.ins batch script from the GUI from the Special menu in the MAUD GUI. Turn on console to see outputs by going to "Interface" and click "Console visible".
 
 ![image](https://user-images.githubusercontent.com/7084261/182954644-392d70d6-4031-4dc5-a320-2d4371e12097.png)
 
