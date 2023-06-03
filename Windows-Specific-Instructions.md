@@ -11,16 +11,25 @@ There are two ways of installing the whole package on Windows. One way is to use
     * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
     * Update the Ubuntu system by running `sudo apt update` then `sudo apt upgrade`.
 3. Install Anaconda for Linux:
-    * Navigate to https://www.anaconda.com/download#downloads and find the Anaconda for Linux version for your computer, most likely the 6"4-Bit (x86) Installer". Copy the link address of the file to download.
+    * Navigate to [Anaconda downloads](https://www.anaconda.com/download#downloads) and find the Anaconda for Linux version for your computer, most likely the 6"4-Bit (x86) Installer". Copy the link address of the file to download.
     * You are most likely in "/home/username/" folder, create a Downloads folder with `mkdir Downloads`
     * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
     * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
     * When prompted to restart the shell to let the installed Anaconda take effect, simply use command `source ~/.bashrc` to refresh the shell. Now you will see (base) appearing in front of the username and path handle.
 4. Install Mambaforge for LInux:
-    * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
+    * Navigate to [MambaForge site](https://github.com/conda-forge/miniforge#mambaforge) and copy the link address for Mambaforge for Linux, then use `wget` then `bash`, and finally `source` like we did with Anaconda.
 5. Download MILK, Maud, and Cinema to Workshop folder.
-    * The purpose of Mambaforge is to fully install MILK. Before that, let's download these packages.
-    * 
+    * The purpose of Mambaforge is to fully install MILK. Before that, let's download these packages. Git is by default installed with Ubuntu.
+    * You are still in "Download" folder, navigate to directory above with `cd ..` then create a Workshop folder `mkdir Workshop`. Then go in the folder with `cd Workshop`.
+    * Use command `git clone https://github.com/lanl/MILK.git` to download MILK into Workshop.
+    * Use command `git clone https://github.com/cinemascience/cinema_debye_scherrer.git` to download Cinema into Workshop.
+    * To download Maud, navigate to [Maud Dropbox Windows](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&preview=Maud.zip&subfolder_nav_tracking=1) and download the zip to anywhere on your computer. Unzip the file and it will make a Maud.zip.
+    * You won't be able to download the zip file directly into the Linux directory, but you can find the Ubuntu local files in your file explorer at the bottom of the left side under "Network", then copy :
+
+![image](https://github.com/lanl/MILK/assets/26676287/1e6f71c9-c3f2-4b47-a501-3ea7d8bbe479)
+![image](https://github.com/lanl/MILK/assets/26676287/dd572269-c026-4751-ae05-045445d50513)
+
+    * Download Maud.zip from your browser into Ubuntu/
 
 ## Via Regular Windows
 
