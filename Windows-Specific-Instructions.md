@@ -1,3 +1,24 @@
+There are two ways of installing the whole package on Windows. One way is to use the Windows Subsystem Linux (WSL) feature, and the other feature is to directly install on Windows.
+
+## Direct install
+
+
+
+## WSL
+
+1. We need to first enable WSL. Type "Turn Windows Features on or off" in the start menu. Scroll down and check the box for "Windows Subsystem for Linux.
+2. Search for WSL on Windows Store and install Ubuntu-22.04.2.
+  * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
+  * Update the Ubuntu system by running `sudo apt update` then `sudo apt upgrade`.
+3. Install Anaconda for Linux:
+  * Navigate to https://www.anaconda.com/download#downloads and find the Anaconda for Linux version for your computer, most likely the 6"4-Bit (x86) Installer". Copy the link address of the file to download.
+  * You are most likely in "/home/username/" folder, create a Downloads folder with `mkdir Downloads`
+  * Use command `wget [link]` and replace [link] with the link of the Anaconda installer. This will download the installation script to the folder. Pasting in the WSL command line is mouse right click.
+  * Use command 'bash Anaconda....sh` to install with the downloaded Anaconda script. Type "Ana" then press "tab" to let the terminal auto-complete the name.
+4. Install Mambaforge for LInux:
+  * Navigate to https://github.com/conda-forge/miniforge#mambaforge and copy the link address for Mambaforge for Linux, then use `wget` then `bash` like we did with Anaconda.
+  
+
 ## Via Regular Windows
 
 1. Install Anaconda3 for Windows.
