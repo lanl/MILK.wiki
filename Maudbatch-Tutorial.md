@@ -3,7 +3,11 @@ MAUD allows for batch refinement using a cif style input file for specifying wha
 
 `milk-examples.py -e 1`
 
-This will copy the maudbatch example folder to your current working directory. The .ins file contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to. The rows of entries will be processed sequentially. MAUD has +20 header arguments for handling a variety of data input and export tasks, so this is a simple example. The path is relative to the first input parameter file, but can be set another way in newer versions of MAUD (see the [Maudbatch API](https://github.com/lanl/MILK/wiki/Maudbatch-API)). Additional information about the batch mode can be obtained by looking at the MAUD source code for [batch processing](https://github.com/luttero/Maud/search?q=Batchprocess).
+This will copy the maudbatch example folder to your current working directory. The fecu.ins file contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to.
+
+The rows of entries will be processed sequentially. MAUD has +20 header arguments for handling a variety of data input and export tasks, so this is a simple example. The path is relative to the first input parameter file, but can be set another way in newer versions of MAUD (see the [Maudbatch API](https://github.com/lanl/MILK/wiki/Maudbatch-API)). Additional information about the batch mode can be obtained by looking at the MAUD source code for [batch processing](https://github.com/luttero/Maud/search?q=Batchprocess).
+
+The .ins file is just a text file, open it with any text editor or VS Code then change "/Users/testuser/Documents/GitHub/MILK/maudbatch/" to the path of the maudbatch example in your directory.
 
 ```
 _maud_working_directory
@@ -42,8 +46,6 @@ _riet_append_simple_result_to
  'FeCustart.par' 7 13 'FECU1036.par' 'FECU1036.UDF' 'FECUresults.txt'
  'FeCustart.par' 7 13 'FECU1038.par' 'FECU1038.UDF' 'FECUresults.txt'
 ```
-
-Change "/Users/testuser/Documents/GitHub/MILK/maudbatch/" to the path of the maud batch example in your directory.
 
 # MAUD batchmode GUI
 You can run the fecu.ins batch script from the GUI from the Special menu in the MAUD GUI.
