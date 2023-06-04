@@ -3,7 +3,7 @@ MAUD allows for batch refinement using a cif style input file for specifying wha
 
 `milk-examples -e 1`
 
-This will copy the maudbatch example folder to your current working directory. Note that due to the way MILK is installed, scripts inside the MILK/bin folder does not need ".py" in the call to be recognized. But in other tutorials where a local python script is needed, we will see the use of the full command `python script.py.
+This will copy the maudbatch example folder to your current working directory. Note that due to the way MILK is installed, scripts inside the MILK/bin folder does not need ".py" in the call to be recognized. But in instances where a local python script is needed, we will see the use of the full command `python script.py.
 
 The fecu.ins file contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to.
 
