@@ -67,7 +67,7 @@ After setting up the calibration files, with the other provided files in the exa
 
 # Calibration details
 
-The "tutorial.sh" bash script ultimately calls "refine_no_ang_cal.py" and "refine_detector_ang_cal.py" that begins the Maud refinement steps for calibration without detector and with detector, respectively. The ".par" files are similar to what we have seen in previous examples that contain Maud parameters:
+The "tutorial.sh" bash script ("tutorial.bat" batch script if on Windows) ultimately calls "refine_no_ang_cal.py" and "refine_detector_ang_cal.py" that begins the Maud refinement steps for calibration without detector and with detector, respectively. The ".par" files are similar to what we have seen in previous examples that contain Maud parameters:
 
 ```bash
 echo "starting  MAUD calibration refinements" 
