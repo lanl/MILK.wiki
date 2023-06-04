@@ -1,9 +1,9 @@
 # Setup the folder
 After you have completed the setup of the rietveld environment, setup the files used for this example using:
 
-`milk-examples.py -e 3`
+`milk-examples -e 3`
 
-This will copy the folder "synchrotron" and its subfolder "sequential_refinement" into your working directory. Inside, there is data.zip containing all the powder .chi files. Unzip these into the synchrotron/sequential_refinement/data folder.
+This will copy the folder "sequential_refinement" into your working directory. Inside, there is data folder containing all the powder .chi files.
 
 # The template setup
 MILK can be used to setup an analysis from a refined template created manually in the MAUD GUI or from scratch. The [HIPPO Texture Tutorial](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial) demonstrates the latter, but the former is often a more time efficient method for one off analyses. A template is provided in this example where a basic Rietveld is done on a Ti6Al4V diffraction pattern taken at the CHESS synchrotron source. The dataset is from a cyclic heating process in which initially only alpha and steel phases are present. During heating, the beta phase increases until at the hold temperature no alpha is present. On cooling, alpha, beta, and steel phases re-appear. The pattern containing the three phases at the end of the cycle is chosen for the template and will be the start of the sequential refinement. A sequential refinement often makes sense for temperature histories since the variation is small from sequential diffraction histograms. To shorten the example, ~1000 data frames are removed and key phase transitions are included.
@@ -70,47 +70,68 @@ There are two input sets defined milk.json and dataset.json.
 # Building the MILK database
 To build the database run `python 1_build_database.py`. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .chi files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
 ```python
+from pathlib import Path
 import MILK
-import glob
 import numpy as np
 
 
-def get_data(data_path, ext):
+def get_data(data_path: str, ext: str) -> list:
     """Walk the data directory looking for files with the data ext."""
-    files = list(set(glob.glob(data_path+'*'+ext)))
-    return [file.replace(data_path, "") for file in files]
+    if not Path(data_path).is_dir():
+        raise FileNotFoundError(f"Directory {Path(data_path)} was not found.")
+    files = Path(data_path).glob(f"*{ext}")
+    files = sorted([file.name for file in files])
+    if files==[]:
+        raise FileNotFoundError(f"Directory /{Path(data_path)} contains no files of *{ext}.")
+    else:
+        return files
 
-
-def group_data(data_files, groupsz):
+def group_data(data_files: list, groupsz: int) -> list:
     """Group data by group size assuming increasing run number."""
     data_files.sort()
     return np.reshape(data_files, (-1, groupsz))
 
+def user_data(ds: dict, n_run: int, config: dict) -> dict:
+    """Add user data from dataset.json to a dataset with n_runs."""
+    # metadata
+    for key,val in config["meta_data"].items():
+        ds[key] = val
+
+    # Add phase parameters to initialize
+    for key,vals in config["phase_initialization"].items():
+        for i, val in enumerate(vals):
+            ds[f"{key}_{i}"] = [val]*n_run
+    
+    # Validate the dictionary
+    for key,val in ds.items():
+        assert len(val)==n_run, f"Error: key: {key} has length: {len(val)} but should be length: {n_run}"
+
+    return ds
 
 if __name__ == '__main__':
-
     # import config files
     #===================================================#
-    dataset = MILK.load_json('dataset.json')
+    config_dataset = MILK.load_json('dataset.json')
     config = MILK.load_json('milk.json')
 
     # Format input into an (analysis x rotation) numpy array
     #===================================================#
-    data_files = get_data(dataset["data_dir"], dataset["data_ext"])
-    data_files = group_data(data_files, dataset["data_group_size"])
+    data_files = get_data(config_dataset["data_dir"], config_dataset["data_ext"])
+    data_files = group_data(data_files, config_dataset["data_group_size"])
 
     # Use generateGroup class to build the dataset and setup the parameter file
     #===================================================#
     group = MILK.generateGroup.group()
     group.parseConfig(
         config,
-        dataset,
+        config_dataset,
         data_fnames=data_files,
-        ifile=dataset["template_name"],
+        ifile=config_dataset["template_name"],
         ofile=config["ins"]["riet_analysis_file"])
     group.buildDataset()
+    group.dataset = user_data(group.dataset, group.nruns, config_dataset)
     group.writeDataset()
-    group.prepareData()
+    group.prepareData(keep_intensity=False)
 ```
 The line `group.writeDataset()` outputs an editable groupDataset.txt file which has data directory, proposed run directory, the template and input MAUD parameter file and the datasets that should be grouped together. 
 ```
