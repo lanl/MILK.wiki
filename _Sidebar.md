@@ -15,7 +15,7 @@
      * [6 - XRD Non-sequential Differential Evolution]()
      * [7 - XRD Non-sequential Lattice Solver](https://github.com/lanl/MILK/wiki/Spotlight-Tutorial)
 * Visualization with Cinema
-     * [Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
+     * [Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer) (Done)
      * [Bandit](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
      * [CHESS: GE Detector](https://github.com/lanl/MILK/wiki/CHESS:-GE-Detector) (Done)
