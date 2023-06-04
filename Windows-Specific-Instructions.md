@@ -21,7 +21,7 @@ conda activate milk
 ```
 Next configure the MAUD and CINEMA paths e.g.:
 ```
-milk-config C:\Users\dan\Documents\Maud -c C:\Users\dan\Documents\GitHub\cinema_debye_scherre
+milk-config C:\Users\dan\Documents\Maud -c C:\Users\dan\Documents\GitHub\cinema_debye_scherrer
 ```
 
 After the paths are added, deactivate and activate milk for the environment to be initialized.
