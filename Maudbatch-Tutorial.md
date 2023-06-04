@@ -60,6 +60,8 @@ And in the folder a file with .lst extension and a results.txt file will be gene
 
 ![image](https://github.com/lanl/MILK/assets/26676287/5226dd0b-131b-443a-8227-fca761799d10)
 
+You don't have to wait for every job to finish. Close Maud to stop the process.
+
 # MAUD batchmode command line
 The command line scripts hosted with the data are currently out of date with more recent MAUD versions, but gives an idea of how to write a script to run MAUD from the command line. For mac OS you can call MAUD from the command line, and similarly with Windows and Linux.
 
