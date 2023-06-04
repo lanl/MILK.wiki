@@ -48,13 +48,11 @@ Click "Next >" onto "Peak picking". With the provided points.npt file, we can se
 
 <img width="800" alt="extracting peaks" src="https://github.com/lanl/MILK/assets/26676287/f47594cf-c3e8-4f40-8081-a84df85a6ea2">
 
-Save the points data and overwrite points.npt.
-
 When clicking "Next >", pyFAI automatically begins fitting the model to the peaks previously identified. The parameters can be adjusted and re-fit if needed. Then, pyFAI will perform integration in the next section. The top plot shows a 2D visualization of each peak on the rings, and the bottom plot shows the summed results. You can click and drag on the bottom intensity plot to zoom in on the pattern. The data is not dark-field corrected, therefore we see the vertical lines behind the pattern.
 
 <img width="800" alt="integrated results" src="https://github.com/lanl/MILK/assets/26676287/70aac2b0-11de-45af-9ebb-28f6c153ec76">
 
-Finally, save the results as .poni file, replace the det0.poni in the folder.
+The final output from this process is the .poni file. There is already the corresponding saved .poni file in the folder, so we can skip this step and close pyFAI without saving the file for now.
 
 Additional thoughts:
 
