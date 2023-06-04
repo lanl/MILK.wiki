@@ -9,6 +9,9 @@ Operating system specific instruction.
 * Python requirements are packaged in the conda environement.yml.
 
 # Tips and Tricks
+
+Some users have had issues getting conda to solve dependencies quickly. Mamba has been used a useful tool when this happens. 
+
 If you are behind proxies you will need to configure on MAC or LINUX:
 ```
 conda config --set proxy_servers.http http://myproxy:port
