@@ -1,30 +1,23 @@
-MILK requires MAUD versions greater than 2.995.
-Python requirements are packaged in the conda environement.yml.
+# Installation
+Operating system specific instruction.
+* [MAC](https://github.com/lanl/MILK/wiki/Installation-on-MacOS)
+* [Windows](https://github.com/lanl/MILK/wiki/Windows-Installation)
+* [Linux](https://github.com/lanl/MILK/wiki/Linux-Installation)
 
-To install:
-1. install anaconda or miniconda
-2. Clone the MILK repository locally.
+# MILK dependencies
+* MILK requires MAUD versions greater than 2.995. The most recent MAUD release is currently (6/3/2023) hosted in the [Dropbox MAUD folder](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0).
+* Python requirements are packaged in the conda environement.yml.
 
-```bash
-git clone https://github.com/lanl/MILK.git
+# Tips and Tricks
+If you are behind proxies you will need to configure on MAC or LINUX:
+```
+conda config --set proxy_servers.http http://myproxy:port
+conda config --set proxy_servers.https https://myproxy:port
+git config --global http.proxy http://myproxy:port
+python -m pip config set global.proxy http://myproxy:port
 ```
 
-If you don't use git, you might need to configure proxy settings. The command line git must work before going on to step 3.
-```
-git config --global http.proxy http://yourproxy:port#### 
-```
-
-3. To install MILK locally in terminal navigate to the repository and run
-```bash
-conda env create -f environment.yml
-```
-By editing environment.yml, the name of the conda environment can be changed from the default "milk" to e.g. "milk_test" or so.
-
-4. To install your MAUD path to your conda environment run
-```bash
-config_maud.py -p /path/to/maud/application/Maud.app
-```
-MILK uses the bash key $MAUD_PATH if it is defined unless a path is specified in the milk.json file.
+On Windows you will need to set the HTTP_PROXY and HTTPS_PROXY environment variables.
 
 If you want to pull the latest from the master branch, then on the command line navigate to the clone MILK directory and type
 
@@ -40,7 +33,7 @@ git reset --hard HEAD
 git pull
 ```
 
-If the bin files have been modified, you will need to reinstall them in the MILK conda env
+If the bin files have been modified, you will need to reinstall them in the MILK conda bin
 ```
 python -m pip install -e .\
 ```
