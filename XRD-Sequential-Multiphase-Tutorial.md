@@ -200,4 +200,12 @@ There could be some improvement of the background for the high temperature Beta 
 
 In addition there are some systematic issues that are interesting. 1) it looks like the Size broadening parameter is not well constrained and could be fixed during step 2 (you can see this based on the ratio of Size the mustrain), 2) There is a change in the volume of Steel, even though there is actually no change. This could be from Biso being temperature dependent or texturing effects in the Beta. Steel in this experiment was just used for a temperature standard and it's volume fraction was not of significance. 3) Though we initially assumed a pure Beta region at high temperature, there are small alpha peaks. To capture these we would need to model the background better. For this tutorial we will stop here, since we have effectively performed a sequential analysis and the lattice parameters are retrieved from the sequential fitting. 
 
-MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer), and see how the [HIPPO example](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial) visualizes the results with Cinema.
+# Cinema visualization
+
+MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer) to learn more. For this tutorial, the Cinema-related commands are at the bottom of 2_setup.py and 3_analysis.py. The resulting browser looks like:
+
+
+
+It provides a very robust way of directly selecting data and data ranges from the top graph and show them in comparison in the bottom.
+
+Note that if you are running this in Visual Studio Code, there seems to be an issue of unable to use control+c to kill the Cinema server task, so you will have to kill the whole terminal and start a new command prompt anaconda terminal. Remember to check that the interpreter is Anaconda each time at bottom right of the VS code screen.
