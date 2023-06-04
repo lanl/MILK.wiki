@@ -32,7 +32,7 @@ Next open Visual studio code (VSC) and install python tools.
 The default python interpreter and command prompt need to be set in VSC. ctrl+shift+p triggers the command pallet. Select cmd as the default command prompt and anaconda as the python. 
 ![image](https://github.com/lanl/MILK/assets/7084261/8602ed18-44b7-4d4c-8ef3-64462a76b0ff)
 
-To validate the installation, do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). To copy those files to a working directory (e.g. C:\Users\dan\Documents\examples) type in the milk anaconda env
+To validate the installation, do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). Navigate to a folder of choice (e.g. C:\Users\dan\Documents\examples) and type in the milk anaconda env
 ```
 milk-examples -e 1
 milk-examples -e 3
