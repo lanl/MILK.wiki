@@ -84,15 +84,16 @@ To generate the ".par" files, "tutorial.sh" calls "milk-egg-loader.py":
 ```bash
 ## Load data into MAUD parameter files
 echo ""Loading data into MAUD parameter files
-milk-esg-loader.py \
+milk-esg-loader \
     --interface command \
-    --maud-input-par "templates/no_ang_cal.par" \
+    --maud-input-par "templates/detector_ang_cal.par" \
     --maud-detectors "det0" \
-    --esg-files "results/CeO2_126.esg" \
-    --maud-output-par "No_ang_cal_1d.par" \
+    --esg-files "results/CeO2_126_det0_2d.esg" \
+    --poni-files "calibration_files/det0.poni" \
+    --maud-output-par "Detector_ang_cal_2d.par" \
     --maud-run-import
 
-milk-esg-loader.py \
+milk-esg-loader \
     --interface command \
     --maud-input-par "templates/no_ang_cal.par" \
     --maud-detectors "det0" \
@@ -100,13 +101,12 @@ milk-esg-loader.py \
     --maud-output-par "No_ang_cal_2d.par" \
     --maud-run-import
     
-milk-esg-loader.py \
+milk-esg-loader \
     --interface command \
-    --maud-input-par "templates/detector_ang_cal.par" \
+    --maud-input-par "templates/no_ang_cal.par" \
     --maud-detectors "det0" \
-    --esg-files "results/CeO2_126_det0_2d.esg" \
-    --poni-files "calibration_files/det0.poni" \
-    --maud-output-par "Detector_ang_cal_2d.par" \
+    --esg-files "results/CeO2_126.esg" \
+    --maud-output-par "No_ang_cal_1d.par" \
     --maud-run-import
 ```
 
@@ -117,7 +117,7 @@ The esg files are created by milk-integrate.py that is called by "tutorial.sh" a
 ```bash
 ## 1D and 2D (caking) integration using MILKs multigeometry pyFAI tool
 echo "Doing the integration"
-milk-integrate.py \
+milk-integrate \
     "calibration_files/CeO2_126.tif" \
     --json "1d.azimint.json" \
     --output "results" \
@@ -126,7 +126,7 @@ milk-integrate.py \
     --format "esg" \
     --histogram_plot
 
-milk-integrate.py \
+milk-integrate \
     "calibration_files/CeO2_126.tif" \
     --json "2d.azimint.json" \
     --output "results" \
