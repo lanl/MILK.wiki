@@ -1,5 +1,5 @@
 # Installation
-Operating system specific instruction.
+Operating system specific installation instructions.
 * [MAC](https://github.com/lanl/MILK/wiki/Installation-on-MacOS)
 * [Windows](https://github.com/lanl/MILK/wiki/Windows-Installation)
 * [Linux](https://github.com/lanl/MILK/wiki/Linux-Installation)
@@ -10,7 +10,7 @@ Operating system specific instruction.
 
 # Tips and Tricks
 
-Some users have had issues getting conda to solve dependencies quickly. Mamba has been used a useful tool when this happens. 
+Some users have had issues getting conda to solve dependencies quickly. Mamba has been a useful tool when this happens. 
 
 If you are behind proxies you will need to configure on MAC or LINUX:
 ```
