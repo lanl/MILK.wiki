@@ -40,6 +40,11 @@ git reset --hard HEAD
 git pull
 ```
 
+If the bin files have been modified, you will need to reinstall them in the MILK conda env
+```
+python -m pip install -e .\
+```
+
 # Things about Maud
 
 Most Maud settings are saved in ~/Documents/Maud after Maud is opened for the first time. But Maud preferences are saved as Java preferences that are in different folders depending on the operating system.
