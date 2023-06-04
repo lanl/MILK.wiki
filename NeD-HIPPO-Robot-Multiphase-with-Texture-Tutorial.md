@@ -1,7 +1,7 @@
 # Setup the folder
 After you have completed the setup of the rietveld environment, setup the files used for this example using:
 
-`milk-examples.py -e 2`
+`milk-examples -e 2`
 
 This will copy the files in the HIPPO data analysis example to the current directory in a subfolder HIPPO/texture/.
 
