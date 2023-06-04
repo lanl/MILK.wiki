@@ -1,7 +1,7 @@
 # Setup the folder
 After you have completed the setup of the rietveld environment, setup the files used for this example using:
 
-`milk-examples.py -e 4`
+`milk-examples -e 4`
 
 This will copy the files for the detector calibration and integration example into the current working directory.
 
