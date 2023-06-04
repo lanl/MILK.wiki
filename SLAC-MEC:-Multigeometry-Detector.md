@@ -125,7 +125,7 @@ One way to determine the starting ring number is to launch Maud, go to "Phases" 
 
 # Integrate and refinement
 
-Next, we will compose the "tutorial.sh" for this example. Simply copy the tutorial.sh, 1d_azimint.json, and 2d_azimint.json files from a previous example and then replace the relevant input arguments. We will provide the unrotated image files. The 1d integrate script call should look like the following:
+Next, we will compose the "tutorial.sh" or "tutorial.bat" for this example. Simply copy the tutorial, 1d_azimint.json, and 2d_azimint.json files from a previous example and then replace the relevant input arguments. We will provide the unrotated image files. The 1d integrate script call should look like the following:
 
 ```bash
 milk-integrate.py \
