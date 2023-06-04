@@ -6,6 +6,8 @@ There are two ways of installing the whole package on Windows. One way is to use
 
 ## WSL
 
+NOTE: The WSL method currently has issues with Cinema visualization.
+
 1. We need to first enable WSL. Type "Turn Windows Features on or off" in the start menu. Scroll down and check the box for "Windows Subsystem for Linux.
 2. Search for WSL on Windows Store and install Ubuntu-22.04.2.
     * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
