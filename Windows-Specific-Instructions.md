@@ -1,14 +1,57 @@
-There are two ways of installing the whole package on Windows. One way is to use the Windows Subsystem Linux (WSL) feature, and the other feature is to directly install on Windows.
+There are two ways of installing the milk package on Windows. One way is to use the Windows Subsystem for Linux (WSL) feature, and the other using Windows command prompt (WCP). We do not recommend the WSL installation unless you like to mess around getting the entire ecosystem to work. Windows is less tested than the MAC and Linux environments. If you found a bug report an issue in issues tab of the MILK github.
 
-## Direct install
+## WCP
+Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now only the MILK and CINEMA environments are installed. 
 
+Install programs
+* [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0)
+* [Visual Studio Code](https://code.visualstudio.com/)
+* [Anaconda](https://www.anaconda.com/download)
+* [Github Desktop](https://desktop.github.com/)
+* [CINEMA](https://github.com/cinemascience/cinema_debye_scherrer)
+* [MILK](https://github.com/lanl/MILK)
 
+The MILK and CINEMA installations should be cloned through Github Desktop.
+
+After anaconda is installed hit windows key and type "Anaconda Prompt" and open. Navigate to the MILK clone folder on the command line. 
+Type 
+```
+conda env create -f environment_milk.yml
+conda activate milk
+```
+Next configure the MAUD and CINEMA paths e.g.:
+```
+milk-config C:\Users\dan\Documents\Maud -c C:\Users\dan\Documents\GitHub\cinema_debye_scherre
+```
+
+After the paths are added, deactivate and activate milk for the environment to be initialized.
+
+Next open Visual studio code (VSC) and install python tools. 
+<img width="746" alt="setting up visual studio code" src="https://github.com/lanl/MILK/assets/7084261/946ee98c-37c5-4b57-b1ef-230443174dd3">
+
+The default python interpreter and command prompt need to be set in VSC. ctrl+shift+p triggers the command pallet. Select cmd as the default command prompt and anaconda as the python. 
+![image](https://github.com/lanl/MILK/assets/7084261/8602ed18-44b7-4d4c-8ef3-64462a76b0ff)
+
+To validate the installation, do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). To copy those files to a working directory (e.g. C:\Users\dan\Documents\examples) type in the milk anaconda env
+```
+milk-examples -e 1
+milk-examples -e 3
+```
+
+Run through the first example with the MAUD GUI before trying to use MILK! In the MAUD GUI configure the compute environment: 
+![image](https://github.com/lanl/MILK/assets/7084261/071c4179-fbdd-4676-91f3-5d9116b5e73a)
+
+The parallel options should be
+
+![image](https://github.com/lanl/MILK/assets/7084261/861844d0-1c59-4d26-8bfe-8f11194ce9e1)
+
+Make sure to select "Save on disk"
 
 ## WSL
 
 NOTE: The WSL method currently has issues with Cinema visualization.
 
-1. We need to first enable WSL. Type "Turn Windows Features on or off" in the start menu. Scroll down and check the box for "Windows Subsystem for Linux.
+1. To enable WSL, type "Turn Windows Features on or off" in the start menu. Scroll down and check the box for "Windows Subsystem for Linux.
 2. Search for WSL on Windows Store and install Ubuntu-22.04.2.
     * Ubuntu will install then prompt you to create an account. When creating the username, use all lowercases and no special characters like space.
     * Update the Ubuntu system by running `sudo apt update` then `sudo apt upgrade`.
