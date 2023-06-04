@@ -187,9 +187,9 @@ The ".par" files are also updated during the refinement process. We can see the 
 
 # Final Comment
 
-From this point, we can run `milk-poni-export.py` to take the refined detector parameters and generate an adjusted .poni file:
+From this point, we can run `milk-poni-export` to take the refined detector parameters and generate an adjusted .poni file:
 
-`milk-poni-export.py Detector_ang_cal_2d.par -d det0 -o results`
+`milk-poni-export Detector_ang_cal_2d.par -d det0 -o results`
 
 The final fit looks like:
 
