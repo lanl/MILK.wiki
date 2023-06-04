@@ -204,7 +204,11 @@ In addition there are some systematic issues that are interesting. 1) it looks l
 
 MILK has the ability to format the output of this tutorial into a Cinema database for visualization. You can follow the visualization tutorial at [Cinema Debye Sherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer) to learn more. For this tutorial, the Cinema-related commands are at the bottom of 2_setup.py and 3_analysis.py. The resulting browser looks like:
 
+![image](https://github.com/lanl/MILK/assets/26676287/44dd220f-5ddc-42ca-a81e-f5f4c3ab120f)
 
+And we can filter the results by selecting a data range in the top figure:
+
+![image](https://github.com/lanl/MILK/assets/26676287/770513da-d90d-408c-bd0e-58f9fd56f625)
 
 It provides a very robust way of directly selecting data and data ranges from the top graph and show them in comparison in the bottom.
 
