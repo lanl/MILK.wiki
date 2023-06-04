@@ -5,6 +5,8 @@ After you have completed the setup of the rietveld environment, setup the files 
 
 This will copy the files for the detector calibration and integration example into the current working directory. Note that due to the way MILK is installed, scripts inside the MILK/bin folder does not need ".py" in the call to be recognized. But in instances where a local python script is needed, we will see the use of the full command `python script.py`.
 
+# Objectives
+
 The goal of this example is to provide 3 ways of representing Debye-Sherrer ring data via 1D integration, 2D integration, and calibration of detector parameters.
 
 This exercise utilizes the Python Fast Azimuthal Integration (pyFAI) package that is already installed in the rietveld conda environment. From the pyFAI [documentation](https://pyfai.readthedocs.io/en/master/index.html):
