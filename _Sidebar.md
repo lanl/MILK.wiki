@@ -4,7 +4,6 @@
      * [Mac](https://github.com/lanl/MILK/wiki/Mac-Installation)
      * [Windows](https://github.com/lanl/MILK/wiki/Windows-Installation)
      * [Linux](https://github.com/lanl/MILK/wiki/Linux-Installation)
-
 **Tutorials**
 * [Examples](https://github.com/lanl/MILK/wiki/Example-datasets)
      * [1 - Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial)
