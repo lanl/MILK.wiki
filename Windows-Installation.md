@@ -1,7 +1,7 @@
 There are two ways of installing the milk package on Windows. One way is to use the Windows Subsystem for Linux (WSL) feature, and the other using Windows command prompt (WCP). We do not recommend the WSL installation unless you like to mess around getting the entire ecosystem to work. Windows is less tested than the MAC and Linux environments. If you found a bug report an issue in issues tab of the MILK github.
 
 ## WCP (Recommended)
-Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now only the MILK and CINEMA environments are installed. 
+Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now, only the MILK and CINEMA environments are can be installed for Windows. 
 
 Install programs
 * [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0)
