@@ -1,51 +1,75 @@
 There are two ways of installing the milk package on Windows. One way is to use the Windows Subsystem for Linux (WSL) feature, and the other using Windows command prompt (WCP). We do not recommend the WSL installation unless you like to mess around getting the entire ecosystem to work. Windows is less tested than the MAC and Linux environments. If you found a bug report an issue in issues tab of the MILK github.
 
 ## WCP (Recommended)
-Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now, only the MILK and CINEMA environments are can be installed for Windows. 
+Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now, only the MILK and CINEMA environments can be installed for Windows. 
 
-Install programs
-* [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1)
-* [Visual Studio Code](https://code.visualstudio.com/)
-* [Anaconda](https://www.anaconda.com/download)
-* [Github Desktop](https://desktop.github.com/)
-* [CINEMA](https://github.com/cinemascience/cinema_debye_scherrer)
-* [MILK](https://github.com/lanl/MILK)
+1. Install programs
+    * [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1)
+        * Download and unzip into a folder.
+        * Recommend: unzip into `C:\Users\username\Workshop`
+    * [Visual Studio Code](https://code.visualstudio.com/)
+        * Make sure the "add to path" option is checked. It is normally checked by default.
+    * [Anaconda](https://www.anaconda.com/download)
+        * Accept all default options.
+    * [GitHub Desktop](https://desktop.github.com/)
+    * [CINEMA](https://github.com/cinemascience/cinema_debye_scherrer)
+        * Using GitHub desktop, clone URL https://github.com/cinemascience/cinema_debye_scherrer.git
+        * Recommend: clone into `C:\Users\username\Workshop`
+    * [MILK](https://github.com/lanl/MILK)
+        * Using GitHub desktop, clone URL https://github.com/lanl/MILK.git
+        * Recommend: clone into `C:\Users\username\Workshop`
 
-The MILK and CINEMA installations should be cloned through Github Desktop.
-
-After anaconda is installed hit windows key and type "Anaconda Prompt" and open. Navigate to the MILK clone folder on the command line. 
-Type 
+2. After anaconda is installed hit windows key and open "Anaconda Prompt". Navigate to the MILK clone folder using the command line. Then type the following commands:
+ 
 ```
 conda env create -f environment_milk.yml
 conda activate milk
-```
-Next configure the MAUD and CINEMA paths e.g.:
-```
-milk-config C:\Users\dan\Documents\Maud -c C:\Users\dan\Documents\GitHub\cinema_debye_scherrer
+milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherre
 ```
 
-After the paths are added, deactivate and activate milk for the environment to be initialized.
+4. Replace `C:\Users\username\Workshop\Maud` and `C:\Users\username\Workshop\cinema_debye_scherre` with the paths to where you unzipped and copied Maud and where you cloned Cinema.
 
-Next open Visual studio code (VSC) and install python tools. 
+5. After the paths are added with the milk-config command, you need to deactivate and then activate milk for the environment to be initialized:
+
+```
+conda deactivate
+conda activate milk
+```
+
+6. Next, open Visual studio code (VSC) and install Python extensions.
+ 
 <img width="746" alt="setting up visual studio code" src="https://github.com/lanl/MILK/assets/7084261/946ee98c-37c5-4b57-b1ef-230443174dd3">
 
-The default python interpreter and command prompt need to be set in VSC. ctrl+shift+p triggers the command pallet. Select cmd as the default command prompt and anaconda as the python. 
+7. Open the MILK folder in Visual Studio code, and then open any Python file in the explorer, such as "setup.py".
+
+![image](https://github.com/lanl/MILK/assets/26676287/dc376d1b-ba5b-4d5a-967b-e5dadde8479e)
+
+8. Now you can set the default python interpreter. Press ctrl + shift + p to trigger the command pallet. Select Anaconda as the interpreter.
+
 ![image](https://github.com/lanl/MILK/assets/7084261/8602ed18-44b7-4d4c-8ef3-64462a76b0ff)
 
-To validate the installation, do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). Navigate to a folder of choice (e.g. C:\Users\dan\Documents\examples) and type in the milk anaconda env
-```
-milk-examples -e 1
-milk-examples -e 3
+9. From the menu on the top, create a new terminal. It normally starts with Powershell, change to command prompt as the default terminal. Activate milk in this terminal with `conda activate milk`
+
+![image](https://github.com/lanl/MILK/assets/26676287/e7f97a38-4734-4f78-a229-be91b919e954)
+ 
+10. To validate the installation, we will now do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). Navigate to a folder of choice (e.g. C:\Users\username\Workshop\Tutorials) and type the following commands in the Visual Studio code terminal with the milk environment active to copy the folders containing files for these two examples into the current working directory:
+
+```cmd
+(milk) C:\Users\username\Workshop\Tutorials>milk-examples -e 1
+(milk) C:\Users\username\Workshop\Tutorials>milk-examples -e 3
 ```
 
-Run through the first example with the MAUD GUI before trying to use MILK! In the MAUD GUI configure the compute environment: 
+11. Before running the first example, open the folder containing Maud then double click "Maud.bat" to launch Maud. Configure the compute environment in the Maud GUI and set the parallel options. Make sure to select "Save on disk": 
+
 ![image](https://github.com/lanl/MILK/assets/7084261/071c4179-fbdd-4676-91f3-5d9116b5e73a)
-
-The parallel options should be
 
 ![image](https://github.com/lanl/MILK/assets/7084261/861844d0-1c59-4d26-8bfe-8f11194ce9e1)
 
-Make sure to select "Save on disk"
+12. Turn on the console to view run-time messages from Maud:
+
+![image](https://github.com/lanl/MILK/assets/26676287/4899d972-dbf7-430c-87af-64c9bde6be7e)
+
+13. Following the wiki page for the first example, first run the batch processing via the MAUD GUI method to verify that everything works then run with MILK scripts.
 
 ## WSL
 
