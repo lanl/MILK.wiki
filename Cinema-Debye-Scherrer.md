@@ -96,7 +96,7 @@ By default `milk-cinema` will copy the cinema installation to the data.csv paren
 
 MILK automatically configures the database and launches the browser by default.
 
-In the browser you should see: 
+For the [XRD-Sequential-Multiphase-Tutorial](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial) you should see in the browser something like 
 <img width="1304" alt="image" src="https://user-images.githubusercontent.com/7084261/184464281-5136517f-4da2-4b80-84e7-e9e98893111d.png">
 
 # Tips and Tricks 
