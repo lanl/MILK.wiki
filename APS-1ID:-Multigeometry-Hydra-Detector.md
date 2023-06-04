@@ -47,7 +47,7 @@ GE4:
 
 # Calibration
 
-With the 4 detectors adjusted, we can run `./tutorial.sh` like previously. Note the input files were modified. For example, the json files specify file names for all 4 detectors. After the process is done, we can open the .par files in Maud plot2D and visualize the results. The 2D integrated combined the 4 detectors while the detector calibration kept them separate:
+With the 4 detectors adjusted, we can run `tutorial.sh` or `tutorial.bat` for Windows like previously. Note the input files were modified. For example, the json files specify file names for all 4 detectors. After the process is done, we can open the .par files in Maud plot2D and visualize the results. The 2D integrated combined the 4 detectors while the detector calibration kept them separate:
 
 <img width="600" alt="APS 2D int result" src="https://github.com/lanl/MILK/assets/26676287/5f6c8bae-043a-47b7-846f-9405eefb44fe">
 
