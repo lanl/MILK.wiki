@@ -1,9 +1,9 @@
 **General**
 * [About MILK](https://github.com/lanl/MILK/wiki/Home)
-* [General Installation Instructions](https://github.com/lanl/MILK/wiki/General-Installation-Instructions)
-     * [MAC Specific Instructions](https://github.com/lanl/MILK/wiki/Installation-on-MacOS,-and-troubleshooting)
-     * [Windows Specific Instructions](https://github.com/lanl/MILK/wiki/Windows-Specific-Instructions)
-     * [Linux Specific Instructions](https://github.com/lanl/MILK/wiki/Linux-Specific-Instruction)
+* [Installation](https://github.com/lanl/MILK/wiki/General-Installation-Instructions)
+     * [MAC](https://github.com/lanl/MILK/wiki/Installation-on-MacOS,-and-troubleshooting)
+     * [Windows](https://github.com/lanl/MILK/wiki/Windows-Specific-Instructions)
+     * [Linux](https://github.com/lanl/MILK/wiki/Linux-Specific-Instruction)
 
 **Tutorials**
 * [Examples](https://github.com/lanl/MILK/wiki/Example-datasets)
