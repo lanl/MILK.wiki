@@ -20,6 +20,7 @@ You should see something like the following in the browser:
 
 ## Cinema database configuration
 The cinema database formating is a csv file collecting file references (to pngs) and metadata (strings, ints, floats). Each column is a key which shows up in the parallel plot.
+
 <img width="557" alt="image" src="https://github.com/lanl/MILK/assets/7084261/0ccaba88-3010-498b-94aa-a92bd95cd3c6">
 
 The database tabs are configured in the cinema installation preference database.json. The json points to the folder containing the data.csv and allows options like filtering out certain keys from being displayed in the parallel plot by default.
