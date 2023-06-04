@@ -1,9 +1,11 @@
 # MAUD batchmode overview
 MAUD allows for batch refinement using a cif style input file for specifying what datasets, operations, and outputs should be considered. In this tutorial we are going to follow the tutorial on the [MAUD site](http://nanoair.dii.unitn.it:8080/maud/tutorials/) (the site is currently under maintenance, see message on [MAUD site homepage](http://nanoair.dii.unitn.it:8080/maud/)) to understand the text interface to MAUD. After you have completed the setup of the rietveld environment, setup the files used for this example using:
 
-`milk-examples.py -e 1`
+`milk-examples -e 1`
 
-This will copy the maudbatch example folder to your current working directory. The fecu.ins file contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to.
+This will copy the maudbatch example folder to your current working directory. Note that due to the way MILK is installed, scripts inside the MILK/bin folder does not need ".py" in the call to be recognized. But in other tutorials where a local python script is needed, we will see the use of the full command `python script.py.
+
+The fecu.ins file contains a header specifying the column arguments which in order are the input parameter file, the number of Rietveld iterations, the wizard index (#corresponding to the wizard menu in MAUD), the output parameter file, a dataset name to replace data in the input parameter file, and a file name to append the refinement results to.
 
 The rows of entries will be processed sequentially. MAUD has +20 header arguments for handling a variety of data input and export tasks, so this is a simple example. The path is relative to the first input parameter file, but can be set another way in newer versions of MAUD (see the [Maudbatch API](https://github.com/lanl/MILK/wiki/Maudbatch-API)). Additional information about the batch mode can be obtained by looking at the MAUD source code for [batch processing](https://github.com/luttero/Maud/search?q=Batchprocess).
 
