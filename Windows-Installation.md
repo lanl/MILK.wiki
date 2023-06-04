@@ -4,7 +4,7 @@ There are two ways of installing the milk package on Windows. One way is to use 
 Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now, only the MILK and CINEMA environments are can be installed for Windows. 
 
 Install programs
-* [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0)
+* [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1)
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [Anaconda](https://www.anaconda.com/download)
 * [Github Desktop](https://desktop.github.com/)
