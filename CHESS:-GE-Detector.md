@@ -44,7 +44,7 @@ Next, enter detector description manually by clicking on the three dots in the d
 
 Click "Next >" onto "Mask". Since a mask is provided in this tutorial, nothing needs to be done here. But you can manually draw the mask using the tools in this section and then save the mask for other datasets from the same detector.
 
-Click "Next >" onto "Peak picking". With the provided points.npt file, we can see that 5 rings are already identified. We do not want to identify partial rings, counting the rings on the image, enter  "12" in "Amount of ring to extract" and "2" in "Number of peaks per degree" then click "Extract more rings", we see the rest of the rings are identified and peaks populated. If you over-count the rings and some partial rings are selected, you can simply delete them by clicking the red X boxes.
+Click "Next >" onto "Peak picking". With the provided points.npt file, we can see that 17 rings are already identified. Just to exemplify the functionality, click the "X" button to the right of the ring lists for rings 6 and above. Enter "12" in "Amount of rings to extract", and "3" in "number of peaks per degree". The number of peaks per degree is essentially a peak density. Then, click "Extract more rings" and we will see the original 17 rings are now identified and peaks populated. If you over-count the rings and some partial rings are selected, you can simply delete them.
 
 <img width="800" alt="extracting peaks" src="https://github.com/lanl/MILK/assets/26676287/f47594cf-c3e8-4f40-8081-a84df85a6ea2">
 
