@@ -52,12 +52,27 @@ You can run the fecu.ins batch script from the GUI from the Special menu in the 
 
 ![image](https://user-images.githubusercontent.com/7084261/182954644-392d70d6-4031-4dc5-a320-2d4371e12097.png)
 
-# MAUD batchmode commandline
-The commandline scripts hosted with the data are currently out of date with more recent MAUD versions, but give an idea of how to write a script to run MAUD from the commandline. For mac OS you can call MAUD from the commandline.
+While it is running, you will see console outputs like:
+
+![image](https://github.com/lanl/MILK/assets/26676287/c9b0d73d-269f-484c-8f81-dfb18f17b006)
+
+And in the folder a file with .lst extension and a results.txt file will be generated, as well as .par files for each of the data .UDF files.
+
+![image](https://github.com/lanl/MILK/assets/26676287/5226dd0b-131b-443a-8227-fca761799d10)
+
+# MAUD batchmode command line
+The command line scripts hosted with the data are currently out of date with more recent MAUD versions, but gives an idea of how to write a script to run MAUD from the command line. For mac OS you can call MAUD from the command line, and similarly with Windows and Linux.
+
 ```bash 
 $MAUD_PATH/Contents/PlugIns/Home/bin/Java -mx8G --enable-preview -cp "$MAUD_PATH/Contents.Java/*" com.radiographema.MaudText -file fecu.ins
 ```
-Once MILK has been installed you can run a MAUD ins file from the conda environment by simply executing the following command `milk-maudText -f fecu.ins`. Doing this should give the same output as running through the GUI.
+
+Alternatively, with MILK installed already, you can run a Maud ins file from the conda environment by simply executing the following command `milk-maudText -f fecu.ins`. Doing this should give the same output as running through the GUI.
+
+You can open the .par files in Maud to view the results. Click the "Calculate spectra" button shown as a calculator:
+
+![image](https://github.com/lanl/MILK/assets/26676287/41ddd6d5-a23e-46d2-b154-b19ddf9d820f)
+
 
 # A final comment
 MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface.
