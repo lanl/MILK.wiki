@@ -12,6 +12,8 @@ Operating system specific installation instructions.
 
 Some users have had issues getting conda to solve dependencies quickly. Mamba has been a useful tool when this happens. 
 
+If you have an old anaconda installation might be necessary to [anaconda update](https://docs.anaconda.com/free/anaconda/install/update-version/).
+
 If you are behind proxies you will need to configure on MAC or LINUX:
 ```
 conda config --set proxy_servers.http http://myproxy:port
