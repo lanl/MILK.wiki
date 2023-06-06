@@ -23,7 +23,7 @@ Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlig
  
 ```
 conda env create -f environment_full.yml
-conda activate milk
+conda activate rietveld
 milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherre
 ```
 
@@ -33,7 +33,7 @@ milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema
 
 ```
 conda deactivate
-conda activate milk
+conda activate rietveld
 ```
 
 6. Next, open Visual studio code (VSC) and install Python extensions.
