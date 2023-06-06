@@ -22,7 +22,7 @@ Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlig
 2. After anaconda is installed hit windows key and open "Anaconda Prompt". Navigate to the MILK clone folder using the command line. Then type the following commands:
  
 ```
-conda env create -f environment_milk.yml
+conda env create -f environment_full.yml
 conda activate milk
 milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherre
 ```
