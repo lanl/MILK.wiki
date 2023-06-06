@@ -15,3 +15,10 @@ det1:
 det2:
 ![image](https://github.com/lanl/MILK/assets/26676287/cbf4060c-2621-407d-b846-ce43325e40bc)
 
+Results:
+
+det1:
+![image](https://github.com/lanl/MILK/assets/26676287/dfd39d4b-ef04-4de7-806c-18923d35184a)
+
+det2:
+![image](https://github.com/lanl/MILK/assets/26676287/64dc3d69-da3b-4a61-afc5-1e91b3575b40)
