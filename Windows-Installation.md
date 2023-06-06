@@ -55,8 +55,8 @@ conda activate rietveld
 10. To validate the installation, we will now do tutorial [1](https://github.com/lanl/MILK/wiki/Maudbatch-Tutorial) and [3](https://github.com/lanl/MILK/wiki/XRD-Sequential-Multiphase-Tutorial). Navigate to a folder of choice (e.g. C:\Users\username\Workshop\Tutorials) and type the following commands in the Visual Studio code terminal with the milk environment active to copy the folders containing files for these two examples into the current working directory:
 
 ```cmd
-(milk) C:\Users\username\Workshop\Tutorials>milk-examples -e 1
-(milk) C:\Users\username\Workshop\Tutorials>milk-examples -e 3
+(rietveld) C:\Users\username\Workshop\Tutorials>milk-examples -e 1
+(rietveld) C:\Users\username\Workshop\Tutorials>milk-examples -e 3
 ```
 
 11. Before running the first example, open the folder containing Maud then double click "Maud.bat" to launch Maud. Configure the compute environment in the Maud GUI and set the parallel options. Make sure to select "Save on disk": 
