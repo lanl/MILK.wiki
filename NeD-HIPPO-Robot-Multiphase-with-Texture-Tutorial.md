@@ -113,7 +113,8 @@ Click Finish and navigate to the Plot 2D view and scroll through the datasets to
 
 <img width="920" alt="image" src="https://user-images.githubusercontent.com/7084261/182247731-de4e0fd3-4553-4548-9d21-0f97dd6c86a3.png">
 
-Going into the dataset using the edit object button in MAUD we can identify the bank number with through visualization
+Going into the dataset using the edit object button in MAUD we can identify the bank number with through visualization. And we can see that for bank 14, it has no data, because it is blocked by the shielding.
+
 <img width="1035" alt="image" src="https://user-images.githubusercontent.com/7084261/182248182-168eac4b-0ac4-4535-9fd9-6ff93eb035b3.png">
 
 Save the MAUD instance as 3_rotation.par to the working directory for the MILK analysis.
