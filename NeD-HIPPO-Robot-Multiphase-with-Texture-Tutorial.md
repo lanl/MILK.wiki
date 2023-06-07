@@ -22,7 +22,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
     },
     "compute": {
         "maud_path": "",                                  # The MAUD application folder if different from the $MAUD_PATH variable
-        "n_maud": 5,                                      # The number of parallel MAUD instances to allow. Change to a number that works for your machine.
+        "n_maud": 2,                                      # The number of parallel MAUD instances to allow. Change to a number that works for your machine.
         "java_opt": "mx16384M",                           # Java option for Maud
         "clean_old_step_data": false,                     # Removes step data higher than the current step
         "cur_step": 1,                                    # The current step number
