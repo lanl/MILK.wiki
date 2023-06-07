@@ -17,7 +17,7 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
         "work_dir": "",                                   # Work directory (empty string unless different from this file)
         "run_dirs": "run(wild)",                          # Run directory defined with a wild key (must include the keyword wild)
         "wild": [],                                       # Wild is a list of run numbers to be used during the analysis, e.g. [0,7,14] will only analyze the first, eighth, and 15th set of data
-        "wild_range": [[0,4]],                            # Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
+        "wild_range": [[0,1]],                            # Wild_range is a list of list of wilds to generate (e.g. [[0,2]] gives wild=[0,1,2]. This can be used to limit an analysis to the first few runs. If the previous one is use, this can be empty "[[]]", but if neither has runs, nothings will happen (i.e. no default for all runs)
         "zfill": 3                                        # Number of zeros to pad the file names to match format.
     },
     "compute": {
@@ -55,28 +55,30 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
 ```
 
 * dataset.json: is a set of input options that are defined by the user for wrangling data and getting diffraction data into a database format MILK can work with. The following set of options is sufficient for this HIPPO dataset and utilizes MILK's data preparation scheme. We'll leverage that our hippo data all has three rotations and data was taken sequentially. More complicated dataset handling needs further scripting and other parameters can be added to this json without issue.
-```json   
+```json
+{
     "data_group_size": 3,                                # The number of rotations to group 
     "data_dir": "data",                                  # The relative path to the data
     "data_ext": ".gda",                                  # The extension of the data
-    "template_name": "templates/template_3rotation.par", # The template file to copy data into
-    "meta_data": {
-        "reduction_level": [0.0,92.5,95,97.5,80.5]       # 
+    "template_name": "templates/45panel_3rot.par",       # The template file to copy data into
+    "meta_data": {                                       # Can directly add instructions specific to the data here for fitting.
     },
     "phase_initialization": {
-        "_cell_length_a": [2.8665,3.61],                 # Lattice parameters of each phase
-        "_riet_par_cryst_size": [1000.0,1000.0],         # 
-        "_riet_par_rs_microstrain": [0.002,0.002],       # 
-        "_atom_site_B_iso_or_equiv": [0.6,0.6],          # 
-        "_pd_phase_atom_": [0.5,0.5]                     # 
+        "_cell_length_a": [2.9180448,3.28,3.62],                 # Lattice parameters of each phase
+        "_cell_length_c": [4.651735,3.28,3.62],
+        "_riet_par_cryst_size": [1000.0,1000.0,1000.0],          # Crystal size of each phase
+        "_riet_par_rs_microstrain": [0.002,0.002,0.002],         # microstrain of each phase
+        "_atom_site_B_iso_or_equiv": [0.6,0.6,0.6],
+        "_pd_phase_atom_": [0.33,0.33,0.33]
     }
+}
 ```
 
 * hippo.json: Hippo has several detectors and with sample rotations there is a lot of data. The following variables are defined for the three rotations in the example dataset:
 
 ```json
 {
-    "omega_meas": [-45.0,22.5,45],                            # Omega measurement rotations (i.e robot rotations)
+    "omega_meas": [0.0,67.5,90.0],                            # Omega measurement rotations (i.e robot rotations)
     "chi_meas": [0.0,0.0,0.0],                                # Chi measurement rotations
     "phi_meas": [0.0,0.0,0.0],                                # Phi measurement rotations
     "rot_names": ["Omega 0.0","Omega 67.5","Omega 90.0"],     # rotation names (from detector names in MAUD)
@@ -88,8 +90,8 @@ There are three input sets defined milk.json, hippo.json, and dataset.json. They
     "detectors": [144,90,39,120,60],                          # HIPPO detector ring angles
     "bank_prefix": "Bank",                                    # Prefix that indicates a bank (if any)
     "banks": [[0,8],[8,18],[18,30],[30,38],[38,45]],          # List of banks associated with each ring
-    "banks_remove": [14,21,36,45],                            # Banks that should be excluded during analysis (no or bad data, etc..)
-    "dspacing": [[0.5,3],[0.5,3],[0.5,3],[0.5,3],[0.5,3]]     # D-spacing range to use for each detector ring
+    "banks_remove": [5,12,15,24,25,26,36],                    # Banks that should be excluded during analysis (no or bad data, etc..)
+    "dspacing": [[0.6,3],[0.5,3],[0.5,3],[0.6,3],[0.7,3]]     # D-spacing range to use for each detector ring
     
 }
 ```
@@ -98,8 +100,8 @@ To create a template for our HIPPO data use the HIPPO wizard in MAUD GUI.
 
 <img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246378-acd52c8a-cf18-47d7-b79d-8ea9edddf352.png">
 
-Navigate to the data folder and populate `36014.gda, 36015.gda, 36016.gda, and hippo_sc_151003_45panelsfunc1_only.prm`. Set the rotations; 
-`36014.gda is Omega=0.0, 36015.gda is Omega=67.5, and 36016.gda is Omega=90.0`. You can generally determine these rotations by looking into the first line of the gda files, however in this case, that information is missing. Your wizard should look like: 
+Navigate to the data folder and populate `100.gda, 101.gda, 102.gda, and hippo_sc_151003_45panelsfunc1_only.prm`. Set the rotations; 
+`100.gda is Omega=0.0, 101.gda is Omega=67.5, and 102.gda is Omega=90.0`. You can generally determine these rotations by looking into the first line of the gda files, however in this case, that information is missing. Your wizard should look like: 
 
 <img width="605" alt="image" src="https://user-images.githubusercontent.com/7084261/182246908-45563a0e-dc50-43bf-869f-693ca6b014ac.png">
 
