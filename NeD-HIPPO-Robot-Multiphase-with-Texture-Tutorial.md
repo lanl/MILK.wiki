@@ -119,6 +119,8 @@ Going into the dataset using the edit object button in MAUD we can identify the 
 
 Save the MAUD instance as 3_rotation.par to the working directory for the MILK analysis.
 
+In case of needing to build the Maud database from scratch, there is a [page]("https://github.com/lanl/MILK/wiki/2.1-Building-Maud-Database-from-Scratch") on this wiki that describes it in detail.
+
 # Building the MILK database
 To build the database run `python 1_build_database.py`. In this python script we load the two jsons milk.json and dataset.json. We first format the list of .gda files in the data directory into a (unique sample) X (rotations) numpy array. This is passed into a MILK helper class called generate group.
 ```python
