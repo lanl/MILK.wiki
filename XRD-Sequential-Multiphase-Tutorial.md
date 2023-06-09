@@ -160,7 +160,7 @@ Your MILK analysis folder should now have data in "runXXX" folders and the data 
 <img width="475" alt="image" src="https://user-images.githubusercontent.com/7084261/183084386-8862efff-8337-407c-986c-7d4408565a9a.png">
 
 # Initial refinement, phase load, and visualization
-Run the `python 2_setups.py` script. This should take about 30 seconds. In this script you can load the data, cifs, etc. into After_setup.par and visualize with cinema before building out the 3_analysis.py script
+Run the `python 2_setup.py` script. This should take about 30 seconds. In this script you can load the data, cifs, etc. into After_setup.par and visualize with cinema before building out the 3_analysis.py script
 
 # The Rietveld analysis
 Run the `python 3_analysis.py` script. This should take ~10 minutes. In this script a sequence of refinements are specified that improve the fit quality. The sequence of refinements should be familiar from manually doing Rietveld analysis in MAUD i.e before refinements we initialize parameters to good estimates. To do this in an automated way we use the principle that the change in peak position is not too substantial between sequentially collected diffraction patterns.
