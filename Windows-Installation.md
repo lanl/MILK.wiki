@@ -24,10 +24,10 @@ Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlig
 ```
 conda env create -f environment_full.yml
 conda activate rietveld
-milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherre
+milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherrer
 ```
 
-4. Replace `C:\Users\username\Workshop\Maud` and `C:\Users\username\Workshop\cinema_debye_scherre` with the paths to where you unzipped and copied Maud and where you cloned Cinema.
+4. Replace `C:\Users\username\Workshop\Maud` and `C:\Users\username\Workshop\cinema_debye_scherrer` with the paths to where you unzipped and copied Maud and where you cloned Cinema.
 
 5. After the paths are added with the milk-config command, you need to deactivate and then activate milk for the environment to be initialized:
 
