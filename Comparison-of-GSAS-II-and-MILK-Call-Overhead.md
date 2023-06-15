@@ -38,7 +38,7 @@ total time: 1.3424856662750244 seconds/call
 ```
 
 ## MAUD timing python 
-Batch ins script
+MAUDBatch MAUDText.ins
 ```
 loop_
 _riet_analysis_file
