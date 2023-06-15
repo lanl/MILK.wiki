@@ -38,6 +38,16 @@ total time: 1.3424856662750244 seconds/call
 ```
 
 ## MAUD timing python 
+Batch ins script
+```
+loop_
+_riet_analysis_file
+_riet_analysis_fileToSave
+_riet_analysis_iteration_number
+
+ '/pathto/test.par' 'test_out.par' 5
+```
+
 ```python
 from pathlib import Path
 from time import time
