@@ -1,4 +1,4 @@
-TLDR: GSAS-II is currently faster the MILK/MAUD for similar analysis. This statement neglects any convergence rate differences or advantages that come from e.g. using different texture models available in MAUD.
+TLDR: GSAS-II is currently faster than MILK/MAUD for single histogram XRD Rietveld refinements. This statement neglects any convergence rate differences or advantages that come from e.g. using different texture models available in MAUD.
 
 ## Refinement setup
 The same number of phases, background parameters, same texture model, etc... are used in both GSAS-II and MAUD. Both simulations start from a converged analysis which had perturbed broadening parameters. Results are from a M1 Mac Pro
