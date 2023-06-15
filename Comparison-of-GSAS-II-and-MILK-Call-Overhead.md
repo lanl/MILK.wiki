@@ -4,7 +4,7 @@ TLDR: GSAS-II is currently faster than MILK/MAUD for single histogram XRD Rietve
 The same number of phases, background parameters, same texture model, etc... are used in both GSAS-II and MAUD. Both refinements start from a converged analysis which had perturbed broadening parameters. Results are from a M1 Max MacBook Pro
 
 ## Example dataset
-To retrieve the example dataset and python scripts call `milk-examples -e #`
+To retrieve the example dataset and python scripts call `milk-examples -e 8`
 
 ## GUI results
 MAUD took 0.35 seconds to do 5 iterations and GSAS-II took 0.27 seconds to do 5 iterations. Pretty similar 
