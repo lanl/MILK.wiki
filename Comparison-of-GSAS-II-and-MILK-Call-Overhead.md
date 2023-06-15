@@ -64,4 +64,4 @@ total time: 1.6160995960235596 seconds/call
 ```
 
 ## Summary
-GSAS-II has a one time module import overhead that once performed, allows refinements to happen at approximately the same speed as in the GUI. MILK has a one time module import overhead as well; however, it also has the additional overhead of starting a java instance for every refinement. That overhead is a 240% increase in run time compared to the GUI for this very short analysis. In the case of a HIPPO texture refinement, the overhead is negligible compared to the refinement time.  
+GSAS-II has a one time module import overhead that once performed, allows refinements to happen at approximately the same speed as in the GUI. MILK has a one time module import overhead as well; however, it also has the additional overhead of starting a java instance for every refinement. That overhead is a ~240% increase in run time compared to the GUI for this typical single histogram XRD refinement. In the case of a HIPPO texture refinement, the overhead is negligible compared to the refinement time.  
