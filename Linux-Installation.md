@@ -20,6 +20,6 @@ Steps:
    * Clone the repository: https://github.com/cinemascience/cinema_debye_scherrer
 
 5. Link MAUD and Cinema to MILK
-   * Use command `milk-config.py /Applications/Maud.app -c /path/to/cinema`
+   * Use command `milk-config /path/to/Maud -c /path/to/cinema`
    * Cinema arguments `-c /path/to/cinema` are optional if it is not installed yet. When cinema is downloaded later, run the above full command again since MAUD path is required.
    * After running milk-config.py, run `conda deactivate` and then `conda activate rietveld` to allow config to take effect. Now typing `$MAUD_PATH` or `$CINEMA_PATH` should print out the correct path.
