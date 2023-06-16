@@ -12,5 +12,3 @@
 **APIs** 
 * [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-API)
 * [MILK Command-line Tools](https://github.com/lanl/MILK/wiki/Command-line-Tools)
-* [Editor](https://github.com/lanl/MILK/wiki/Editor-API)
-* [Database](https://github.com/lanl/MILK/wiki/Database-API)
