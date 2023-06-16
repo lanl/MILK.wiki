@@ -1,6 +1,6 @@
 # Installation
 Operating system specific installation instructions.
-* [MAC](https://github.com/lanl/MILK/wiki/Installation-on-MacOS)
+* [Mac](https://github.com/lanl/MILK/wiki/Mac-Installation)
 * [Windows](https://github.com/lanl/MILK/wiki/Windows-Installation)
 * [Linux](https://github.com/lanl/MILK/wiki/Linux-Installation)
 
