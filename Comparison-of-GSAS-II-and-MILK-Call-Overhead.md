@@ -7,7 +7,7 @@ The same number of phases, background parameters, same texture model, etc... are
 To retrieve the example dataset and python scripts call `milk-examples -e 8`
 
 ## GUI results
-MAUD (version 2.995) took 0.35 seconds to do 5 iterations and GSAS-II (version 5394) took 0.27 seconds to do 5 iterations. Pretty similar 
+MAUD (version 2.995) took 0.35 seconds to do 5 iterations and GSAS-II (version 5394) took 0.27 seconds to do 5 iterations. Very similar.
 
 ## GSAS-II timing python 
 ```python
