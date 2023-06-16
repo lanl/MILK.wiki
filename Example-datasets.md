@@ -1,4 +1,4 @@
-This repository currently includes 3 complete examples with data for anyone who downloads the package to run as a verification that the installation is done correctly. Additionally, it also serves as tutorials to introduce the various functionalities of the MILK package.
+This repository currently includes 3 complete examples (more on their way) with data for anyone who downloads the package to run as a verification that the installation is done correctly. Additionally, it also serves as tutorials to introduce the various functionalities of the MILK package.
 
 Setup the examples using the command line tool `milk-examples -e #`. The folder you run this script in will be the folder where the example files are copied.
 
