@@ -6,7 +6,6 @@
 * [Examples](https://github.com/lanl/MILK/wiki/Example-datasets)
 * [CINEMA: Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
-* [Realtime Rietveld with Globus Workflow]()
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
 
 **APIs** 
