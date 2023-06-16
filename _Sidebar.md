@@ -7,10 +7,10 @@
 * [CINEMA: Debye-Scherrer](https://github.com/lanl/MILK/wiki/Cinema-Debye-Scherrer)
 * [Calibration and integration](https://github.com/lanl/MILK/wiki/Calibration-and-Integration)
 * [Realtime Rietveld with Globus Workflow]()
-* [MILK Command-line Tools](https://github.com/lanl/MILK/wiki/Command-line-Tools)
 * [Tips & Tricks](https://github.com/lanl/MILK/wiki/Tips-&-Tricks)
 
 **APIs** 
 * [Maudbatch](https://github.com/lanl/MILK/wiki/Maudbatch-API)
+* [MILK Command-line Tools](https://github.com/lanl/MILK/wiki/Command-line-Tools)
 * [Editor](https://github.com/lanl/MILK/wiki/Editor-API)
 * [Database](https://github.com/lanl/MILK/wiki/Database-API)
