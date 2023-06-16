@@ -1,6 +1,5 @@
 **General**
 * [About MILK](https://github.com/lanl/MILK/wiki/Home)
-* [Workshop 23](https://github.com/lanl/MILK/wiki/Workshop-23)
 * [Installation](https://github.com/lanl/MILK/wiki/Installation-Overview)
 
 **Tutorials**
