@@ -10,7 +10,7 @@ Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlig
     * [Visual Studio Code](https://code.visualstudio.com/)
         * Make sure the "add to path" option is checked. It is normally checked by default.
     * [Anaconda](https://www.anaconda.com/download)
-        * Accept all default options.
+        * Although it is not recommended, we recommend that you add Anaconda to path to ease of installation in the next parts. You can always remove it from path later.
     * [GitHub Desktop](https://desktop.github.com/)
     * [CINEMA](https://github.com/cinemascience/cinema_debye_scherrer)
         * Using GitHub desktop, clone URL https://github.com/cinemascience/cinema_debye_scherrer.git
@@ -22,12 +22,12 @@ Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlig
 2. After anaconda is installed hit windows key and open "Anaconda Prompt". Navigate to the MILK clone folder using the command line. Then type the following commands:
  
 ```
-conda env create -f environment_full.yml
+conda env create -f environments/environment_windows.yml
 conda activate rietveld
 milk-config C:\Users\username\Workshop\Maud -c C:\Users\username\Workshop\cinema_debye_scherrer
 ```
 
-4. Replace `C:\Users\username\Workshop\Maud` and `C:\Users\username\Workshop\cinema_debye_scherrer` with the paths to where you unzipped and copied Maud and where you cloned Cinema.
+4. Replace `C:\Users\username\Workshop\Maud` and `C:\Users\username\Workshop\cinema_debye_scherrer` with the full paths to where you unzipped and copied Maud and where you cloned Cinema.
 
 5. After the paths are added with the milk-config command, you need to deactivate and then activate milk for the environment to be initialized:
 
@@ -100,7 +100,7 @@ NOTE: The WSL method currently has issues with Cinema visualization.
 ![image](https://github.com/lanl/MILK/assets/26676287/1e6f71c9-c3f2-4b47-a501-3ea7d8bbe479)
 
 6. Check that you can see MILK, Maud, and Cinema with `ls`.
-7. Navigate into the MILK folder `cd MILK` then use Mamba to install MILK and all the dependencies: `mamba env create -f environment_full.yml`
+7. Navigate into the MILK folder `cd MILK` then use Mamba to install MILK and all the dependencies: `mamba env create -f environments/environment_linux.yml`
 8. Now you can use conda to activate the "rietveld" environment: `conda activate rietveld`
 9. First, verify that the pip is installed correctly by typing "milk-" then press "tab" for auto-complete. Your terminal should print out all the installed python scripts in MILK:
 
