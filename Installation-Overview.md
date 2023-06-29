@@ -8,6 +8,10 @@ Operating system specific installation instructions.
 * MILK requires MAUD versions greater than 2.995. The most recent MAUD release is currently (6/3/2023) hosted in the [MAUD Dropbox folder](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0).
 * Python requirements are packaged in the conda environement.yml.
 
+# Using the Docker
+
+It is possible to avoid installing MILK on your system and simply use the Docker container instead. See the main README for details. Note that Docker is currently very slow when used on Windows and Mac with M1 chip due to architecture mismatches and MAUD speed issues.
+
 # Tips and Tricks
 
 Some users have had issues getting conda to solve dependencies quickly. Mamba has been a useful tool when this happens. 
