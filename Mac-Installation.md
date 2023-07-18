@@ -4,7 +4,7 @@ Steps:
 1. Download anaconda3 for MacOS and run package to install
 
 2. Download MAUD for MacOS:
-   * Go to https://github.com/luttero/maud/releases/tag/v2.999 and navigate to the dropbox link
+   * Go to https://github.com/luttero/maud/releases/tag/v2.999
    * Download MAUD for your system (intel or AMD) and decompress the .gz file into Maud.dmg
    * Copy Maud.dmg into /Applications (requires admin access)
    * Verify by running Maud, it might take a short time to launch.
