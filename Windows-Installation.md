@@ -4,8 +4,8 @@ There are two ways of installing the milk package on Windows. One way is to use 
 Note 6/3/2023: There is a dependence issue we are solving for the Mystic/Spotlight tutorials. For now, only the MILK and CINEMA environments can be installed for Windows. 
 
 1. Install programs
-    * [MAUD](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AABPqBmJUBC5ufQlLZGtTz93a/windows64?dl=0&subfolder_nav_tracking=1)
-        * Download and unzip into a folder.
+    * [MAUD](https://github.com/luttero/maud/releases/tag/v2.999)
+        * Download "Maud.zip" and unzip into a folder.
         * Recommend: unzip into `C:\Users\username\Workshop`
     * [Visual Studio Code](https://code.visualstudio.com/)
         * Make sure the "add to path" option is checked. It is normally checked by default.
