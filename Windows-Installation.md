@@ -92,7 +92,7 @@ NOTE: The WSL method currently has issues with Cinema visualization.
     * You are still in "Download" folder, navigate to directory above with `cd ..` then create a Workshop folder `mkdir Workshop`. Then go in the folder with `cd Workshop`.
     * Use command `git clone https://github.com/lanl/MILK.git` to download MILK into Workshop.
     * Use command `git clone https://github.com/cinemascience/cinema_debye_scherrer.git` to download Cinema into Workshop.
-    * To download Maud, navigate to [Maud Dropbox Linux](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AADhQsM63paYxFDZ_hCMmCz8a/linux64?dl=0&subfolder_nav_tracking=1) and download the zip to anywhere on your computer. Unzip the file and it will make a Maud folder and a _MACOSX folder. You can ignore the MACOSX folder and delete it.
+    * To download Maud, navigate to [Maud Dropbox Linux](hhttps://github.com/luttero/maud/releases/tag/v2.999) and download "Maud.tar.gz" to anywhere on your computer. Unzip the file and it will make a Maud folder and a _MACOSX folder. You can ignore the MACOSX folder and delete it.
     * You won't be able to download the zip file or unzip directly into the Linux directory, but you can find the Ubuntu local files in your file explorer at the bottom of the left side under "Network", then copy the unzipped Maud folder into it:
 
 ![image](https://github.com/lanl/MILK/assets/26676287/dd572269-c026-4751-ae05-045445d50513)
