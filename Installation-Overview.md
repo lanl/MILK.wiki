@@ -5,7 +5,7 @@ Operating system specific installation instructions.
 * [Linux](https://github.com/lanl/MILK/wiki/Linux-Installation)
 
 # MILK dependencies
-* MILK requires MAUD versions greater than 2.995. The most recent MAUD release is currently (6/3/2023) hosted in the [MAUD Dropbox folder](https://www.dropbox.com/sh/3l4jpjw7mkc3cfo/AAAtzz-9__TMmUdaxlolX68xa?dl=0).
+* MILK requires MAUD versions greater than 2.995. The most recent MAUD release is currently (6/3/2023) hosted in the [MAUD website](https://github.com/luttero/maud/releases/tag/v2.999).
 * Python requirements are packaged in the conda environement.yml.
 
 # Using the Docker
