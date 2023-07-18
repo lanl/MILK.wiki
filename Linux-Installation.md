@@ -4,10 +4,9 @@ Steps:
 1. Download anaconda3 for Linux and run package to install
 
 2. Download MAUD for Linux:
-   * Go to http://maud.radiographema.eu/ and navigate to the dropbox link
-   * Download MAUD for your system (intel or AMD) and decompress the .gz file into Maud.dmg
-   * Copy Maud.dmg into /Applications (requires admin access)
-   * Verify by running Maud, it might take a short time to launch.
+   * Go to https://github.com/luttero/maud/releases/tag/v2.999
+   * Download MAUD for Linux, "Maud.tar.gz" and decompress the .gz file 
+   * Verify by running Maud.sh, it might take a short time to launch.
 
 3. Download MILK from repository
    * Clone the repository: `git clone https://github.com/lanl/MILK.git`
