@@ -5,6 +5,9 @@ After you have completed the setup of the rietveld environment, setup the files 
 
 This will copy the folder "sequential_refinement" into your working directory. Inside, there is data folder containing all the powder  files. Note that due to the way MILK is installed, scripts inside the MILK/bin folder do not need ".py" in the call to be recognized.
 
+# Jupyter notebook version of tutorial is available at 
+[milk-example Jupyter](examples/Synchrotron/sequential_refinement/analysis.ipynb)
+
 # The template setup
 MILK can be used to setup an analysis from a refined template created manually in the MAUD GUI or from scratch. The [HIPPO Texture Tutorial](https://github.com/lanl/MILK/wiki/HIPPO-Texture-Tutorial) demonstrates the latter, but the former is often a more time efficient method for one off analyses. A template is provided in this example where a basic Rietveld is done on a Ti6Al4V diffraction pattern taken at the CHESS synchrotron source. The dataset is from a cyclic heating process in which initially only alpha and steel phases are present. During heating, the beta phase increases until at the hold temperature no alpha is present. On cooling, alpha, beta, and steel phases are present. The pattern containing the three phases at the end of the cycle is chosen for the template and will be the start of the sequential refinement in reverse. A sequential refinement often makes sense for temperature histories since the variation is small from sequential diffraction histograms. To shorten the example, ~1000 data frames are removed and key phase transitions are included.
 
