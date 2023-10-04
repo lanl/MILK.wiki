@@ -67,8 +67,19 @@ You don't have to wait for every job to finish. Close Maud to stop the process.
 # MAUD batchmode command line
 The command line scripts hosted with the data are currently out of date with more recent MAUD versions, but gives an idea of how to write a script to run MAUD from the command line. For mac OS you can call MAUD from the command line, and similarly with Windows and Linux.
 
+MAC
 ```bash 
 $MAUD_PATH/Contents/PlugIns/Home/bin/Java -mx8G --enable-preview -cp "$MAUD_PATH/Contents/Java/*" com.radiographema.MaudText -file fecu.ins
+```
+
+Linux
+```bash 
+$MAUD_PATH/jdk/bin/java -mx8G --enable-preview -cp "$MAUD_PATH/lib/*" com.radiographema.MaudText -file fecu.ins
+```
+
+Windows
+```cmd
+TODO
 ```
 
 Alternatively, with MILK installed already, you can run a Maud ins file from the conda environment by simply executing the following command `milk-maudText -f fecu.ins`. Doing this should give the same output as running through the GUI.
