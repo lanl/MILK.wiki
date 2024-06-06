@@ -88,6 +88,39 @@ You can open the .par files in Maud to view the results. Click the "Calculate sp
 
 ![image](https://github.com/lanl/MILK/assets/26676287/41ddd6d5-a23e-46d2-b154-b19ddf9d820f)
 
+# MAUD Batch with python java
+It is possible to directly interface with MAUD through Java classes when using python; however, one needs to understand the MAUD code base to some extent. The example below use jpype to define a modified main method that allows a persistent MaudText instance. This removes the over head of starting up the Java instance every time MaudText is called.
+
+```python
+from jpype.types import *
+import jpype
+import jpype.imports
+from pathlib import Path 
+import os
+
+maud_path_global = os.getenv('MAUD_PATH')
+
+classpath = [str(p) for p in Path(Path(maud_path_global) / "Contents/Java/").glob("*.jar")]
+jvmpath = str(Path(maud_path_global) / "Contents/PlugIns/Home/lib/server/libjvm.dylib")
+
+jpype.startJVM('--enable-preview',jvmpath=jvmpath,classpath=classpath)
+@jpype.JImplementationFor("com.radiographema.MaudText")
+class MyMaudText(object):
+    @jpype.JOverride(sticky=True)
+    def main(self,args,mode=0):
+        preferences = jpype.JClass("it.unitn.ing.rista.util.MaudPreferences")
+        preferences.loadPreferences()
+        Constants = jpype.JClass("it.unitn.ing.rista.util.Constants")
+        Constants.textonly = True
+        Constants.stdoutput = Constants.CONSOLE_WINDOW
+        self.execute(mode, args)
+
+MaudText_cls = jpype.JClass("com.radiographema.MaudText")
+MaudText = MaudText_cls()
+
+MaudText.main(["-f","fecu.ins"])  
+jpype.shutdownJVM()
+```
 
 # A final comment
 MILK is essentially an integrated wrapper around the batch refinement options available in MAUD which adds helper functionality (such as parallel computing) and adds additional low level control of batch refinements which is not available through the text interface.
