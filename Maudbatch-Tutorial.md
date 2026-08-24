@@ -69,7 +69,7 @@ The command line scripts hosted with the data are currently out of date with mor
 
 MAC
 ```bash 
-$MAUD_PATH/Contents/PlugIns/Home/bin/Java -mx8G --enable-preview -cp "$MAUD_PATH/Contents/Java/*" com.radiographema.MaudText -file fecu.ins
+$MAUD_PATH/Contents/PlugIns/Home/bin/java -mx8G --enable-preview -cp "$MAUD_PATH/Contents/Java/*" com.radiographema.MaudText -file fecu.ins
 ```
 
 Linux
